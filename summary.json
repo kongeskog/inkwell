@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-27T02:08:36Z",
+  "forum_synced_at": "2026-12-27T02:08:36Z",
+  "forum_sync_status": "ok",
+  "apps_changed": true,
+  "stats": {
+    "total_apps": 191,
+    "forum_apps": 191,
+    "curated_apps": 0
+  }
+}
