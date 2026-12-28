@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T13:16:16Z",
-  "forum_synced_at": "2026-12-27T13:16:16Z",
+  "generated_at": "2026-12-28T16:39:33Z",
+  "forum_synced_at": "2026-12-28T16:39:33Z",
   "forum_sync_status": "ok",
   "source": "kongeskog/inkwell",
   "stats": {
-    "total_apps": 191,
-    "forum_apps": 191,
+    "total_apps": 193,
+    "forum_apps": 193,
     "curated_apps": 0
   },
   "apps": [
@@ -43,13 +43,13 @@
       "communityCount": 52,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 4380,
+      "views": 4395,
       "postsCount": 77,
       "likeCount": 76,
       "createdAt": "2026-04-28T14:57:51.911Z",
       "updatedAt": "2026-12-01T17:35:02.177Z",
       "versionUpdatedAt": "2026-11-15T09:53:53.547Z",
-      "lastAccessDate": "2026-12-27T12:58:48.724Z",
+      "lastAccessDate": "2026-12-28T16:36:28.182Z",
       "isCurated": false
     },
     {
@@ -86,13 +86,13 @@
       "communityCount": 24,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 2744,
+      "views": 2752,
       "postsCount": 41,
       "likeCount": 37,
       "createdAt": "2026-04-29T08:17:12.494Z",
       "updatedAt": "2026-12-24T05:32:30.342Z",
       "versionUpdatedAt": "2026-08-22T05:26:39.648Z",
-      "lastAccessDate": "2026-12-27T12:58:49.268Z",
+      "lastAccessDate": "2026-12-28T16:36:28.987Z",
       "isCurated": false
     },
     {
@@ -127,13 +127,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 1210,
+      "views": 1214,
       "postsCount": 2,
       "likeCount": 2,
       "createdAt": "2026-04-29T20:11:02.269Z",
       "updatedAt": "2026-05-24T08:44:25.253Z",
       "versionUpdatedAt": "2026-05-24T08:44:25.253Z",
-      "lastAccessDate": "2026-12-27T12:58:49.584Z",
+      "lastAccessDate": "2026-12-28T16:36:29.355Z",
       "isCurated": false
     },
     {
@@ -168,13 +168,13 @@
       "communityCount": 23,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 2969,
+      "views": 2971,
       "postsCount": 16,
       "likeCount": 19,
       "createdAt": "2026-04-30T07:16:27.851Z",
       "updatedAt": "2026-09-13T17:30:17.120Z",
       "versionUpdatedAt": "2026-09-11T20:42:48.160Z",
-      "lastAccessDate": "2026-12-27T12:58:50.343Z",
+      "lastAccessDate": "2026-12-28T16:36:30.211Z",
       "isCurated": false
     },
     {
@@ -208,7 +208,7 @@
       "createdAt": "2026-04-30T07:17:20.060Z",
       "updatedAt": "2026-04-30T07:17:20.060Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:58:50.403Z",
+      "lastAccessDate": "2026-12-28T16:36:30.282Z",
       "isCurated": false
     },
     {
@@ -245,13 +245,13 @@
       "communityCount": 32,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 2865,
+      "views": 2871,
       "postsCount": 32,
       "likeCount": 21,
       "createdAt": "2026-04-30T10:05:18.127Z",
       "updatedAt": "2026-11-22T06:05:39.054Z",
       "versionUpdatedAt": "2026-06-16T16:47:45.725Z",
-      "lastAccessDate": "2026-12-27T12:58:50.878Z",
+      "lastAccessDate": "2026-12-28T16:36:30.858Z",
       "isCurated": false
     },
     {
@@ -289,7 +289,7 @@
       "createdAt": "2026-05-07T11:19:15.187Z",
       "updatedAt": "2026-08-17T00:20:36.168Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:58:51.039Z",
+      "lastAccessDate": "2026-12-28T16:36:30.994Z",
       "isCurated": false
     },
     {
@@ -317,13 +317,13 @@
       "communityCount": 7,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 2034,
+      "views": 2045,
       "postsCount": 7,
       "likeCount": 8,
       "createdAt": "2026-05-09T21:38:23.941Z",
       "updatedAt": "2026-09-09T05:45:10.144Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:58:51.113Z",
+      "lastAccessDate": "2026-12-28T16:36:31.371Z",
       "isCurated": false
     },
     {
@@ -357,13 +357,13 @@
       "communityCount": 21,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 2593,
+      "views": 2597,
       "postsCount": 19,
       "likeCount": 10,
       "createdAt": "2026-05-10T02:46:01.009Z",
       "updatedAt": "2026-10-11T04:38:39.028Z",
       "versionUpdatedAt": "2026-05-13T16:28:31.728Z",
-      "lastAccessDate": "2026-12-27T13:03:46.332Z",
+      "lastAccessDate": "2026-12-28T16:12:08.301Z",
       "isCurated": false
     },
     {
@@ -391,13 +391,13 @@
       "communityCount": 8,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 1138,
+      "views": 1149,
       "postsCount": 7,
       "likeCount": 3,
       "createdAt": "2026-05-10T02:56:33.752Z",
       "updatedAt": "2026-12-26T13:03:50.496Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:04:32.531Z",
+      "lastAccessDate": "2026-12-28T16:12:10.452Z",
       "isCurated": false
     },
     {
@@ -444,13 +444,13 @@
       "communityCount": 32,
       "authorIsDeveloper": false,
       "mmdDedicated": true,
-      "views": 3073,
+      "views": 3082,
       "postsCount": 49,
       "likeCount": 47,
       "createdAt": "2026-05-10T12:41:08.193Z",
       "updatedAt": "2026-09-22T10:54:41.702Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:04:32.779Z",
+      "lastAccessDate": "2026-12-28T16:12:10.740Z",
       "isCurated": false
     },
     {
@@ -488,13 +488,13 @@
       "communityCount": 29,
       "authorIsDeveloper": false,
       "mmdDedicated": true,
-      "views": 2217,
+      "views": 2221,
       "postsCount": 21,
       "likeCount": 19,
       "createdAt": "2026-05-10T12:41:22.239Z",
       "updatedAt": "2026-12-10T03:56:39.474Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:04:33.677Z",
+      "lastAccessDate": "2026-12-28T16:12:11.920Z",
       "isCurated": false
     },
     {
@@ -524,13 +524,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 849,
+      "views": 851,
       "postsCount": 4,
       "likeCount": 1,
       "createdAt": "2026-05-12T07:25:06.068Z",
       "updatedAt": "2026-05-20T15:04:41.608Z",
       "versionUpdatedAt": "2026-05-20T14:24:33.729Z",
-      "lastAccessDate": "2026-12-27T13:04:34.476Z",
+      "lastAccessDate": "2026-12-28T16:12:12.756Z",
       "isCurated": false
     },
     {
@@ -564,7 +564,7 @@
       "createdAt": "2026-05-14T11:03:59.396Z",
       "updatedAt": "2026-07-24T12:47:52.106Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:04:34.813Z",
+      "lastAccessDate": "2026-12-28T16:12:13.232Z",
       "isCurated": false
     },
     {
@@ -600,7 +600,7 @@
       "createdAt": "2026-05-14T11:04:08.226Z",
       "updatedAt": "2026-08-24T21:01:07.364Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:04:36.640Z",
+      "lastAccessDate": "2026-12-28T16:12:15.527Z",
       "isCurated": false
     },
     {
@@ -628,13 +628,13 @@
       "communityCount": 5,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 884,
+      "views": 888,
       "postsCount": 5,
       "likeCount": 8,
       "createdAt": "2026-05-14T11:04:14.480Z",
       "updatedAt": "2026-12-05T20:27:01.936Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:04:36.870Z",
+      "lastAccessDate": "2026-12-28T16:12:15.783Z",
       "isCurated": false
     },
     {
@@ -672,13 +672,13 @@
       "communityCount": 9,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 1729,
+      "views": 1731,
       "postsCount": 10,
       "likeCount": 7,
       "createdAt": "2026-05-15T08:16:00.507Z",
       "updatedAt": "2026-08-26T15:36:09.427Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:04:38.397Z",
+      "lastAccessDate": "2026-12-28T16:12:17.635Z",
       "isCurated": false
     },
     {
@@ -706,13 +706,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 515,
+      "views": 516,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-05-18T14:34:17.232Z",
       "updatedAt": "2026-05-18T14:34:17.232Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:43:37.162Z",
+      "lastAccessDate": "2026-12-28T16:12:18.526Z",
       "isCurated": false
     },
     {
@@ -740,13 +740,13 @@
       "communityCount": 2,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 368,
+      "views": 369,
       "postsCount": 5,
       "likeCount": 1,
       "createdAt": "2026-05-18T14:34:26.346Z",
       "updatedAt": "2026-06-03T09:02:10.972Z",
       "versionUpdatedAt": "2026-05-24T08:14:48.667Z",
-      "lastAccessDate": "2026-12-27T12:43:38.282Z",
+      "lastAccessDate": "2026-12-28T16:12:19.364Z",
       "isCurated": false
     },
     {
@@ -778,13 +778,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 507,
+      "views": 508,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-05-18T14:34:34.540Z",
       "updatedAt": "2026-05-18T14:34:34.540Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:43:38.437Z",
+      "lastAccessDate": "2026-12-28T16:12:19.507Z",
       "isCurated": false
     },
     {
@@ -812,13 +812,13 @@
       "communityCount": 2,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 417,
+      "views": 419,
       "postsCount": 3,
       "likeCount": 2,
       "createdAt": "2026-05-21T10:58:50.076Z",
       "updatedAt": "2026-06-02T07:16:34.248Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:35.917Z",
+      "lastAccessDate": "2026-12-28T16:12:19.716Z",
       "isCurated": false
     },
     {
@@ -852,7 +852,7 @@
       "createdAt": "2026-05-25T07:23:07.754Z",
       "updatedAt": "2026-05-25T08:35:11.594Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:37.202Z",
+      "lastAccessDate": "2026-12-28T16:12:20.963Z",
       "isCurated": false
     },
     {
@@ -880,13 +880,13 @@
       "communityCount": 3,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 173,
+      "views": 175,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-05-25T07:23:20.049Z",
       "updatedAt": "2026-05-25T07:23:20.049Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:37.552Z",
+      "lastAccessDate": "2026-12-28T16:12:21.187Z",
       "isCurated": false
     },
     {
@@ -920,7 +920,7 @@
       "createdAt": "2026-05-25T07:23:23.922Z",
       "updatedAt": "2026-05-25T07:23:23.922Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:37.947Z",
+      "lastAccessDate": "2026-12-28T16:12:21.491Z",
       "isCurated": false
     },
     {
@@ -948,13 +948,13 @@
       "communityCount": 2,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 268,
+      "views": 269,
       "postsCount": 2,
       "likeCount": 0,
       "createdAt": "2026-05-25T07:23:27.588Z",
       "updatedAt": "2026-08-09T13:41:18.114Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:38.252Z",
+      "lastAccessDate": "2026-12-28T16:12:21.942Z",
       "isCurated": false
     },
     {
@@ -988,7 +988,7 @@
       "createdAt": "2026-05-25T07:23:33.585Z",
       "updatedAt": "2026-05-25T07:23:33.585Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:38.577Z",
+      "lastAccessDate": "2026-12-28T16:12:22.290Z",
       "isCurated": false
     },
     {
@@ -1022,13 +1022,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1112,
+      "views": 1114,
       "postsCount": 6,
       "likeCount": 2,
       "createdAt": "2026-05-25T07:24:04.715Z",
       "updatedAt": "2026-10-26T21:22:34.591Z",
       "versionUpdatedAt": "2026-10-26T21:21:32.149Z",
-      "lastAccessDate": "2026-12-27T12:48:40.058Z",
+      "lastAccessDate": "2026-12-28T16:12:23.440Z",
       "isCurated": false
     },
     {
@@ -1056,13 +1056,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 222,
+      "views": 223,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-05-25T07:24:16.803Z",
       "updatedAt": "2026-05-25T07:24:16.803Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:41.189Z",
+      "lastAccessDate": "2026-12-28T16:12:24.750Z",
       "isCurated": false
     },
     {
@@ -1090,13 +1090,13 @@
       "communityCount": 2,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 581,
+      "views": 590,
       "postsCount": 3,
       "likeCount": 2,
       "createdAt": "2026-05-25T10:01:28.172Z",
       "updatedAt": "2026-11-23T17:51:18.623Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:41.733Z",
+      "lastAccessDate": "2026-12-28T16:12:25.835Z",
       "isCurated": false
     },
     {
@@ -1128,13 +1128,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 725,
+      "views": 727,
       "postsCount": 6,
       "likeCount": 4,
       "createdAt": "2026-05-27T18:04:31.615Z",
       "updatedAt": "2026-06-14T13:05:45.050Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:42.066Z",
+      "lastAccessDate": "2026-12-28T16:12:26.161Z",
       "isCurated": false
     },
     {
@@ -1162,13 +1162,13 @@
       "communityCount": 3,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 437,
+      "views": 439,
       "postsCount": 3,
       "likeCount": 1,
       "createdAt": "2026-05-27T18:10:37.108Z",
       "updatedAt": "2026-08-16T20:18:12.509Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:42.708Z",
+      "lastAccessDate": "2026-12-28T16:12:26.927Z",
       "isCurated": false
     },
     {
@@ -1207,7 +1207,7 @@
       "createdAt": "2026-05-29T08:01:48.425Z",
       "updatedAt": "2026-07-25T04:36:25.632Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:43.065Z",
+      "lastAccessDate": "2026-12-28T16:12:27.252Z",
       "isCurated": false
     },
     {
@@ -1245,7 +1245,7 @@
       "createdAt": "2026-06-03T08:28:28.238Z",
       "updatedAt": "2026-06-03T08:56:41.776Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:43.674Z",
+      "lastAccessDate": "2026-12-28T16:12:27.904Z",
       "isCurated": false
     },
     {
@@ -1283,7 +1283,7 @@
       "createdAt": "2026-06-03T09:30:33.456Z",
       "updatedAt": "2026-06-03T09:30:33.456Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T12:48:44.336Z",
+      "lastAccessDate": "2026-12-28T16:12:28.479Z",
       "isCurated": false
     },
     {
@@ -1322,7 +1322,7 @@
       "createdAt": "2026-06-03T09:32:45.906Z",
       "updatedAt": "2026-08-18T19:46:44.523Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:08:45.176Z",
+      "lastAccessDate": "2026-12-28T16:12:28.885Z",
       "isCurated": false
     },
     {
@@ -1356,13 +1356,13 @@
       "communityCount": 9,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1324,
+      "views": 1327,
       "postsCount": 13,
       "likeCount": 1,
       "createdAt": "2026-06-08T08:03:57.153Z",
       "updatedAt": "2026-12-03T14:09:41.259Z",
       "versionUpdatedAt": "2026-06-12T13:39:50.358Z",
-      "lastAccessDate": "2026-12-27T13:08:45.992Z",
+      "lastAccessDate": "2026-12-28T16:12:29.785Z",
       "isCurated": false
     },
     {
@@ -1390,13 +1390,13 @@
       "communityCount": 6,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 603,
+      "views": 606,
       "postsCount": 6,
       "likeCount": 3,
       "createdAt": "2026-06-08T08:05:34.576Z",
       "updatedAt": "2026-08-17T00:01:48.539Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:08:46.308Z",
+      "lastAccessDate": "2026-12-28T16:12:30.127Z",
       "isCurated": false
     },
     {
@@ -1428,13 +1428,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 497,
+      "views": 499,
       "postsCount": 7,
       "likeCount": 6,
       "createdAt": "2026-06-09T16:36:38.921Z",
       "updatedAt": "2026-12-09T23:23:38.903Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:08:46.733Z",
+      "lastAccessDate": "2026-12-28T16:12:30.599Z",
       "isCurated": false
     },
     {
@@ -1475,13 +1475,13 @@
       "communityCount": 9,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 1306,
+      "views": 1313,
       "postsCount": 21,
       "likeCount": 21,
       "createdAt": "2026-06-16T08:03:56.425Z",
       "updatedAt": "2026-11-24T10:27:17.994Z",
       "versionUpdatedAt": "2026-07-12T20:41:05.904Z",
-      "lastAccessDate": "2026-12-27T13:08:47.488Z",
+      "lastAccessDate": "2026-12-28T16:12:31.481Z",
       "isCurated": false
     },
     {
@@ -1514,13 +1514,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 768,
+      "views": 772,
       "postsCount": 8,
       "likeCount": 6,
       "createdAt": "2026-06-19T06:42:32.978Z",
       "updatedAt": "2026-10-14T16:14:56.424Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:08:48.954Z",
+      "lastAccessDate": "2026-12-28T16:12:33.158Z",
       "isCurated": false
     },
     {
@@ -1556,7 +1556,7 @@
       "createdAt": "2026-06-19T11:37:59.092Z",
       "updatedAt": "2026-07-01T01:21:51.299Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:00.539Z",
+      "lastAccessDate": "2026-12-28T16:12:33.769Z",
       "isCurated": false
     },
     {
@@ -1584,13 +1584,13 @@
       "communityCount": 2,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 261,
+      "views": 263,
       "postsCount": 3,
       "likeCount": 2,
       "createdAt": "2026-06-19T11:55:44.231Z",
       "updatedAt": "2026-06-29T15:49:19.341Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:01.767Z",
+      "lastAccessDate": "2026-12-28T16:12:34.476Z",
       "isCurated": false
     },
     {
@@ -1618,13 +1618,13 @@
       "communityCount": 4,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 431,
+      "views": 432,
       "postsCount": 4,
       "likeCount": 1,
       "createdAt": "2026-06-19T12:08:03.751Z",
       "updatedAt": "2026-09-17T17:55:55.981Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:01.873Z",
+      "lastAccessDate": "2026-12-28T16:12:34.595Z",
       "isCurated": false
     },
     {
@@ -1663,7 +1663,7 @@
       "createdAt": "2026-06-19T17:50:50.576Z",
       "updatedAt": "2026-06-19T17:53:16.425Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:02.744Z",
+      "lastAccessDate": "2026-12-28T16:12:35.677Z",
       "isCurated": false
     },
     {
@@ -1699,7 +1699,7 @@
       "createdAt": "2026-06-19T17:51:00.788Z",
       "updatedAt": "2026-06-19T17:51:00.788Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:02.917Z",
+      "lastAccessDate": "2026-12-28T16:26:32.279Z",
       "isCurated": false
     },
     {
@@ -1729,13 +1729,13 @@
       "communityCount": 2,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 470,
+      "views": 473,
       "postsCount": 3,
       "likeCount": 1,
       "createdAt": "2026-06-19T17:51:10.130Z",
       "updatedAt": "2026-09-24T16:26:02.158Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:07.102Z",
+      "lastAccessDate": "2026-12-28T16:28:00.052Z",
       "isCurated": false
     },
     {
@@ -1769,7 +1769,7 @@
       "createdAt": "2026-06-22T07:29:19.067Z",
       "updatedAt": "2026-06-22T07:29:19.067Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:07.470Z",
+      "lastAccessDate": "2026-12-28T16:28:16.551Z",
       "isCurated": false
     },
     {
@@ -1797,13 +1797,13 @@
       "communityCount": 4,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 475,
+      "views": 476,
       "postsCount": 2,
       "likeCount": 2,
       "createdAt": "2026-06-22T07:29:25.458Z",
       "updatedAt": "2026-06-22T14:28:49.298Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:08.333Z",
+      "lastAccessDate": "2026-12-28T16:28:29.934Z",
       "isCurated": false
     },
     {
@@ -1831,13 +1831,13 @@
       "communityCount": 1,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 349,
+      "views": 350,
       "postsCount": 2,
       "likeCount": 0,
       "createdAt": "2026-06-22T07:29:31.179Z",
       "updatedAt": "2026-11-04T12:29:45.428Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:08.971Z",
+      "lastAccessDate": "2026-12-28T16:28:33.401Z",
       "isCurated": false
     },
     {
@@ -1873,7 +1873,7 @@
       "createdAt": "2026-06-22T07:29:37.103Z",
       "updatedAt": "2026-06-22T07:29:37.103Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:10.180Z",
+      "lastAccessDate": "2026-12-28T16:28:35.827Z",
       "isCurated": false
     },
     {
@@ -1909,7 +1909,7 @@
       "createdAt": "2026-06-22T07:29:43.576Z",
       "updatedAt": "2026-06-22T07:29:43.576Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:11.776Z",
+      "lastAccessDate": "2026-12-28T16:29:20.422Z",
       "isCurated": false
     },
     {
@@ -1943,13 +1943,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 188,
+      "views": 189,
       "postsCount": 2,
       "likeCount": 1,
       "createdAt": "2026-06-22T11:02:43.011Z",
       "updatedAt": "2026-06-22T23:50:19.360Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:09:12.443Z",
+      "lastAccessDate": "2026-12-28T16:29:26.117Z",
       "isCurated": false
     },
     {
@@ -1977,7 +1977,7 @@
       "communityCount": 3,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 273,
+      "views": 274,
       "postsCount": 1,
       "likeCount": 1,
       "createdAt": "2026-06-29T13:41:26.055Z",
@@ -2011,13 +2011,13 @@
       "communityCount": 6,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 1020,
+      "views": 1024,
       "postsCount": 3,
       "likeCount": 3,
       "createdAt": "2026-06-29T18:13:16.377Z",
       "updatedAt": "2026-08-17T00:15:25.726Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:35.717Z",
+      "lastAccessDate": "2026-12-28T16:29:26.871Z",
       "isCurated": false
     },
     {
@@ -2048,13 +2048,13 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 634,
+      "views": 635,
       "postsCount": 6,
       "likeCount": 1,
       "createdAt": "2026-07-01T06:40:51.746Z",
       "updatedAt": "2026-07-10T01:07:23.845Z",
       "versionUpdatedAt": "2026-07-10T01:05:20.477Z",
-      "lastAccessDate": "2026-12-27T13:13:36.334Z",
+      "lastAccessDate": "2026-12-28T16:29:31.826Z",
       "isCurated": false
     },
     {
@@ -2085,13 +2085,13 @@
       "communityCount": 5,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1032,
+      "views": 1034,
       "postsCount": 17,
       "likeCount": 4,
       "createdAt": "2026-07-03T06:55:03.340Z",
       "updatedAt": "2026-11-10T13:38:33.776Z",
       "versionUpdatedAt": "2026-07-03T16:13:10.804Z",
-      "lastAccessDate": "2026-12-27T13:13:38.951Z",
+      "lastAccessDate": "2026-12-28T16:29:45.282Z",
       "isCurated": false
     },
     {
@@ -2130,7 +2130,7 @@
       "createdAt": "2026-07-08T07:10:58.285Z",
       "updatedAt": "2026-08-16T12:59:59.660Z",
       "versionUpdatedAt": "2026-08-10T01:07:10.753Z",
-      "lastAccessDate": "2026-12-27T13:13:39.411Z",
+      "lastAccessDate": "2026-12-28T16:29:45.734Z",
       "isCurated": false
     },
     {
@@ -2167,13 +2167,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 580,
+      "views": 583,
       "postsCount": 1,
       "likeCount": 1,
       "createdAt": "2026-07-20T07:46:13.627Z",
       "updatedAt": "2026-07-20T16:41:11.005Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:40.260Z",
+      "lastAccessDate": "2026-12-28T16:29:46.386Z",
       "isCurated": false
     },
     {
@@ -2215,7 +2215,7 @@
       "createdAt": "2026-07-23T07:45:53.886Z",
       "updatedAt": "2026-07-25T17:48:45.896Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:40.520Z",
+      "lastAccessDate": "2026-12-28T16:29:46.585Z",
       "isCurated": false
     },
     {
@@ -2248,13 +2248,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 610,
+      "views": 613,
       "postsCount": 11,
       "likeCount": 3,
       "createdAt": "2026-07-27T06:40:31.462Z",
       "updatedAt": "2026-11-26T12:46:46.430Z",
       "versionUpdatedAt": "2026-11-26T12:46:45.190Z",
-      "lastAccessDate": "2026-12-27T13:13:40.910Z",
+      "lastAccessDate": "2026-12-28T16:29:47.008Z",
       "isCurated": false
     },
     {
@@ -2287,13 +2287,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1083,
+      "views": 1089,
       "postsCount": 31,
       "likeCount": 9,
       "createdAt": "2026-07-27T06:41:12.806Z",
       "updatedAt": "2026-12-23T06:11:25.873Z",
       "versionUpdatedAt": "2026-11-26T15:02:42.985Z",
-      "lastAccessDate": "2026-12-27T13:13:41.643Z",
+      "lastAccessDate": "2026-12-28T16:29:47.808Z",
       "isCurated": false
     },
     {
@@ -2332,7 +2332,7 @@
       "createdAt": "2026-07-27T11:53:43.041Z",
       "updatedAt": "2026-07-31T12:08:03.859Z",
       "versionUpdatedAt": "2026-07-31T12:08:03.859Z",
-      "lastAccessDate": "2026-12-27T13:13:42.070Z",
+      "lastAccessDate": "2026-12-28T16:29:48.195Z",
       "isCurated": false
     },
     {
@@ -2372,7 +2372,7 @@
       "createdAt": "2026-07-27T18:48:05.151Z",
       "updatedAt": "2026-07-27T18:48:05.151Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:43.484Z",
+      "lastAccessDate": "2026-12-28T16:29:48.925Z",
       "isCurated": false
     },
     {
@@ -2406,7 +2406,7 @@
       "createdAt": "2026-08-12T15:16:58.477Z",
       "updatedAt": "2026-08-12T15:16:58.477Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:43.960Z",
+      "lastAccessDate": "2026-12-28T16:29:49.464Z",
       "isCurated": false
     },
     {
@@ -2436,13 +2436,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 580,
+      "views": 587,
       "postsCount": 11,
       "likeCount": 5,
       "createdAt": "2026-08-17T07:12:34.455Z",
       "updatedAt": "2026-12-06T07:22:54.617Z",
       "versionUpdatedAt": "2026-09-19T21:31:55.599Z",
-      "lastAccessDate": "2026-12-27T13:13:44.404Z",
+      "lastAccessDate": "2026-12-28T16:29:49.975Z",
       "isCurated": false
     },
     {
@@ -2478,7 +2478,7 @@
       "createdAt": "2026-08-17T07:12:46.868Z",
       "updatedAt": "2026-08-17T07:12:46.868Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:44.564Z",
+      "lastAccessDate": "2026-12-28T16:29:50.107Z",
       "isCurated": false
     },
     {
@@ -2520,7 +2520,7 @@
       "createdAt": "2026-08-17T07:13:04.928Z",
       "updatedAt": "2026-08-17T07:13:04.928Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:44.709Z",
+      "lastAccessDate": "2026-12-28T16:29:50.290Z",
       "isCurated": false
     },
     {
@@ -2560,7 +2560,7 @@
       "createdAt": "2026-08-17T07:13:18.857Z",
       "updatedAt": "2026-08-17T07:13:18.857Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:44.906Z",
+      "lastAccessDate": "2026-12-28T16:29:50.410Z",
       "isCurated": false
     },
     {
@@ -2598,7 +2598,7 @@
       "createdAt": "2026-08-18T11:55:41.085Z",
       "updatedAt": "2026-09-02T06:36:46.796Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:45.233Z",
+      "lastAccessDate": "2026-12-28T16:29:50.685Z",
       "isCurated": false
     },
     {
@@ -2626,13 +2626,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 147,
+      "views": 148,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-08-20T16:36:17.095Z",
       "updatedAt": "2026-08-20T16:36:17.095Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:45.751Z",
+      "lastAccessDate": "2026-12-28T16:29:51.297Z",
       "isCurated": false
     },
     {
@@ -2665,13 +2665,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 544,
+      "views": 548,
       "postsCount": 12,
       "likeCount": 4,
       "createdAt": "2026-08-27T12:47:44.584Z",
       "updatedAt": "2026-11-26T13:08:14.467Z",
       "versionUpdatedAt": "2026-11-26T13:08:13.580Z",
-      "lastAccessDate": "2026-12-27T13:13:46.136Z",
+      "lastAccessDate": "2026-12-28T16:29:51.794Z",
       "isCurated": false
     },
     {
@@ -2699,13 +2699,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 163,
+      "views": 165,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-08-28T07:26:44.098Z",
       "updatedAt": "2026-08-28T07:26:44.098Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:46.271Z",
+      "lastAccessDate": "2026-12-28T16:29:51.960Z",
       "isCurated": false
     },
     {
@@ -2738,13 +2738,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 576,
+      "views": 579,
       "postsCount": 12,
       "likeCount": 7,
       "createdAt": "2026-08-28T14:06:30.751Z",
       "updatedAt": "2026-11-26T12:43:27.195Z",
       "versionUpdatedAt": "2026-11-26T12:43:26.308Z",
-      "lastAccessDate": "2026-12-27T13:13:46.809Z",
+      "lastAccessDate": "2026-12-28T16:29:52.416Z",
       "isCurated": false
     },
     {
@@ -2777,13 +2777,13 @@
       "communityCount": 33,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 5416,
-      "postsCount": 287,
-      "likeCount": 181,
+      "views": 5512,
+      "postsCount": 291,
+      "likeCount": 182,
       "createdAt": "2026-08-28T15:37:40.644Z",
-      "updatedAt": "2026-12-26T03:11:02.265Z",
+      "updatedAt": "2026-12-28T15:50:03.029Z",
       "versionUpdatedAt": "2026-12-02T15:02:58.608Z",
-      "lastAccessDate": "2026-12-27T13:13:47.263Z",
+      "lastAccessDate": "2026-12-28T16:29:52.911Z",
       "isCurated": false
     },
     {
@@ -2811,13 +2811,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 240,
+      "views": 245,
       "postsCount": 4,
       "likeCount": 1,
       "createdAt": "2026-08-31T15:50:18.668Z",
       "updatedAt": "2026-09-11T15:59:08.622Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:48.295Z",
+      "lastAccessDate": "2026-12-28T16:29:53.660Z",
       "isCurated": false
     },
     {
@@ -2845,13 +2845,13 @@
       "communityCount": 1,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 412,
+      "views": 423,
       "postsCount": 5,
       "likeCount": 0,
       "createdAt": "2026-08-31T15:50:35.073Z",
       "updatedAt": "2026-09-06T16:18:52.908Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:48.578Z",
+      "lastAccessDate": "2026-12-28T16:29:53.799Z",
       "isCurated": false
     },
     {
@@ -2879,13 +2879,13 @@
       "communityCount": 2,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 453,
+      "views": 457,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-08-31T15:50:39.547Z",
       "updatedAt": "2026-08-31T15:50:39.547Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:48.667Z",
+      "lastAccessDate": "2026-12-28T16:29:53.907Z",
       "isCurated": false
     },
     {
@@ -2913,13 +2913,13 @@
       "communityCount": 1,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 187,
+      "views": 188,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-08-31T15:50:44.158Z",
       "updatedAt": "2026-08-31T15:50:44.158Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:48.807Z",
+      "lastAccessDate": "2026-12-28T16:29:54.021Z",
       "isCurated": false
     },
     {
@@ -2952,13 +2952,13 @@
       "communityCount": 5,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 688,
+      "views": 691,
       "postsCount": 11,
       "likeCount": 6,
       "createdAt": "2026-08-31T15:51:14.641Z",
       "updatedAt": "2026-11-26T12:51:38.930Z",
       "versionUpdatedAt": "2026-11-26T12:51:37.407Z",
-      "lastAccessDate": "2026-12-27T13:13:49.498Z",
+      "lastAccessDate": "2026-12-28T16:29:54.424Z",
       "isCurated": false
     },
     {
@@ -2986,13 +2986,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 82,
+      "views": 83,
       "postsCount": 1,
       "likeCount": 1,
       "createdAt": "2026-08-31T15:51:27.454Z",
       "updatedAt": "2026-08-31T15:51:27.454Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:50.591Z",
+      "lastAccessDate": "2026-12-28T16:29:55.518Z",
       "isCurated": false
     },
     {
@@ -3026,7 +3026,7 @@
       "createdAt": "2026-08-31T15:52:18.866Z",
       "updatedAt": "2026-08-31T15:52:18.866Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:52.015Z",
+      "lastAccessDate": "2026-12-28T16:29:56.380Z",
       "isCurated": false
     },
     {
@@ -3060,7 +3060,7 @@
       "createdAt": "2026-08-31T15:52:46.409Z",
       "updatedAt": "2026-08-31T15:52:46.409Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:52.160Z",
+      "lastAccessDate": "2026-12-28T16:29:56.484Z",
       "isCurated": false
     },
     {
@@ -3093,13 +3093,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 177,
+      "views": 178,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-08-31T15:53:03.448Z",
       "updatedAt": "2026-09-24T01:26:14.367Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:52.215Z",
+      "lastAccessDate": "2026-12-28T16:29:56.561Z",
       "isCurated": false
     },
     {
@@ -3132,13 +3132,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 277,
+      "views": 281,
       "postsCount": 9,
       "likeCount": 2,
       "createdAt": "2026-09-11T14:54:28.401Z",
       "updatedAt": "2026-12-08T11:21:10.632Z",
       "versionUpdatedAt": "2026-12-08T11:16:46.429Z",
-      "lastAccessDate": "2026-12-27T13:13:53.125Z",
+      "lastAccessDate": "2026-12-28T16:29:57.698Z",
       "isCurated": false
     },
     {
@@ -3171,13 +3171,13 @@
       "communityCount": 16,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 2065,
+      "views": 2083,
       "postsCount": 65,
       "likeCount": 24,
       "createdAt": "2026-09-11T14:54:32.575Z",
       "updatedAt": "2026-12-24T00:54:43.896Z",
       "versionUpdatedAt": "2026-12-02T02:34:12.514Z",
-      "lastAccessDate": "2026-12-27T13:13:53.678Z",
+      "lastAccessDate": "2026-12-28T16:29:58.361Z",
       "isCurated": false
     },
     {
@@ -3220,7 +3220,7 @@
       "createdAt": "2026-09-11T14:54:41.893Z",
       "updatedAt": "2026-11-15T14:46:38.317Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:54.144Z",
+      "lastAccessDate": "2026-12-28T16:29:58.770Z",
       "isCurated": false
     },
     {
@@ -3251,13 +3251,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 200,
+      "views": 201,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-09-11T14:54:47.391Z",
       "updatedAt": "2026-09-11T14:54:47.391Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:56.537Z",
+      "lastAccessDate": "2026-12-28T16:30:00.345Z",
       "isCurated": false
     },
     {
@@ -3287,13 +3287,13 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 392,
+      "views": 393,
       "postsCount": 10,
       "likeCount": 1,
       "createdAt": "2026-09-11T14:55:46.840Z",
       "updatedAt": "2026-09-22T11:01:27.514Z",
       "versionUpdatedAt": "2026-09-22T11:01:27.514Z",
-      "lastAccessDate": "2026-12-27T13:13:57.319Z",
+      "lastAccessDate": "2026-12-28T16:30:01.006Z",
       "isCurated": false
     },
     {
@@ -3331,7 +3331,7 @@
       "createdAt": "2026-09-11T14:55:59.079Z",
       "updatedAt": "2026-09-11T14:55:59.079Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:57.730Z",
+      "lastAccessDate": "2026-12-28T16:30:01.328Z",
       "isCurated": false
     },
     {
@@ -3359,13 +3359,13 @@
       "communityCount": 1,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 313,
+      "views": 316,
       "postsCount": 2,
       "likeCount": 1,
       "createdAt": "2026-09-11T14:56:03.649Z",
       "updatedAt": "2026-12-10T02:27:38.387Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:59.429Z",
+      "lastAccessDate": "2026-12-28T16:30:02.491Z",
       "isCurated": false
     },
     {
@@ -3403,7 +3403,7 @@
       "createdAt": "2026-09-11T14:56:13.103Z",
       "updatedAt": "2026-09-18T19:32:35.249Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:13:59.918Z",
+      "lastAccessDate": "2026-12-28T16:30:02.887Z",
       "isCurated": false
     },
     {
@@ -3435,13 +3435,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 761,
+      "views": 766,
       "postsCount": 26,
       "likeCount": 15,
       "createdAt": "2026-09-11T14:56:25.943Z",
       "updatedAt": "2026-10-06T07:42:28.679Z",
       "versionUpdatedAt": "2026-10-06T07:42:28.679Z",
-      "lastAccessDate": "2026-12-27T13:14:00.255Z",
+      "lastAccessDate": "2026-12-28T16:30:03.134Z",
       "isCurated": false
     },
     {
@@ -3479,7 +3479,7 @@
       "createdAt": "2026-09-11T14:56:30.518Z",
       "updatedAt": "2026-10-01T17:49:07.823Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:01.490Z",
+      "lastAccessDate": "2026-12-28T16:30:04.033Z",
       "isCurated": false
     },
     {
@@ -3517,7 +3517,7 @@
       "createdAt": "2026-09-14T09:41:41.144Z",
       "updatedAt": "2026-10-18T17:45:52.837Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:02.588Z",
+      "lastAccessDate": "2026-12-28T16:30:04.807Z",
       "isCurated": false
     },
     {
@@ -3548,13 +3548,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 103,
+      "views": 104,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-09-14T09:41:53.429Z",
       "updatedAt": "2026-09-14T09:41:53.429Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:03.201Z",
+      "lastAccessDate": "2026-12-28T16:30:05.275Z",
       "isCurated": false
     },
     {
@@ -3587,13 +3587,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 332,
+      "views": 334,
       "postsCount": 5,
       "likeCount": 2,
       "createdAt": "2026-09-14T09:41:57.384Z",
       "updatedAt": "2026-11-26T13:17:01.429Z",
       "versionUpdatedAt": "2026-11-26T13:17:00.495Z",
-      "lastAccessDate": "2026-12-27T13:14:03.949Z",
+      "lastAccessDate": "2026-12-28T16:30:09.596Z",
       "isCurated": false
     },
     {
@@ -3626,13 +3626,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 709,
+      "views": 714,
       "postsCount": 27,
       "likeCount": 11,
       "createdAt": "2026-09-14T09:42:04.903Z",
       "updatedAt": "2026-12-02T01:03:08.789Z",
       "versionUpdatedAt": "2026-11-26T13:14:41.329Z",
-      "lastAccessDate": "2026-12-27T13:14:04.525Z",
+      "lastAccessDate": "2026-12-28T16:30:10.125Z",
       "isCurated": false
     },
     {
@@ -3665,13 +3665,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 560,
+      "views": 570,
       "postsCount": 7,
       "likeCount": 0,
       "createdAt": "2026-09-14T09:42:10.711Z",
       "updatedAt": "2026-11-26T13:04:41.726Z",
       "versionUpdatedAt": "2026-11-26T13:04:40.798Z",
-      "lastAccessDate": "2026-12-27T13:14:05.082Z",
+      "lastAccessDate": "2026-12-28T16:30:10.676Z",
       "isCurated": false
     },
     {
@@ -3704,13 +3704,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1076,
+      "views": 1082,
       "postsCount": 36,
       "likeCount": 11,
       "createdAt": "2026-09-14T09:42:20.646Z",
       "updatedAt": "2026-12-06T12:34:50.233Z",
       "versionUpdatedAt": "2026-12-02T00:51:47.849Z",
-      "lastAccessDate": "2026-12-27T13:14:05.581Z",
+      "lastAccessDate": "2026-12-28T16:30:11.200Z",
       "isCurated": false
     },
     {
@@ -3742,13 +3742,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 445,
+      "views": 446,
       "postsCount": 5,
       "likeCount": 4,
       "createdAt": "2026-09-14T13:24:21.848Z",
       "updatedAt": "2026-11-29T20:42:18.783Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:06.523Z",
+      "lastAccessDate": "2026-12-28T16:30:11.975Z",
       "isCurated": false
     },
     {
@@ -3780,13 +3780,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 262,
+      "views": 264,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-09-15T07:25:52.695Z",
       "updatedAt": "2026-09-15T07:25:52.695Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:06.968Z",
+      "lastAccessDate": "2026-12-28T16:30:12.316Z",
       "isCurated": false
     },
     {
@@ -3816,13 +3816,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 215,
+      "views": 217,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-09-15T07:25:59.389Z",
       "updatedAt": "2026-09-15T17:15:45.036Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:07.331Z",
+      "lastAccessDate": "2026-12-28T16:30:12.604Z",
       "isCurated": false
     },
     {
@@ -3856,7 +3856,7 @@
       "createdAt": "2026-09-15T13:15:23.178Z",
       "updatedAt": "2026-09-15T13:15:23.178Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:07.968Z",
+      "lastAccessDate": "2026-12-28T16:30:13.261Z",
       "isCurated": false
     },
     {
@@ -3889,13 +3889,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 254,
+      "views": 256,
       "postsCount": 4,
       "likeCount": 1,
       "createdAt": "2026-09-21T07:13:51.849Z",
       "updatedAt": "2026-10-21T17:37:02.042Z",
       "versionUpdatedAt": "2026-09-21T20:37:17.654Z",
-      "lastAccessDate": "2026-12-27T13:14:08.290Z",
+      "lastAccessDate": "2026-12-28T16:30:13.546Z",
       "isCurated": false
     },
     {
@@ -3933,7 +3933,7 @@
       "createdAt": "2026-09-21T07:13:57.066Z",
       "updatedAt": "2026-09-22T19:54:14.146Z",
       "versionUpdatedAt": "2026-09-22T09:13:00.848Z",
-      "lastAccessDate": "2026-12-27T13:14:08.684Z",
+      "lastAccessDate": "2026-12-28T16:30:13.845Z",
       "isCurated": false
     },
     {
@@ -3963,13 +3963,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 171,
+      "views": 172,
       "postsCount": 2,
       "likeCount": 0,
       "createdAt": "2026-09-22T07:11:32.455Z",
       "updatedAt": "2026-09-22T07:36:44.780Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:09.840Z",
+      "lastAccessDate": "2026-12-28T16:30:14.552Z",
       "isCurated": false
     },
     {
@@ -4001,13 +4001,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 152,
+      "views": 153,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-09-22T09:27:08.890Z",
       "updatedAt": "2026-09-22T09:27:08.890Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:10.224Z",
+      "lastAccessDate": "2026-12-28T16:30:14.885Z",
       "isCurated": false
     },
     {
@@ -4040,13 +4040,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 600,
+      "views": 604,
       "postsCount": 15,
       "likeCount": 7,
       "createdAt": "2026-09-23T06:40:26.727Z",
       "updatedAt": "2026-09-30T06:08:44.108Z",
       "versionUpdatedAt": "2026-09-30T06:08:44.108Z",
-      "lastAccessDate": "2026-12-27T13:14:11.365Z",
+      "lastAccessDate": "2026-12-28T16:30:15.648Z",
       "isCurated": false
     },
     {
@@ -4079,13 +4079,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 264,
+      "views": 270,
       "postsCount": 6,
       "likeCount": 2,
       "createdAt": "2026-09-24T07:14:57.036Z",
       "updatedAt": "2026-12-22T03:20:40.037Z",
       "versionUpdatedAt": "2026-11-26T13:09:18.014Z",
-      "lastAccessDate": "2026-12-27T13:14:11.999Z",
+      "lastAccessDate": "2026-12-28T16:30:16.304Z",
       "isCurated": false
     },
     {
@@ -4118,13 +4118,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 242,
+      "views": 245,
       "postsCount": 6,
       "likeCount": 3,
       "createdAt": "2026-09-24T07:15:01.505Z",
       "updatedAt": "2026-11-26T12:42:25.627Z",
       "versionUpdatedAt": "2026-11-26T12:42:24.702Z",
-      "lastAccessDate": "2026-12-27T13:14:12.551Z",
+      "lastAccessDate": "2026-12-28T16:30:16.854Z",
       "isCurated": false
     },
     {
@@ -4157,13 +4157,13 @@
       "communityCount": 5,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1010,
+      "views": 1020,
       "postsCount": 18,
       "likeCount": 4,
       "createdAt": "2026-09-24T07:15:06.052Z",
       "updatedAt": "2026-11-26T12:52:13.223Z",
       "versionUpdatedAt": "2026-11-26T12:52:12.255Z",
-      "lastAccessDate": "2026-12-27T13:14:13.091Z",
+      "lastAccessDate": "2026-12-28T16:30:17.360Z",
       "isCurated": false
     },
     {
@@ -4196,13 +4196,13 @@
       "communityCount": 5,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 858,
+      "views": 863,
       "postsCount": 24,
       "likeCount": 13,
       "createdAt": "2026-09-24T07:15:10.987Z",
       "updatedAt": "2026-11-30T19:27:16.033Z",
       "versionUpdatedAt": "2026-11-26T15:02:39.617Z",
-      "lastAccessDate": "2026-12-27T13:14:13.818Z",
+      "lastAccessDate": "2026-12-28T16:30:18.897Z",
       "isCurated": false
     },
     {
@@ -4235,13 +4235,13 @@
       "communityCount": 7,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 994,
+      "views": 995,
       "postsCount": 39,
       "likeCount": 12,
       "createdAt": "2026-09-24T07:15:16.077Z",
       "updatedAt": "2026-11-26T13:24:39.422Z",
       "versionUpdatedAt": "2026-11-26T12:48:59.375Z",
-      "lastAccessDate": "2026-12-27T13:14:14.391Z",
+      "lastAccessDate": "2026-12-28T16:30:19.394Z",
       "isCurated": false
     },
     {
@@ -4274,13 +4274,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 673,
+      "views": 679,
       "postsCount": 19,
       "likeCount": 2,
       "createdAt": "2026-09-24T12:42:43.188Z",
       "updatedAt": "2026-12-02T12:55:06.726Z",
       "versionUpdatedAt": "2026-12-02T12:54:39.386Z",
-      "lastAccessDate": "2026-12-27T13:14:14.974Z",
+      "lastAccessDate": "2026-12-28T16:30:20.009Z",
       "isCurated": false
     },
     {
@@ -4314,7 +4314,7 @@
       "createdAt": "2026-09-24T17:54:47.602Z",
       "updatedAt": "2026-09-24T17:54:47.602Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:15.169Z",
+      "lastAccessDate": "2026-12-28T16:30:20.165Z",
       "isCurated": false
     },
     {
@@ -4347,13 +4347,13 @@
       "communityCount": 13,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1702,
+      "views": 1720,
       "postsCount": 58,
       "likeCount": 31,
       "createdAt": "2026-09-28T07:15:50.198Z",
       "updatedAt": "2026-12-23T13:05:06.183Z",
       "versionUpdatedAt": "2026-11-26T13:07:43.536Z",
-      "lastAccessDate": "2026-12-27T13:14:16.481Z",
+      "lastAccessDate": "2026-12-28T16:30:22.058Z",
       "isCurated": false
     },
     {
@@ -4386,13 +4386,13 @@
       "communityCount": 5,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1267,
+      "views": 1281,
       "postsCount": 44,
       "likeCount": 20,
       "createdAt": "2026-09-28T07:15:58.034Z",
       "updatedAt": "2026-11-26T12:47:11.617Z",
       "versionUpdatedAt": "2026-11-26T12:47:10.767Z",
-      "lastAccessDate": "2026-12-27T13:14:17.149Z",
+      "lastAccessDate": "2026-12-28T16:30:22.652Z",
       "isCurated": false
     },
     {
@@ -4425,13 +4425,13 @@
       "communityCount": 14,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1267,
+      "views": 1270,
       "postsCount": 47,
       "likeCount": 25,
       "createdAt": "2026-09-28T07:16:08.964Z",
       "updatedAt": "2026-12-13T14:00:15.073Z",
       "versionUpdatedAt": "2026-11-26T12:31:17.310Z",
-      "lastAccessDate": "2026-12-27T13:14:17.601Z",
+      "lastAccessDate": "2026-12-28T16:30:23.177Z",
       "isCurated": false
     },
     {
@@ -4464,13 +4464,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 268,
+      "views": 269,
       "postsCount": 11,
       "likeCount": 5,
       "createdAt": "2026-09-28T07:16:39.626Z",
       "updatedAt": "2026-11-26T12:48:42.160Z",
       "versionUpdatedAt": "2026-11-26T12:48:40.525Z",
-      "lastAccessDate": "2026-12-27T13:14:18.099Z",
+      "lastAccessDate": "2026-12-28T16:30:23.719Z",
       "isCurated": false
     },
     {
@@ -4512,7 +4512,7 @@
       "createdAt": "2026-10-02T07:54:51.462Z",
       "updatedAt": "2026-10-03T22:25:39.504Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:19.350Z",
+      "lastAccessDate": "2026-12-28T16:30:24.654Z",
       "isCurated": false
     },
     {
@@ -4540,13 +4540,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 98,
+      "views": 99,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-10-02T07:54:56.907Z",
       "updatedAt": "2026-10-02T07:54:56.907Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:19.975Z",
+      "lastAccessDate": "2026-12-28T16:30:25.301Z",
       "isCurated": false
     },
     {
@@ -4579,13 +4579,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 507,
+      "views": 513,
       "postsCount": 18,
       "likeCount": 3,
       "createdAt": "2026-10-05T07:28:12.950Z",
       "updatedAt": "2026-12-20T15:09:07.577Z",
       "versionUpdatedAt": "2026-11-26T12:53:32.663Z",
-      "lastAccessDate": "2026-12-27T13:14:20.479Z",
+      "lastAccessDate": "2026-12-28T16:30:25.718Z",
       "isCurated": false
     },
     {
@@ -4615,13 +4615,13 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 372,
+      "views": 374,
       "postsCount": 3,
       "likeCount": 2,
       "createdAt": "2026-10-05T07:28:19.460Z",
       "updatedAt": "2026-10-29T15:04:08.263Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:21.093Z",
+      "lastAccessDate": "2026-12-28T16:30:26.231Z",
       "isCurated": false
     },
     {
@@ -4654,13 +4654,13 @@
       "communityCount": 9,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1182,
+      "views": 1195,
       "postsCount": 41,
       "likeCount": 30,
       "createdAt": "2026-10-05T12:11:01.132Z",
       "updatedAt": "2026-12-18T02:20:10.544Z",
       "versionUpdatedAt": "2026-12-02T02:33:43.433Z",
-      "lastAccessDate": "2026-12-27T13:14:22.123Z",
+      "lastAccessDate": "2026-12-28T16:30:27.065Z",
       "isCurated": false
     },
     {
@@ -4693,13 +4693,13 @@
       "communityCount": 8,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 729,
+      "views": 735,
       "postsCount": 29,
       "likeCount": 8,
       "createdAt": "2026-10-05T12:11:06.834Z",
       "updatedAt": "2026-12-03T10:08:18.687Z",
       "versionUpdatedAt": "2026-11-26T12:45:12.838Z",
-      "lastAccessDate": "2026-12-27T13:14:23.022Z",
+      "lastAccessDate": "2026-12-28T16:30:27.879Z",
       "isCurated": false
     },
     {
@@ -4732,13 +4732,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 245,
+      "views": 249,
       "postsCount": 4,
       "likeCount": 0,
       "createdAt": "2026-10-05T12:29:49.958Z",
       "updatedAt": "2026-11-26T13:10:00.651Z",
       "versionUpdatedAt": "2026-11-26T13:09:59.607Z",
-      "lastAccessDate": "2026-12-27T13:14:23.704Z",
+      "lastAccessDate": "2026-12-28T16:30:28.413Z",
       "isCurated": false
     },
     {
@@ -4771,13 +4771,13 @@
       "communityCount": 8,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1102,
+      "views": 1110,
       "postsCount": 46,
       "likeCount": 13,
       "createdAt": "2026-10-05T16:18:27.817Z",
       "updatedAt": "2026-11-26T13:13:07.780Z",
       "versionUpdatedAt": "2026-11-26T13:13:06.189Z",
-      "lastAccessDate": "2026-12-27T13:14:24.684Z",
+      "lastAccessDate": "2026-12-28T16:30:29.247Z",
       "isCurated": false
     },
     {
@@ -4810,13 +4810,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 464,
+      "views": 466,
       "postsCount": 6,
       "likeCount": 2,
       "createdAt": "2026-10-06T12:14:50.471Z",
       "updatedAt": "2026-11-26T12:40:55.451Z",
       "versionUpdatedAt": "2026-11-26T12:40:45.920Z",
-      "lastAccessDate": "2026-12-27T13:14:26.291Z",
+      "lastAccessDate": "2026-12-28T16:30:30.466Z",
       "isCurated": false
     },
     {
@@ -4849,13 +4849,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 678,
+      "views": 687,
       "postsCount": 15,
       "likeCount": 6,
       "createdAt": "2026-10-07T07:16:15.980Z",
       "updatedAt": "2026-12-09T12:44:25.171Z",
       "versionUpdatedAt": "2026-11-26T13:07:13.819Z",
-      "lastAccessDate": "2026-12-27T13:14:26.864Z",
+      "lastAccessDate": "2026-12-28T16:30:30.997Z",
       "isCurated": false
     },
     {
@@ -4888,13 +4888,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 302,
+      "views": 305,
       "postsCount": 5,
       "likeCount": 1,
       "createdAt": "2026-10-07T07:16:21.522Z",
       "updatedAt": "2026-11-26T15:02:41.273Z",
       "versionUpdatedAt": "2026-11-26T15:02:41.265Z",
-      "lastAccessDate": "2026-12-27T13:14:27.342Z",
+      "lastAccessDate": "2026-12-28T16:30:31.550Z",
       "isCurated": false
     },
     {
@@ -4927,13 +4927,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 308,
+      "views": 309,
       "postsCount": 6,
       "likeCount": 3,
       "createdAt": "2026-10-07T07:16:25.936Z",
       "updatedAt": "2026-11-26T12:46:09.155Z",
       "versionUpdatedAt": "2026-11-26T12:46:08.197Z",
-      "lastAccessDate": "2026-12-27T13:14:27.916Z",
+      "lastAccessDate": "2026-12-28T16:30:32.106Z",
       "isCurated": false
     },
     {
@@ -4966,13 +4966,13 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 318,
+      "views": 323,
       "postsCount": 9,
       "likeCount": 5,
       "createdAt": "2026-10-07T10:39:09.466Z",
       "updatedAt": "2026-11-26T12:47:34.889Z",
       "versionUpdatedAt": "2026-11-26T12:47:33.709Z",
-      "lastAccessDate": "2026-12-27T13:14:28.495Z",
+      "lastAccessDate": "2026-12-28T16:30:32.719Z",
       "isCurated": false
     },
     {
@@ -5005,13 +5005,13 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 652,
+      "views": 658,
       "postsCount": 5,
       "likeCount": 2,
       "createdAt": "2026-10-07T10:39:14.697Z",
       "updatedAt": "2026-11-26T13:25:46.065Z",
       "versionUpdatedAt": "2026-11-26T13:25:45.186Z",
-      "lastAccessDate": "2026-12-27T13:14:29.139Z",
+      "lastAccessDate": "2026-12-28T16:30:33.422Z",
       "isCurated": false
     },
     {
@@ -5044,13 +5044,13 @@
       "communityCount": 5,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 417,
+      "views": 426,
       "postsCount": 13,
       "likeCount": 8,
       "createdAt": "2026-10-07T10:39:18.908Z",
       "updatedAt": "2026-11-26T13:03:40.030Z",
       "versionUpdatedAt": "2026-11-26T13:03:39.080Z",
-      "lastAccessDate": "2026-12-27T13:14:29.652Z",
+      "lastAccessDate": "2026-12-28T16:30:34.037Z",
       "isCurated": false
     },
     {
@@ -5083,13 +5083,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 516,
+      "views": 519,
       "postsCount": 13,
       "likeCount": 3,
       "createdAt": "2026-10-07T15:10:35.920Z",
       "updatedAt": "2026-11-26T12:42:57.037Z",
       "versionUpdatedAt": "2026-11-26T12:42:56.139Z",
-      "lastAccessDate": "2026-12-27T13:14:30.221Z",
+      "lastAccessDate": "2026-12-28T16:30:34.551Z",
       "isCurated": false
     },
     {
@@ -5122,13 +5122,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 220,
+      "views": 226,
       "postsCount": 9,
       "likeCount": 5,
       "createdAt": "2026-10-08T06:38:00.756Z",
       "updatedAt": "2026-11-26T12:51:13.431Z",
       "versionUpdatedAt": "2026-11-26T12:51:12.172Z",
-      "lastAccessDate": "2026-12-27T13:14:30.799Z",
+      "lastAccessDate": "2026-12-28T16:30:35.106Z",
       "isCurated": false
     },
     {
@@ -5161,13 +5161,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 329,
+      "views": 332,
       "postsCount": 6,
       "likeCount": 2,
       "createdAt": "2026-10-08T13:56:37.487Z",
       "updatedAt": "2026-11-26T13:00:34.559Z",
       "versionUpdatedAt": "2026-11-26T13:00:33.590Z",
-      "lastAccessDate": "2026-12-27T13:14:31.389Z",
+      "lastAccessDate": "2026-12-28T16:30:35.652Z",
       "isCurated": false
     },
     {
@@ -5237,13 +5237,13 @@
       "communityCount": 8,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 671,
+      "views": 678,
       "postsCount": 25,
       "likeCount": 16,
       "createdAt": "2026-10-12T07:00:20.036Z",
       "updatedAt": "2026-11-26T12:56:54.286Z",
       "versionUpdatedAt": "2026-11-26T12:56:53.349Z",
-      "lastAccessDate": "2026-12-27T13:14:32.077Z",
+      "lastAccessDate": "2026-12-28T16:30:36.395Z",
       "isCurated": false
     },
     {
@@ -5276,13 +5276,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 285,
+      "views": 287,
       "postsCount": 7,
       "likeCount": 5,
       "createdAt": "2026-10-12T11:05:55.120Z",
       "updatedAt": "2026-11-26T12:49:59.520Z",
       "versionUpdatedAt": "2026-11-26T12:49:58.622Z",
-      "lastAccessDate": "2026-12-27T13:14:32.690Z",
+      "lastAccessDate": "2026-12-28T16:30:36.914Z",
       "isCurated": false
     },
     {
@@ -5310,13 +5310,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 189,
+      "views": 190,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-10-12T15:29:10.045Z",
       "updatedAt": "2026-10-12T15:29:10.045Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:33.258Z",
+      "lastAccessDate": "2026-12-28T16:30:37.577Z",
       "isCurated": false
     },
     {
@@ -5350,13 +5350,13 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 672,
+      "views": 675,
       "postsCount": 18,
       "likeCount": 4,
       "createdAt": "2026-10-12T16:18:35.778Z",
       "updatedAt": "2026-12-11T22:37:29.384Z",
       "versionUpdatedAt": "2026-12-04T21:11:58.605Z",
-      "lastAccessDate": "2026-12-27T13:14:33.778Z",
+      "lastAccessDate": "2026-12-28T16:30:38.001Z",
       "isCurated": false
     },
     {
@@ -5389,13 +5389,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 348,
+      "views": 350,
       "postsCount": 3,
       "likeCount": 2,
       "createdAt": "2026-10-13T08:08:47.062Z",
       "updatedAt": "2026-10-19T13:37:45.891Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:34.041Z",
+      "lastAccessDate": "2026-12-28T16:30:38.294Z",
       "isCurated": false
     },
     {
@@ -5428,13 +5428,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 258,
+      "views": 261,
       "postsCount": 3,
       "likeCount": 4,
       "createdAt": "2026-10-14T10:23:34.133Z",
       "updatedAt": "2026-10-20T19:46:03.295Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:35.531Z",
+      "lastAccessDate": "2026-12-28T16:30:39.374Z",
       "isCurated": false
     },
     {
@@ -5467,13 +5467,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 384,
+      "views": 391,
       "postsCount": 10,
       "likeCount": 4,
       "createdAt": "2026-10-20T10:53:29.285Z",
       "updatedAt": "2026-11-26T15:02:37.931Z",
       "versionUpdatedAt": "2026-11-26T15:02:37.923Z",
-      "lastAccessDate": "2026-12-27T13:14:36.682Z",
+      "lastAccessDate": "2026-12-28T16:30:40.677Z",
       "isCurated": false
     },
     {
@@ -5505,13 +5505,13 @@
       "communityCount": 7,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 958,
+      "views": 963,
       "postsCount": 39,
       "likeCount": 22,
       "createdAt": "2026-10-29T14:34:23.180Z",
       "updatedAt": "2026-12-02T12:37:50.752Z",
       "versionUpdatedAt": "2026-12-02T12:37:50.735Z",
-      "lastAccessDate": "2026-12-27T13:14:37.347Z",
+      "lastAccessDate": "2026-12-28T16:30:41.409Z",
       "isCurated": false
     },
     {
@@ -5542,13 +5542,13 @@
       "communityCount": 8,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 755,
+      "views": 768,
       "postsCount": 21,
       "likeCount": 4,
       "createdAt": "2026-10-30T06:58:06.150Z",
       "updatedAt": "2026-12-01T19:36:40.955Z",
       "versionUpdatedAt": "2026-11-09T13:06:15.955Z",
-      "lastAccessDate": "2026-12-27T13:14:38.009Z",
+      "lastAccessDate": "2026-12-28T16:30:42.040Z",
       "isCurated": false
     },
     {
@@ -5582,13 +5582,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 504,
+      "views": 507,
       "postsCount": 17,
       "likeCount": 9,
       "createdAt": "2026-10-30T06:58:23.491Z",
       "updatedAt": "2026-11-25T09:57:14.610Z",
       "versionUpdatedAt": "2026-11-25T09:57:14.577Z",
-      "lastAccessDate": "2026-12-27T13:14:39.497Z",
+      "lastAccessDate": "2026-12-28T16:30:43.560Z",
       "isCurated": false
     },
     {
@@ -5622,13 +5622,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 76,
+      "views": 77,
       "postsCount": 1,
       "likeCount": 1,
       "createdAt": "2026-11-02T15:43:00.364Z",
       "updatedAt": "2026-11-02T15:43:00.364Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:39.880Z",
+      "lastAccessDate": "2026-12-28T16:30:43.964Z",
       "isCurated": false
     },
     {
@@ -5662,13 +5662,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 388,
+      "views": 392,
       "postsCount": 7,
       "likeCount": 0,
       "createdAt": "2026-11-03T08:21:02.300Z",
       "updatedAt": "2026-11-25T09:58:48.311Z",
       "versionUpdatedAt": "2026-11-25T09:58:48.280Z",
-      "lastAccessDate": "2026-12-27T13:14:40.495Z",
+      "lastAccessDate": "2026-12-28T16:30:44.521Z",
       "isCurated": false
     },
     {
@@ -5702,13 +5702,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 165,
+      "views": 168,
       "postsCount": 3,
       "likeCount": 0,
       "createdAt": "2026-11-03T08:21:09.802Z",
       "updatedAt": "2026-11-04T11:51:23.674Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:40.529Z",
+      "lastAccessDate": "2026-12-28T16:30:44.616Z",
       "isCurated": false
     },
     {
@@ -5748,7 +5748,7 @@
       "createdAt": "2026-11-04T09:47:12.284Z",
       "updatedAt": "2026-11-16T18:56:18.223Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:41.242Z",
+      "lastAccessDate": "2026-12-28T16:30:45.079Z",
       "isCurated": false
     },
     {
@@ -5781,13 +5781,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 310,
+      "views": 313,
       "postsCount": 8,
       "likeCount": 6,
       "createdAt": "2026-11-04T09:55:12.644Z",
       "updatedAt": "2026-12-02T01:00:51.596Z",
       "versionUpdatedAt": "2026-11-26T13:29:02.747Z",
-      "lastAccessDate": "2026-12-27T13:14:41.829Z",
+      "lastAccessDate": "2026-12-28T16:30:45.570Z",
       "isCurated": false
     },
     {
@@ -5820,13 +5820,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 341,
+      "views": 343,
       "postsCount": 5,
       "likeCount": 3,
       "createdAt": "2026-11-04T10:05:09.851Z",
       "updatedAt": "2026-11-26T13:05:05.269Z",
       "versionUpdatedAt": "2026-11-26T13:05:04.387Z",
-      "lastAccessDate": "2026-12-27T13:14:42.264Z",
+      "lastAccessDate": "2026-12-28T16:30:46.095Z",
       "isCurated": false
     },
     {
@@ -5859,13 +5859,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 476,
+      "views": 482,
       "postsCount": 16,
       "likeCount": 10,
       "createdAt": "2026-11-04T11:59:03.723Z",
       "updatedAt": "2026-12-23T22:20:47.938Z",
       "versionUpdatedAt": "2026-12-01T22:41:30.811Z",
-      "lastAccessDate": "2026-12-27T13:14:42.918Z",
+      "lastAccessDate": "2026-12-28T16:30:46.588Z",
       "isCurated": false
     },
     {
@@ -5897,13 +5897,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 494,
+      "views": 500,
       "postsCount": 17,
       "likeCount": 6,
       "createdAt": "2026-11-05T20:57:21.445Z",
       "updatedAt": "2026-12-02T12:40:58.857Z",
       "versionUpdatedAt": "2026-12-02T12:40:58.848Z",
-      "lastAccessDate": "2026-12-27T13:14:43.507Z",
+      "lastAccessDate": "2026-12-28T16:30:47.216Z",
       "isCurated": false
     },
     {
@@ -5942,7 +5942,7 @@
       "createdAt": "2026-11-05T20:57:25.398Z",
       "updatedAt": "2026-11-05T20:57:25.398Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:43.820Z",
+      "lastAccessDate": "2026-12-28T16:30:47.562Z",
       "isCurated": false
     },
     {
@@ -5975,13 +5975,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 166,
+      "views": 167,
       "postsCount": 3,
       "likeCount": 1,
       "createdAt": "2026-11-05T21:07:14.172Z",
       "updatedAt": "2026-11-26T12:45:47.485Z",
       "versionUpdatedAt": "2026-11-26T12:45:46.266Z",
-      "lastAccessDate": "2026-12-27T13:14:44.218Z",
+      "lastAccessDate": "2026-12-28T16:30:48.022Z",
       "isCurated": false
     },
     {
@@ -6014,13 +6014,13 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 562,
+      "views": 569,
       "postsCount": 20,
       "likeCount": 8,
       "createdAt": "2026-11-05T21:07:19.274Z",
       "updatedAt": "2026-12-21T20:48:26.067Z",
       "versionUpdatedAt": "2026-12-01T22:41:58.850Z",
-      "lastAccessDate": "2026-12-27T13:14:45.074Z",
+      "lastAccessDate": "2026-12-28T16:30:48.885Z",
       "isCurated": false
     },
     {
@@ -6053,13 +6053,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 446,
+      "views": 449,
       "postsCount": 14,
       "likeCount": 4,
       "createdAt": "2026-11-05T21:07:25.643Z",
       "updatedAt": "2026-12-01T17:21:31.885Z",
       "versionUpdatedAt": "2026-11-26T13:19:42.466Z",
-      "lastAccessDate": "2026-12-27T13:14:45.545Z",
+      "lastAccessDate": "2026-12-28T16:30:49.374Z",
       "isCurated": false
     },
     {
@@ -6092,13 +6092,13 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 229,
+      "views": 231,
       "postsCount": 3,
       "likeCount": 1,
       "createdAt": "2026-11-05T21:07:33.806Z",
       "updatedAt": "2026-12-02T01:02:29.705Z",
       "versionUpdatedAt": "2026-11-26T13:16:18.986Z",
-      "lastAccessDate": "2026-12-27T13:14:46.163Z",
+      "lastAccessDate": "2026-12-28T16:30:50.118Z",
       "isCurated": false
     },
     {
@@ -6126,13 +6126,13 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 220,
+      "views": 221,
       "postsCount": 5,
       "likeCount": 0,
       "createdAt": "2026-11-06T07:47:26.345Z",
       "updatedAt": "2026-11-28T02:18:10.656Z",
       "versionUpdatedAt": "2026-11-09T13:07:28.162Z",
-      "lastAccessDate": "2026-12-27T13:14:46.891Z",
+      "lastAccessDate": "2026-12-28T16:30:50.963Z",
       "isCurated": false
     },
     {
@@ -6168,7 +6168,7 @@
       "createdAt": "2026-11-08T16:00:53.692Z",
       "updatedAt": "2026-11-08T16:00:53.692Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:47.308Z",
+      "lastAccessDate": "2026-12-28T16:30:51.431Z",
       "isCurated": false
     },
     {
@@ -6201,13 +6201,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 214,
+      "views": 215,
       "postsCount": 3,
       "likeCount": 0,
       "createdAt": "2026-11-09T07:24:06.786Z",
       "updatedAt": "2026-11-26T12:41:56.238Z",
       "versionUpdatedAt": "2026-11-26T12:41:55.336Z",
-      "lastAccessDate": "2026-12-27T13:14:47.803Z",
+      "lastAccessDate": "2026-12-28T16:30:51.859Z",
       "isCurated": false
     },
     {
@@ -6238,13 +6238,13 @@
       "communityCount": 6,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 878,
+      "views": 908,
       "postsCount": 22,
       "likeCount": 16,
       "createdAt": "2026-11-09T13:26:55.225Z",
       "updatedAt": "2026-12-25T12:17:37.949Z",
       "versionUpdatedAt": "2026-11-25T09:01:31.346Z",
-      "lastAccessDate": "2026-12-27T13:14:48.347Z",
+      "lastAccessDate": "2026-12-28T16:30:52.530Z",
       "isCurated": false
     },
     {
@@ -6281,7 +6281,7 @@
       "createdAt": "2026-11-10T08:54:08.951Z",
       "updatedAt": "2026-11-10T08:54:08.951Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:49.016Z",
+      "lastAccessDate": "2026-12-28T16:30:53.148Z",
       "isCurated": false
     },
     {
@@ -6309,13 +6309,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 124,
+      "views": 126,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-11-10T08:54:21.223Z",
       "updatedAt": "2026-11-10T08:54:21.223Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:49.234Z",
+      "lastAccessDate": "2026-12-28T16:30:53.467Z",
       "isCurated": false
     },
     {
@@ -6348,13 +6348,13 @@
       "communityCount": 8,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1038,
+      "views": 1070,
       "postsCount": 42,
       "likeCount": 28,
       "createdAt": "2026-11-11T11:49:06.044Z",
       "updatedAt": "2026-12-25T18:26:21.479Z",
       "versionUpdatedAt": "2026-12-04T12:42:32.189Z",
-      "lastAccessDate": "2026-12-27T13:14:50.021Z",
+      "lastAccessDate": "2026-12-28T16:30:54.264Z",
       "isCurated": false
     },
     {
@@ -6390,7 +6390,7 @@
       "createdAt": "2026-11-18T09:21:01.357Z",
       "updatedAt": "2026-11-20T11:20:19.644Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:52.462Z",
+      "lastAccessDate": "2026-12-28T16:30:56.728Z",
       "isCurated": false
     },
     {
@@ -6421,13 +6421,13 @@
       "communityCount": 1,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 432,
+      "views": 451,
       "postsCount": 2,
       "likeCount": 1,
       "createdAt": "2026-11-21T11:20:49.947Z",
       "updatedAt": "2026-12-19T20:59:36.788Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:52.928Z",
+      "lastAccessDate": "2026-12-28T16:30:57.187Z",
       "isCurated": false
     },
     {
@@ -6458,13 +6458,13 @@
       "communityCount": 2,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 255,
+      "views": 260,
       "postsCount": 8,
       "likeCount": 5,
       "createdAt": "2026-11-21T11:21:18.861Z",
       "updatedAt": "2026-11-23T08:39:37.530Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:53.486Z",
+      "lastAccessDate": "2026-12-28T16:30:57.870Z",
       "isCurated": false
     },
     {
@@ -6496,13 +6496,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 51,
+      "views": 52,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-11-23T08:33:24.480Z",
       "updatedAt": "2026-11-23T08:33:24.480Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:53.952Z",
+      "lastAccessDate": "2026-12-28T16:30:58.326Z",
       "isCurated": false
     },
     {
@@ -6538,13 +6538,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 644,
+      "views": 665,
       "postsCount": 23,
       "likeCount": 7,
       "createdAt": "2026-11-23T08:33:29.673Z",
       "updatedAt": "2026-12-27T07:58:49.931Z",
       "versionUpdatedAt": "2026-12-27T07:58:49.923Z",
-      "lastAccessDate": "2026-12-27T13:04:39.263Z",
+      "lastAccessDate": "2026-12-28T16:30:58.718Z",
       "isCurated": false
     },
     {
@@ -6579,13 +6579,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 488,
+      "views": 497,
       "postsCount": 4,
       "likeCount": 4,
       "createdAt": "2026-11-23T08:34:06.491Z",
       "updatedAt": "2026-12-02T08:33:03.589Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:54.057Z",
+      "lastAccessDate": "2026-12-28T16:30:59.718Z",
       "isCurated": false
     },
     {
@@ -6624,7 +6624,7 @@
       "createdAt": "2026-11-23T08:34:54.491Z",
       "updatedAt": "2026-12-21T23:08:41.017Z",
       "versionUpdatedAt": "2026-12-21T23:08:41.010Z",
-      "lastAccessDate": "2026-12-27T13:14:54.391Z",
+      "lastAccessDate": "2026-12-28T16:30:59.946Z",
       "isCurated": false
     },
     {
@@ -6663,7 +6663,7 @@
       "createdAt": "2026-11-23T11:58:33.830Z",
       "updatedAt": "2026-12-21T23:06:38.123Z",
       "versionUpdatedAt": "2026-12-21T23:06:38.115Z",
-      "lastAccessDate": "2026-12-27T13:14:54.843Z",
+      "lastAccessDate": "2026-12-28T16:31:00.266Z",
       "isCurated": false
     },
     {
@@ -6695,13 +6695,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 68,
+      "views": 69,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-11-24T09:08:08.539Z",
       "updatedAt": "2026-11-24T09:08:08.539Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:55.237Z",
+      "lastAccessDate": "2026-12-28T16:31:00.694Z",
       "isCurated": false
     },
     {
@@ -6737,13 +6737,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 312,
+      "views": 316,
       "postsCount": 4,
       "likeCount": 2,
       "createdAt": "2026-11-27T08:12:35.190Z",
       "updatedAt": "2026-12-01T14:33:10.794Z",
       "versionUpdatedAt": "2026-12-01T14:33:10.786Z",
-      "lastAccessDate": "2026-12-27T13:14:55.582Z",
+      "lastAccessDate": "2026-12-28T16:31:00.915Z",
       "isCurated": false
     },
     {
@@ -6777,13 +6777,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 98,
+      "views": 100,
       "postsCount": 1,
       "likeCount": 1,
       "createdAt": "2026-11-30T09:19:08.659Z",
       "updatedAt": "2026-11-30T09:25:27.734Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:56.062Z",
+      "lastAccessDate": "2026-12-28T16:31:01.264Z",
       "isCurated": false
     },
     {
@@ -6823,13 +6823,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 289,
+      "views": 299,
       "postsCount": 8,
       "likeCount": 2,
       "createdAt": "2026-11-30T09:19:16.298Z",
       "updatedAt": "2026-12-20T02:48:56.460Z",
       "versionUpdatedAt": "2026-12-10T07:00:09.225Z",
-      "lastAccessDate": "2026-12-27T13:14:56.495Z",
+      "lastAccessDate": "2026-12-28T16:31:01.669Z",
       "isCurated": false
     },
     {
@@ -6862,13 +6862,13 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 376,
+      "views": 384,
       "postsCount": 15,
       "likeCount": 13,
       "createdAt": "2026-11-30T09:19:25.772Z",
       "updatedAt": "2026-12-22T09:18:29.090Z",
       "versionUpdatedAt": "2026-12-21T23:11:18.928Z",
-      "lastAccessDate": "2026-12-27T13:14:56.943Z",
+      "lastAccessDate": "2026-12-28T16:31:02.191Z",
       "isCurated": false
     },
     {
@@ -6902,13 +6902,13 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 106,
+      "views": 108,
       "postsCount": 3,
       "likeCount": 1,
       "createdAt": "2026-11-30T09:19:33.147Z",
       "updatedAt": "2026-12-06T23:42:11.578Z",
       "versionUpdatedAt": "2026-12-06T23:42:11.570Z",
-      "lastAccessDate": "2026-12-27T13:14:57.185Z",
+      "lastAccessDate": "2026-12-28T16:31:02.543Z",
       "isCurated": false
     },
     {
@@ -6942,13 +6942,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 102,
+      "views": 104,
       "postsCount": 2,
       "likeCount": 1,
       "createdAt": "2026-11-30T09:20:06.207Z",
       "updatedAt": "2026-11-30T09:43:19.202Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:57.736Z",
+      "lastAccessDate": "2026-12-28T16:31:03.083Z",
       "isCurated": false
     },
     {
@@ -6980,13 +6980,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 206,
+      "views": 211,
       "postsCount": 1,
       "likeCount": 2,
       "createdAt": "2026-12-03T13:05:12.749Z",
       "updatedAt": "2026-12-03T13:05:12.749Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:58.466Z",
+      "lastAccessDate": "2026-12-28T16:31:03.641Z",
       "isCurated": false
     },
     {
@@ -7022,13 +7022,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 136,
+      "views": 146,
       "postsCount": 1,
       "likeCount": 3,
       "createdAt": "2026-12-08T07:55:30.043Z",
       "updatedAt": "2026-12-08T07:55:30.043Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:58.938Z",
+      "lastAccessDate": "2026-12-28T16:31:04.068Z",
       "isCurated": false
     },
     {
@@ -7056,13 +7056,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 150,
+      "views": 156,
       "postsCount": 6,
       "likeCount": 2,
       "createdAt": "2026-12-08T07:55:45.562Z",
       "updatedAt": "2026-12-09T15:33:46.485Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:14:59.368Z",
+      "lastAccessDate": "2026-12-28T16:31:04.537Z",
       "isCurated": false
     },
     {
@@ -7094,13 +7094,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 169,
+      "views": 176,
       "postsCount": 1,
       "likeCount": 2,
       "createdAt": "2026-12-10T12:51:38.561Z",
       "updatedAt": "2026-12-10T12:51:38.561Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:15:00.237Z",
+      "lastAccessDate": "2026-12-28T16:31:05.463Z",
       "isCurated": false
     },
     {
@@ -7133,13 +7133,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": false,
-      "views": 113,
+      "views": 118,
       "postsCount": 1,
       "likeCount": 3,
       "createdAt": "2026-12-15T07:08:54.307Z",
       "updatedAt": "2026-12-15T07:08:54.307Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:15:00.608Z",
+      "lastAccessDate": "2026-12-28T16:31:05.799Z",
       "isCurated": false
     },
     {
@@ -7174,13 +7174,13 @@
       "communityCount": 0,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 90,
+      "views": 96,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-12-18T09:03:27.695Z",
       "updatedAt": "2026-12-18T09:03:27.695Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:15:01.483Z",
+      "lastAccessDate": "2026-12-28T16:31:06.514Z",
       "isCurated": false
     },
     {
@@ -7211,13 +7211,13 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 137,
+      "views": 150,
       "postsCount": 6,
       "likeCount": 2,
       "createdAt": "2026-12-18T09:03:42.780Z",
       "updatedAt": "2026-12-19T15:09:00.217Z",
       "versionUpdatedAt": "2026-12-19T15:00:10.906Z",
-      "lastAccessDate": "2026-12-27T13:15:01.962Z",
+      "lastAccessDate": "2026-12-28T16:31:06.998Z",
       "isCurated": false
     },
     {
@@ -7250,13 +7250,92 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 35,
+      "views": 42,
       "postsCount": 1,
       "likeCount": 1,
       "createdAt": "2026-12-22T09:55:28.440Z",
       "updatedAt": "2026-12-22T09:55:28.440Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-27T13:15:02.334Z",
+      "lastAccessDate": "2026-12-28T16:31:07.314Z",
+      "isCurated": false
+    },
+    {
+      "appKey": "forum:16942",
+      "sourceOrigin": "forum",
+      "topicId": 16942,
+      "reviewId": 200,
+      "slug": "airgap-review-by-kongeskog",
+      "name": "AirGap",
+      "category": "utilities",
+      "apkLink": "https://github.com/kongeskog/airgap/releases/download/v1.0.0/Airgap-1.0.0.apk",
+      "apkVersion": "1.0.0",
+      "apkChecksum": "814bcd2b059fd56a7a59f0ea1cd765d62c1e196a474349174243c1f5fa266742",
+      "description": "I built **Airgap**, a minimal, E Ink-native app for the Mudita Kompakt that automatically tracks how much time you spend in **Offline+ mode** using the physical switch on the side of the phone.\n\nIt turns flipping the Offline+ slider into a quiet daily habit—logging your disconnected hours, daily goal streaks, and long-term milestones completely offline.\n\n### What it does\n- **Automatic Offline+ switch tracking:** Detects when you slide the physical Offline+ switch on or off in the background (with a silent foreground monitor so DuraSpeed doesn't stop it while the screen is off). Accidental flicks under 10 seconds are ignored.\n- **Today (single screen, no scrolling):** Shows your live `AIRGAPPED` / `CONNECTED` state, active session timer, progress toward your daily offline goal, current streak, rank, and lifetime hours.\n- **History (single screen, no scrolling):** 7-day and 30-day monochrome ink bar charts with a dotted daily goal line, period stats (avg/day, best day, longest session), and a tappable **Sessions** log.\n- **Ranks & Milestones:** 7 lifetime ranks (*First Static* → *Off-Grid Ghost*), 10 unlockable monochrome milestone badges, and configurable daily goals (`30m` to `8h`).\n- **Built for E Ink:** Pure black on white with Mudita Mindful Design (MMD), zero animations, zero greys, and explicit minute-boundary redraws.\n\n### Privacy & Permissions\n- **100% offline:** Does not request `INTERNET` permission—zero network calls, accounts, or analytics. All session data stays strictly on your phone.\n- Only uses a silent background monitor and boot-restore receiver so tracking continues across screen-off hours and reboots.\n\n### Download & Source\n- **Latest APK (v1.0.0):** https://github.com/kongeskog/airgap/releases/latest\n- **Source Code (MIT License):** https://github.com/kongeskog/airgap\n\nInstall via ADB:\n```\nadb install Airgap-1.0.0.apk\n```\nOpen **Airgap** once after installing to start the background monitor, then just use your Offline+ switch as normal. Feedback and suggestions are welcome!",
+      "knownIssues": "",
+      "screenshotUrls": [
+        "https://forum.mudita.com/uploads/default/original/2X/f/fdce5f01f03be0361180c76057d237901cf01931.png",
+        "https://forum.mudita.com/uploads/default/original/2X/1/1f316f2ad27126b047dce3f38577a6714386d74b.png",
+        "https://forum.mudita.com/uploads/default/original/2X/b/bbeb3624c60c6539f7241b51e95382b0c4cea520.png"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/kongeskog/airgap/main/docs/icon.svg",
+      "inkappsUrl": null,
+      "homepageUrl": null,
+      "packageNameHint": null,
+      "username": "kongeskog",
+      "authorRating": null,
+      "communityAverage": 0.0,
+      "communityPlainAverage": null,
+      "communityCount": 0,
+      "authorIsDeveloper": true,
+      "mmdDedicated": true,
+      "views": 15,
+      "postsCount": 1,
+      "likeCount": 1,
+      "createdAt": "2026-12-28T09:15:02.319Z",
+      "updatedAt": "2026-12-28T09:15:02.319Z",
+      "versionUpdatedAt": null,
+      "lastAccessDate": "2026-12-28T16:31:07.736Z",
+      "isCurated": false
+    },
+    {
+      "appKey": "forum:16943",
+      "sourceOrigin": "forum",
+      "topicId": 16943,
+      "reviewId": 201,
+      "slug": "inkwell-review-by-kongeskog",
+      "name": "InkWell",
+      "category": "utilities",
+      "apkLink": "https://github.com/kongeskog/inkwell/releases/download/v1.0.1/InkWell-1.0.1.apk",
+      "apkVersion": "1.0.1",
+      "apkChecksum": "39107e3c932bf441b646494d6e9e93f969694542853ae7f7fae371fb451a3f3a",
+      "description": "InkWell is an open-source, account-free community app store and updater built specifically for the Mudita Kompakt's E Ink screen using Mudita Mindful Design (MMD).\n\nIt lets you browse, search, install, and update Kompakt community apps straight from your phone - no Mudita login, no Google Play Services, and no tracking or analytics. Apps are downloaded directly from their original upstream sources (GitHub Releases, F-Droid, Codeberg, or direct APK links).\n\nWhat works:\n\n- Browse community apps sorted by recently updated, highest rated, most reviewed, or name, or explore by category\n\n- Condensed search with persistent filters (MMD, direct APK, open source) and swipeable app screenshots\n\n- 1-tap install, update, and uninstall from an Installed manager that automatically detects already-sideloaded apps and checks for updates (including self-updates for InkWell)\n\n- Optional Automatic updates (off by default) for InkWell-installed apps\n\n- Know-before-you-install transparency: SHA-256 verification, pre-install Android permission previews, trust badges, known issues, and community forum reviews\n\n- Add any custom GitHub owner/repo in Settings to track and update additional apps alongside the community catalog\n\n- Syncs fast from an open GitHub catalog mirror (updated daily from the Mudita Forum Community Apps board, with direct forum.mudita.com fallback and custom index support)\n\n\nPrivacy & disclaimer: Zero accounts, telemetry, or developer servers; all installed-app hashes and settings stay strictly on-device. InkWell does not host or audit third-party APKs - downloads come straight from upstream sources at your own risk.\n\nSource, privacy policy, and terms: https://github.com/kongeskog/inkwell (MIT License)\nIndependent community project; not affiliated with or endorsed by Mudita.",
+      "knownIssues": "- There is no account login so you can't review apps from this app store",
+      "screenshotUrls": [
+        "https://forum.mudita.com/uploads/default/original/2X/2/2ff074e7a851a72d85838cbfdb03fe8025e0a37b.png",
+        "https://forum.mudita.com/uploads/default/original/2X/5/5b2efa3e02bbaa0bc1d6e030a21698ee20553a93.png",
+        "https://forum.mudita.com/uploads/default/original/2X/0/071439ffb2560b5ff6c996550e9a49f6a6346966.png",
+        "https://forum.mudita.com/uploads/default/original/2X/f/fdd7622010d9396c685726ddb7f69a6406748445.png",
+        "https://forum.mudita.com/uploads/default/original/2X/e/eded2e448fadae7487ad01ca52d1cff28729400e.png",
+        "https://forum.mudita.com/uploads/default/original/2X/9/9dd6e5b3778a5b2e530a765696905a148d8048d7.png"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/kongeskog/inkwell/main/docs/icon.png",
+      "inkappsUrl": null,
+      "homepageUrl": null,
+      "packageNameHint": null,
+      "username": "kongeskog",
+      "authorRating": null,
+      "communityAverage": 0.0,
+      "communityPlainAverage": null,
+      "communityCount": 0,
+      "authorIsDeveloper": true,
+      "mmdDedicated": true,
+      "views": 15,
+      "postsCount": 2,
+      "likeCount": 2,
+      "createdAt": "2026-12-28T09:18:15.533Z",
+      "updatedAt": "2026-12-28T14:24:05.446Z",
+      "versionUpdatedAt": null,
+      "lastAccessDate": "2026-12-28T16:31:08.296Z",
       "isCurated": false
     }
   ]
