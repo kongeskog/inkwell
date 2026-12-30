@@ -451,11 +451,16 @@ object Resolver {
 
     // ---- Network resolution with ETag caching ----
 
+    /**
+     * [onFailure] is called when a source could not be asked. The answer is then the last known
+     * release, or null if there is none.
+     */
     fun resolve(
         app: CatalogApp,
         etagStore: EtagStore,
         githubToken: String = "",
         preferUpstreamLatest: Boolean = false,
+        onFailure: (Exception) -> Unit = {},
     ): ResolvedApk? {
         val src = app.source
         return when (src) {
@@ -463,14 +468,14 @@ object Resolver {
                 if (preferUpstreamLatest) {
                     if (src.githubRepo != null) {
                         val (owner, repo) = src.githubRepo.split("/")
-                        val latest = resolveGitHub(owner, repo, null, etagStore, githubToken)
+                        val latest = resolveGitHub(owner, repo, null, etagStore, githubToken, onFailure)
                         if (latest != null) return latest
                     } else if (src.codebergRepo != null) {
                         val (owner, repo) = src.codebergRepo.split("/")
-                        val latest = resolveCodeberg(owner, repo, etagStore)
+                        val latest = resolveCodeberg(owner, repo, etagStore, onFailure)
                         if (latest != null) return latest
                     } else if (src.fdroidPackageId != null) {
-                        val latest = resolveFDroid(src.fdroidPackageId, etagStore)
+                        val latest = resolveFDroid(src.fdroidPackageId, etagStore, onFailure)
                         if (latest != null) return latest
                     }
                 }
@@ -488,11 +493,11 @@ object Resolver {
                 )
             }
             is InstallSource.GitHubRelease ->
-                resolveGitHub(src.owner, src.repo, src.tagHint, etagStore, githubToken)
+                resolveGitHub(src.owner, src.repo, src.tagHint, etagStore, githubToken, onFailure)
             is InstallSource.FDroidPackage ->
-                resolveFDroid(src.packageId, etagStore)
+                resolveFDroid(src.packageId, etagStore, onFailure)
             is InstallSource.CodebergRelease ->
-                resolveCodeberg(src.owner, src.repo, etagStore)
+                resolveCodeberg(src.owner, src.repo, etagStore, onFailure)
             is InstallSource.ExternalWeb -> null
         }
     }
@@ -503,6 +508,7 @@ object Resolver {
         tagHint: String?,
         etagStore: EtagStore,
         githubToken: String = "",
+        onFailure: (Exception) -> Unit = {},
     ): ResolvedApk? {
         val headers = LinkedHashMap<String, String>()
         headers["Accept"] = "application/vnd.github+json"
@@ -512,39 +518,48 @@ object Resolver {
 
         // 1. Try /releases/latest first (always gets latest stable release).
         val latestUrl = "https://api.github.com/repos/$owner/$repo/releases/latest"
-        fetchCached(latestUrl, headers, etagStore)?.let { body ->
+        fetchCached(latestUrl, headers, etagStore, onFailure)?.let { body ->
             parseGitHubRelease(body)?.let { return it }
         }
 
         // 2. If a specific tag was linked and /latest had no APK or 404'd, try that tag.
         if (!tagHint.isNullOrBlank()) {
             val tagUrl = "https://api.github.com/repos/$owner/$repo/releases/tags/$tagHint"
-            fetchCached(tagUrl, headers, etagStore)?.let { body ->
+            fetchCached(tagUrl, headers, etagStore, onFailure)?.let { body ->
                 parseGitHubRelease(body)?.let { return it }
             }
         }
 
         // 3. Fallback to /releases?per_page=5 (catches repos that only publish prereleases!).
         val listUrl = "https://api.github.com/repos/$owner/$repo/releases?per_page=5"
-        fetchCached(listUrl, headers, etagStore)?.let { body ->
+        fetchCached(listUrl, headers, etagStore, onFailure)?.let { body ->
             parseGitHubReleasesList(body)?.let { return it }
         }
         return null
     }
 
-    fun resolveFDroid(packageId: String, etagStore: EtagStore): ResolvedApk? {
+    fun resolveFDroid(
+        packageId: String,
+        etagStore: EtagStore,
+        onFailure: (Exception) -> Unit = {},
+    ): ResolvedApk? {
         val url = "https://f-droid.org/api/v1/packages/$packageId"
-        val body = fetchCached(url, emptyMap(), etagStore) ?: return null
+        val body = fetchCached(url, emptyMap(), etagStore, onFailure) ?: return null
         return parseFDroidPackage(packageId, body)
     }
 
-    fun resolveCodeberg(owner: String, repo: String, etagStore: EtagStore): ResolvedApk? {
+    fun resolveCodeberg(
+        owner: String,
+        repo: String,
+        etagStore: EtagStore,
+        onFailure: (Exception) -> Unit = {},
+    ): ResolvedApk? {
         val latestUrl = "https://codeberg.org/api/v1/repos/$owner/$repo/releases/latest"
-        fetchCached(latestUrl, emptyMap(), etagStore)?.let { body ->
+        fetchCached(latestUrl, emptyMap(), etagStore, onFailure)?.let { body ->
             parseCodebergRelease(body)?.let { return it }
         }
         val listUrl = "https://codeberg.org/api/v1/repos/$owner/$repo/releases?limit=5"
-        fetchCached(listUrl, emptyMap(), etagStore)?.let { body ->
+        fetchCached(listUrl, emptyMap(), etagStore, onFailure)?.let { body ->
             parseCodebergReleasesList(body)?.let { return it }
         }
         return null
@@ -554,6 +569,7 @@ object Resolver {
         url: String,
         headers: Map<String, String>,
         etagStore: EtagStore,
+        onFailure: (Exception) -> Unit,
     ): String? {
         val cached = etagStore.get(url)
         return try {
@@ -565,9 +581,35 @@ object Resolver {
                 resp.body
             }
         } catch (e: HttpError) {
-            if (e.code == 404) null else cached?.body
-        } catch (_: Exception) {
+            if (e.code == 404) {
+                null
+            } else {
+                onFailure(e)
+                cached?.body
+            }
+        } catch (e: Exception) {
+            onFailure(e)
             cached?.body
+        }
+    }
+
+    /** Says how many apps an update check missed and what to do, or null if [failures] is empty. */
+    fun uncheckedMessage(
+        failures: List<Exception>,
+        hasToken: Boolean,
+        formatTime: (epochMillis: Long) -> String,
+    ): String? {
+        if (failures.isEmpty()) return null
+        val http = failures.filterIsInstance<HttpError>()
+        val missed = if (failures.size == 1) "1 app wasn't checked." else "${failures.size} apps weren't checked."
+        val limitReset = http.mapNotNull { it.gitHubLimitResetAt }.maxOrNull()
+        return when {
+            hasToken && http.any { it.code == 401 } ->
+                "$missed GitHub did not accept the token in Settings."
+            limitReset != null ->
+                "$missed GitHub's hourly limit is used up. Try again after ${formatTime(limitReset)}" +
+                    if (hasToken) "." else ", or add a GitHub token in Settings."
+            else -> "$missed Try again later."
         }
     }
 

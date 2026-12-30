@@ -1,6 +1,7 @@
 package com.kongeskog.inkwell
 
 import android.content.Context
+import android.text.format.DateFormat
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -68,6 +69,10 @@ object Repo {
     var checkingUpdates by mutableStateOf(false)
         private set
     var updateCheckStatus by mutableStateOf("")
+        private set
+
+    /** Why some apps are missing from the last update check; null when all were checked. */
+    var updateCheckWarning by mutableStateOf<String?>(null)
         private set
 
     var selfUpdateStatus by mutableStateOf<String?>(null)
@@ -356,16 +361,20 @@ object Repo {
 
                 val updatedResolved = resolvedReleases.toMutableMap()
                 val totalToCheck = resolvable.size + 1
+                val failures = ArrayList<Exception>()
                 resolvable.forEachIndexed { idx, app ->
                     updateCheckStatus = "Checking ${idx + 1} / $totalToCheck…"
+                    var failure: Exception? = null
                     val res = withContext(Dispatchers.IO) {
                         Resolver.resolve(
                             app = app,
                             etagStore = store,
                             githubToken = settings.githubToken,
                             preferUpstreamLatest = true,
+                            onFailure = { failure = it },
                         )
                     }
+                    failure?.let { failures += it }
                     if (res != null) {
                         updatedResolved[app.appKey] = res
                     }
@@ -373,27 +382,40 @@ object Repo {
 
                 // Also check InkWell itself on GitHub Releases.
                 updateCheckStatus = "Checking $totalToCheck / $totalToCheck…"
+                var selfFailure: Exception? = null
                 val selfRes = withContext(Dispatchers.IO) {
-                    Resolver.resolveGitHub(SELF_GITHUB_OWNER, SELF_GITHUB_REPO, null, store, settings.githubToken)
+                    Resolver.resolveGitHub(
+                        SELF_GITHUB_OWNER, SELF_GITHUB_REPO, null, store, settings.githubToken,
+                        onFailure = { selfFailure = it },
+                    )
                 }
+                selfFailure?.let { failures += it }
                 if (selfRes != null && VersionCompare.isNewer(selfRes.versionName, BuildConfig.VERSION_NAME)) {
                     selfUpdateRelease = selfRes
                     selfUpdateStatus = "Update available: ${formatVersionTag(selfRes.versionName)}"
                 } else {
                     selfUpdateRelease = null
-                    selfUpdateStatus = "Up to date (${formatVersionTag(BuildConfig.VERSION_NAME)})"
+                    selfUpdateStatus = if (selfFailure == null) {
+                        "Up to date (${formatVersionTag(BuildConfig.VERSION_NAME)})"
+                    } else {
+                        "Not checked (${formatVersionTag(BuildConfig.VERSION_NAME)})"
+                    }
                 }
 
                 resolvedReleases = updatedResolved
                 recomputeMatchesAndUpdates()
 
                 val count = updates.size + if (selfUpdateRelease != null) 1 else 0
+                updateCheckWarning = Resolver.uncheckedMessage(failures, settings.githubToken.isNotBlank()) {
+                    DateFormat.getTimeFormat(appContext).format(it)
+                }
                 updateCheckStatus = when (count) {
-                    0 -> "Up to date"
+                    0 -> if (failures.isEmpty()) "Up to date" else "Incomplete"
                     1 -> "1 update"
                     else -> "$count updates"
                 }
             } catch (e: Exception) {
+                updateCheckWarning = null
                 updateCheckStatus = e.message ?: "Update check failed"
             } finally {
                 checkingUpdates = false

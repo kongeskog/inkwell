@@ -10,6 +10,30 @@ import org.junit.Test
 class ResolverTest {
 
     @Test
+    fun saysHowManyUpdateChecksDidNotHappen() {
+        val limit = HttpError(403, "limit", gitHubLimitResetAt = 5L)
+        val offline = java.io.IOException("offline")
+        fun message(hasToken: Boolean, vararg failures: Exception) =
+            Resolver.uncheckedMessage(failures.toList(), hasToken) { "time$it" }
+
+        assertNull(message(false))
+        assertEquals(
+            "2 apps weren't checked. GitHub's hourly limit is used up. Try again after time5, or add a GitHub token in Settings.",
+            message(false, limit, offline),
+        )
+        assertEquals(
+            "1 app wasn't checked. GitHub's hourly limit is used up. Try again after time5.",
+            message(true, limit),
+        )
+        assertEquals(
+            "1 app wasn't checked. GitHub did not accept the token in Settings.",
+            message(true, HttpError(401, "token")),
+        )
+        assertEquals("1 app wasn't checked. Try again later.", message(false, offline))
+        assertEquals("1 app wasn't checked. Try again later.", message(false, HttpError(403, "refused")))
+    }
+
+    @Test
     fun classifiesAllRealForumLinkPatterns() {
         // Direct GitHub APK (extracts upstream repo too)
         val ghDirect = Resolver.classify("https://github.com/kongeskog/calm-car/releases/download/v1.6.0/Calm-Car-1.6.0.apk")

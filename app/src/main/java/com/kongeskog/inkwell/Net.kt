@@ -7,7 +7,12 @@ import java.net.URI
 import java.net.URL
 import java.security.MessageDigest
 
-class HttpError(val code: Int, message: String) : IOException(message)
+class HttpError(
+    val code: Int,
+    message: String,
+    /** When GitHub's request limit starts afresh (epoch millis); null if the limit isn't the cause. */
+    val gitHubLimitResetAt: Long? = null,
+) : IOException(message)
 
 data class HttpResponse(
     val code: Int,
@@ -55,7 +60,7 @@ object Net {
                 return HttpResponse(code, "", respEtag ?: etag, finalUrl)
             }
             if (code !in 200..299) {
-                throw HttpError(code, friendlyMessage(code, conn.url.host))
+                throw HttpError(code, friendlyMessage(code, conn.url.host), gitHubLimitResetAt(conn, code))
             }
             val body = conn.inputStream.bufferedReader().use { it.readText() }
             return HttpResponse(code, body, respEtag, finalUrl)
@@ -194,6 +199,12 @@ object Net {
         URI(url).host?.lowercase().orEmpty()
     } catch (_: Exception) {
         ""
+    }
+
+    private fun gitHubLimitResetAt(conn: HttpURLConnection, code: Int): Long? {
+        if (code != 403 && code != 429) return null
+        if (conn.url.host != "api.github.com" || conn.getHeaderField("X-RateLimit-Remaining") != "0") return null
+        return conn.getHeaderField("X-RateLimit-Reset")?.toLongOrNull()?.let { it * 1000L }
     }
 
     private fun friendlyMessage(code: Int, host: String): String = when (code) {
