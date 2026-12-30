@@ -305,6 +305,13 @@ object Installed {
             if (binding.ignoredVersion != null && binding.ignoredVersion == resolved.versionName) {
                 return null
             }
+            // The release's APK is the very file that is installed, whatever its tag is called
+            // (e.g. tag "market_20261224" for version 2026.12.24, or a tag ahead of versionName).
+            if (binding.installedSha256.isNotBlank() &&
+                binding.installedSha256.equals(resolved.sha256, ignoreCase = true)
+            ) {
+                return null
+            }
             if (resolved.versionCode != null && binding.installedVersionCode > 0L) {
                 if (resolved.versionCode > binding.installedVersionCode) {
                     return UpdateCandidate(

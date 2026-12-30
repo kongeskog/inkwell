@@ -142,6 +142,25 @@ class MatchingTest {
     }
 
     @Test
+    fun sameApkIsNoUpdateEvenWhenTheTagDoesNotMatchItsVersionName() {
+        val installedSha = "c".repeat(64)
+        val app = fakeApp(22, "c:geo", "https://github.com/cgeo/cgeo/releases", "2026.12.24")
+        val binding = AppBinding("forum:22", "cgeo.geocaching", "2026.12.24", 20261224L, installedSha, "manual")
+        val sameFile = ResolvedApk(
+            "https://example.com/c.apk",
+            "market_20261224",
+            sha256 = installedSha.uppercase(),
+            sourceLabel = "GitHub",
+        )
+        assertNull(Installed.checkAppUpdate(app, binding, sameFile))
+
+        // A different APK under a newer tag is still offered, and so is one with no checksum.
+        val nextFile = sameFile.copy(versionName = "market_20270110", sha256 = "d".repeat(64))
+        assertNotNull(Installed.checkAppUpdate(app, binding, nextFile))
+        assertNotNull(Installed.checkAppUpdate(app, binding, nextFile.copy(sha256 = null)))
+    }
+
+    @Test
     fun summarizesOfflineAndNetworkedPermissions() {
         val offline = Installed.summarizePermissions(listOf("android.permission.CAMERA"))
         assertTrue(offline.isOffline)
