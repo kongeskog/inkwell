@@ -73,6 +73,7 @@ object IndexApi {
             val isCurated = o.optBooleanAny("isCurated", "is_curated", default = false) ||
                 sourceOrigin.equals("curated", ignoreCase = true) ||
                 rawKey.startsWith("curated:")
+            val liveForumText = o.optBooleanAny("liveForumText", "live_forum_text", default = false)
 
             apps += CatalogApp(
                 appKey = rawKey,
@@ -84,8 +85,8 @@ object IndexApi {
                 apkLink = o.optNonBlankAny("apkLink", "apk_link") ?: "",
                 apkVersion = o.optNonBlankAny("apkVersion", "apk_version") ?: "",
                 apkChecksum = normalizeIndexChecksum(o.optNonBlankAny("apkChecksum", "apk_checksum")),
-                description = o.optNonBlankAny("description", "app_description") ?: "",
-                knownIssues = o.optNonBlankAny("knownIssues", "known_issues") ?: "",
+                description = if (liveForumText) "" else (o.optNonBlankAny("description", "app_description") ?: ""),
+                knownIssues = if (liveForumText) "" else (o.optNonBlankAny("knownIssues", "known_issues") ?: ""),
                 screenshotUrls = shots,
                 iconUrl = o.optNonBlankAny("iconUrl", "icon_url"),
                 inkappsUrl = o.optNonBlankAny("inkappsUrl", "inkapps_url"),

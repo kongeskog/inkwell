@@ -302,4 +302,39 @@ class IndexApiTest {
         val all = filterAndSort(apps, "", BrowseFilter(inkAppsFilter = InkAppsFilter.ALL), null)
         assertEquals(2, all.size)
     }
+
+    @Test
+    fun ignoresLegacyUpdateNoticeWhenLiveForumTextIsTrue() {
+        val parsed = IndexApi.parseIndex(
+            """
+            {
+              "apps": [
+                {
+                  "appKey": "forum:100",
+                  "topicId": 100,
+                  "name": "Level",
+                  "category": "utilities",
+                  "apkLink": "https://example.com/level.apk",
+                  "description": "Update InkWell to v1.2.0+ to load app descriptions.",
+                  "knownIssues": "Legacy placeholder",
+                  "liveForumText": true
+                },
+                {
+                  "appKey": "curated:ferry",
+                  "name": "Ferry",
+                  "category": "music",
+                  "apkLink": "https://example.com/ferry.apk",
+                  "description": "Curated description stays intact.",
+                  "liveForumText": false,
+                  "isCurated": true
+                }
+              ]
+            }
+            """.trimIndent(),
+        ).apps
+
+        assertEquals("", parsed[0].description)
+        assertEquals("", parsed[0].knownIssues)
+        assertEquals("Curated description stays intact.", parsed[1].description)
+    }
 }

@@ -42,6 +42,11 @@ FDROID_REPO_APK_RE = re.compile(r"^/repo/([A-Za-z0-9._]+)_(\d+)\.apk$", re.IGNOR
 ANDROID_PACKAGE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$")
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 MAX_FALLBACK_APK_BYTES = 35 * 1024 * 1024
+LEGACY_DESCRIPTION_NOTICE = (
+    "Update InkWell to v1.2.0+ (Installed → Check for updates) to load app descriptions "
+    "and known issues directly from forum.mudita.com "
+    "(https://github.com/kongeskog/inkwell/releases)."
+)
 
 ALLOWED_OVERRIDE_FIELDS = {
     "name", "category", "apkLink", "apkVersion", "apkChecksum", "description",
@@ -240,10 +245,12 @@ def join_forum_catalog(topics: list[dict[str, Any]], reviews: list[dict[str, Any
             "apkVersion": r["apkVersion"],
             "apkChecksum": r["apkChecksum"],
             # Do not re-host third-party forum prose in the GitHub catalog mirror;
-            # InkWell loads descriptions and known issues directly on-device from
-            # forum.mudita.com/t/<topicId>.json.
-            "description": "",
+            # InkWell v1.2.0+ sees liveForumText=True and loads descriptions/known issues
+            # directly on-device from forum.mudita.com/t/<topicId>.json, while older builds
+            # display the friendly update notice instead of "No description provided."
+            "description": LEGACY_DESCRIPTION_NOTICE,
             "knownIssues": "",
+            "liveForumText": True,
             "screenshotUrls": r["screenshotUrls"],
             "iconUrl": r["iconUrl"] or t["apkIconUrl"],
             "inkappsUrl": r["inkappsUrl"] or t["apkInkappsUrl"],
@@ -980,6 +987,7 @@ def build_curated_entry(
         "versionUpdatedAt": version_updated_at,
         "lastAccessDate": now_iso if enriched.get("apkLink") else non_blank(raw.get("last_access_date")),
         "isCurated": True,
+        "liveForumText": False,
     }
     return entry, replaces_topic_id
 
@@ -1046,10 +1054,14 @@ def merge_catalog(
         item = dict(app)
         item["sourceOrigin"] = "forum"
         item["isCurated"] = False
-        item["description"] = ""
+        item["description"] = LEGACY_DESCRIPTION_NOTICE
         item["knownIssues"] = ""
+        item["liveForumText"] = True
         if tid is not None and tid in overrides_by_tid:
-            item = apply_override(item, overrides_by_tid[tid])
+            patch = overrides_by_tid[tid]
+            item = apply_override(item, patch)
+            if "description" in patch or "app_description" in patch:
+                item["liveForumText"] = False
         merged_forum.append(item)
 
     merged_forum.sort(key=lambda a: (a.get("topicId") or 0, a.get("appKey") or ""))
