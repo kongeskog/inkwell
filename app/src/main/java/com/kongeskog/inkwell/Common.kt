@@ -118,13 +118,17 @@ fun SolidDivider(modifier: Modifier = Modifier, thickness: Dp = 1.dp) {
     )
 }
 
-/** Rounded-square 2dp black bordered monochrome app icon with clean 2-letter monogram fallback. */
+/**
+ * Rounded-square 2dp black bordered monochrome app icon. Falls back to the [installed] app's own
+ * icon, then to a clean 2-letter monogram.
+ */
 @Composable
 fun AppIconBox(
     name: String,
     iconUrl: String?,
     size: Dp = 48.dp,
-    showRemoteIcon: Boolean = true,
+    showIcon: Boolean = true,
+    installed: InstalledIcon? = null,
 ) {
     val corner = when {
         size >= 64.dp -> 14.dp
@@ -133,7 +137,7 @@ fun AppIconBox(
     }
     val innerPad = if (size <= 38.dp) 3.dp else 4.dp
     val shape = RoundedCornerShape(corner)
-    val icon by rememberEinkIcon(if (showRemoteIcon) iconUrl else null)
+    val icon by rememberEinkIcon(iconUrl.takeIf { showIcon }, installed.takeIf { showIcon })
     val loaded = icon
     val drawOuterFrame = loaded == null || !loaded.hasOwnFrame
 

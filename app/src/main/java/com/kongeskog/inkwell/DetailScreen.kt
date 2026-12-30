@@ -208,7 +208,7 @@ fun DetailScreen(
                             name = app.name,
                             iconUrl = app.iconUrl,
                             size = 72.dp,
-                            showRemoteIcon = true,
+                            installed = binding?.installedIcon,
                         )
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {

@@ -193,7 +193,9 @@ data class AppBinding(
     val installedSha256: String,
     val linkedBy: String, // "install" | "sha256" | "fdroid_id" | "play_id" | "label" | "manual"
     val ignoredVersion: String? = null,
-)
+) {
+    val installedIcon: InstalledIcon get() = InstalledIcon(packageName, installedVersionCode)
+}
 
 /** Pure model representing a locally installed user app. */
 data class InstalledAppInfo(
