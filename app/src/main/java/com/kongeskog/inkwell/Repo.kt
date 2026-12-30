@@ -37,6 +37,8 @@ object Repo {
         private set
     var catalogIndexGeneratedAt by mutableStateOf<String?>(null)
         private set
+    var catalogUpstreamSyncedAt by mutableStateOf<String?>(null)
+        private set
     var catalogLoading by mutableStateOf(false)
         private set
     var catalogProgress by mutableStateOf("")
@@ -121,6 +123,7 @@ object Repo {
             catalogFetchedAt = stored.fetchedAt
             catalogSourceLabel = stored.sourceLabel
             catalogIndexGeneratedAt = stored.indexGeneratedAt
+            catalogUpstreamSyncedAt = stored.upstreamSyncedAt
         }
         rebuildCatalog()
 
@@ -195,20 +198,40 @@ object Repo {
         recomputeMatchesAndUpdates()
     }
 
+    /**
+     * Merges catalog-pre-resolved `upstreamRelease` entries with any live-resolved releases in
+     * [resolvedReleases], preferring live results unless the catalog entry is newer.
+     */
+    private fun effectiveResolvedReleases(): Map<String, ResolvedApk> {
+        val out = LinkedHashMap<String, ResolvedApk>(resolvedReleases.size + 32)
+        for (app in catalog) {
+            val fromIndex = app.usableUpstreamRelease(settings.checkGithubDirectly) ?: continue
+            out[app.appKey] = fromIndex
+        }
+        for ((k, live) in resolvedReleases) {
+            val existing = out[k]
+            if (existing == null || VersionCompare.compare(live.versionName, existing.versionName) >= 0) {
+                out[k] = live
+            }
+        }
+        return out
+    }
+
     private fun recomputeMatchesAndUpdates() {
+        val effectiveResolved = effectiveResolvedReleases()
         if (installedApps.isNotEmpty() || bindings.isNotEmpty()) {
             val matched = Installed.matchBindings(
                 catalog = catalog,
                 installed = installedApps,
                 existingBindings = bindings,
-                resolvedReleases = resolvedReleases,
+                resolvedReleases = effectiveResolved,
                 selfPackageName = selfPackageName().ifBlank { null },
             )
             if (matched != bindings) {
                 bindings = matched
                 scope.launch(Dispatchers.IO) { store.writeBindings(matched.values) }
             }
-            updates = Installed.computeUpdates(catalog, matched, resolvedReleases)
+            updates = Installed.computeUpdates(catalog, matched, effectiveResolved)
             val bySha = matched.values.count { it.linkedBy == "sha256" }
             val byId = matched.values.count {
                 it.linkedBy == "fdroid_id" || it.linkedBy == "play_id" || it.linkedBy == "package_id"
@@ -244,12 +267,19 @@ object Repo {
                         val now = System.currentTimeMillis()
                         val label = "GitHub index"
                         withContext(Dispatchers.IO) {
-                            store.writeCatalog(parsed.apps, now, sourceLabel = label, indexGeneratedAt = parsed.generatedAt)
+                            store.writeCatalog(
+                                parsed.apps,
+                                now,
+                                sourceLabel = label,
+                                indexGeneratedAt = parsed.generatedAt,
+                                upstreamSyncedAt = parsed.upstreamSyncedAt,
+                            )
                         }
                         forumCatalog = parsed.apps
                         catalogFetchedAt = now
                         catalogSourceLabel = label
                         catalogIndexGeneratedAt = parsed.generatedAt
+                        catalogUpstreamSyncedAt = parsed.upstreamSyncedAt
                         offline = false
                         catalogError = null
                         rebuildCatalog()
@@ -279,6 +309,7 @@ object Repo {
                 catalogFetchedAt = now
                 catalogSourceLabel = label
                 catalogIndexGeneratedAt = null
+                catalogUpstreamSyncedAt = null
                 offline = false
                 catalogError = null
                 rebuildCatalog()
@@ -357,15 +388,56 @@ object Repo {
     }
 
     /**
+     * Refreshes `index.json` (ETag-cached, zero GitHub API quota) before an update check and
+     * returns true when its pre-resolved `upstreamRelease` metadata is fresh enough to use
+     * without hitting `api.github.com` per app.
+     */
+    private suspend fun refreshIndexForUpdateCheck(): Boolean {
+        if (!settings.useGitHubIndex || settings.catalogIndexUrl.isBlank()) return false
+        val indexUrl = settings.catalogIndexUrl.trim().ifBlank { IndexApi.DEFAULT_INDEX_URL }
+        val parsed = withContext(Dispatchers.IO) {
+            runCatching { IndexApi.fetchIndex(indexUrl, store) }.getOrNull()
+        }
+        if (parsed != null && parsed.apps.isNotEmpty()) {
+            val now = System.currentTimeMillis()
+            val label = "GitHub index"
+            withContext(Dispatchers.IO) {
+                store.writeCatalog(
+                    parsed.apps,
+                    now,
+                    sourceLabel = label,
+                    indexGeneratedAt = parsed.generatedAt,
+                    upstreamSyncedAt = parsed.upstreamSyncedAt,
+                )
+            }
+            forumCatalog = parsed.apps
+            catalogFetchedAt = now
+            catalogSourceLabel = label
+            catalogIndexGeneratedAt = parsed.generatedAt
+            catalogUpstreamSyncedAt = parsed.upstreamSyncedAt
+            offline = false
+            catalogError = null
+            rebuildCatalog()
+        }
+        return IndexApi.isUpstreamFresh(catalogUpstreamSyncedAt)
+    }
+
+    /**
      * Checks updates for installed/bound apps without wasting GitHub rate limit:
-     * only resolves upstream repos for bound apps, always using cached ETags (304 = free).
+     * refreshes the CDN-hosted catalog index first (pre-resolved every 15 min via Actions GraphQL),
+     * uses its `upstreamRelease` directly when fresh (0 `api.github.com` calls), and only calls
+     * upstream APIs live for custom repos or when the catalog lacks a fresh upstream entry.
+     * Short-circuits remaining GitHub calls if a 403 rate-limit or 401 auth error is hit.
      */
     fun checkAllUpdates() {
         if (checkingUpdates) return
         checkingUpdates = true
-        updateCheckStatus = "Scanning installed apps…"
+        updateCheckStatus = if (settings.useGitHubIndex) "Syncing catalog index…" else "Scanning installed apps…"
         scope.launch {
             try {
+                val indexUpstreamFresh = refreshIndexForUpdateCheck()
+
+                updateCheckStatus = "Scanning installed apps…"
                 val scanned = withContext(Dispatchers.IO) {
                     Installed.scanInstalledUserApps(appContext, store)
                 }
@@ -393,8 +465,27 @@ object Repo {
                 val updatedResolved = resolvedReleases.toMutableMap()
                 val totalToCheck = resolvable.size + 1
                 val failures = ArrayList<Exception>()
+                var gitHubShortCircuit: HttpError? = null
+
                 resolvable.forEachIndexed { idx, app ->
                     updateCheckStatus = "Checking ${idx + 1} / $totalToCheck…"
+                    val fromIndex = if (indexUpstreamFresh) {
+                        app.usableUpstreamRelease(settings.checkGithubDirectly)
+                    } else {
+                        null
+                    }
+                    if (fromIndex != null) {
+                        updatedResolved[app.appKey] = fromIndex
+                        return@forEachIndexed
+                    }
+
+                    val usesGitHub = Resolver.usesGitHubApi(app, settings.checkGithubDirectly)
+                    val blockedByGitHub = gitHubShortCircuit
+                    if (usesGitHub && blockedByGitHub != null) {
+                        failures += blockedByGitHub
+                        return@forEachIndexed
+                    }
+
                     var failure: Exception? = null
                     val res = withContext(Dispatchers.IO) {
                         Resolver.resolve(
@@ -405,23 +496,52 @@ object Repo {
                             onFailure = { failure = it },
                         )
                     }
-                    failure?.let { failures += it }
+                    failure?.let { err ->
+                        failures += err
+                        if (usesGitHub && Resolver.isGitHubFatalAuthOrLimit(err)) {
+                            gitHubShortCircuit = err as HttpError
+                        }
+                    }
                     if (res != null) {
                         updatedResolved[app.appKey] = res
                     }
                 }
 
-                // Also check InkWell itself on GitHub Releases.
+                // Also check InkWell itself (prefer fresh index upstreamRelease, else live GitHub).
                 updateCheckStatus = "Checking $totalToCheck / $totalToCheck…"
+                val selfKey = selfCatalogAppKey()
+                val selfFromIndex = if (indexUpstreamFresh) {
+                    catalog.firstOrNull { app ->
+                        app.appKey == selfKey ||
+                            when (val s = app.source) {
+                                is InstallSource.GitHubRelease ->
+                                    s.owner.equals(SELF_GITHUB_OWNER, ignoreCase = true) &&
+                                        s.repo.equals(SELF_GITHUB_REPO, ignoreCase = true)
+                                is InstallSource.DirectApk ->
+                                    s.githubRepo.equals("$SELF_GITHUB_OWNER/$SELF_GITHUB_REPO", ignoreCase = true)
+                                else -> false
+                            }
+                    }?.upstreamRelease
+                } else {
+                    null
+                }
+
                 var selfFailure: Exception? = null
-                val selfRes = withContext(Dispatchers.IO) {
-                    Resolver.resolveGitHub(
-                        SELF_GITHUB_OWNER, SELF_GITHUB_REPO, null, store, settings.githubToken,
-                        onFailure = { selfFailure = it },
-                    )
+                val selfRes = when {
+                    selfFromIndex != null -> selfFromIndex
+                    gitHubShortCircuit != null -> {
+                        selfFailure = gitHubShortCircuit
+                        null
+                    }
+                    else -> withContext(Dispatchers.IO) {
+                        Resolver.resolveGitHub(
+                            SELF_GITHUB_OWNER, SELF_GITHUB_REPO, null, store, settings.githubToken,
+                            onFailure = { selfFailure = it },
+                        )
+                    }
                 }
                 if (selfRes != null) {
-                    selfCatalogAppKey()?.let { updatedResolved[it] = selfRes }
+                    selfKey?.let { updatedResolved[it] = selfRes }
                 }
                 selfFailure?.let { failures += it }
                 if (selfRes != null && VersionCompare.isNewer(selfRes.versionName, BuildConfig.VERSION_NAME)) {
@@ -764,6 +884,7 @@ object Repo {
 
         autoUpdating = true
         try {
+            val indexUpstreamFresh = refreshIndexForUpdateCheck()
             val scanned = withContext(Dispatchers.IO) {
                 Installed.scanInstalledUserApps(appContext, store)
             }
@@ -785,14 +906,31 @@ object Repo {
             }
 
             val updatedResolved = resolvedReleases.toMutableMap()
+            var gitHubShortCircuit: HttpError? = null
             for (app in resolvable) {
+                val fromIndex = if (indexUpstreamFresh) {
+                    app.usableUpstreamRelease(settings.checkGithubDirectly)
+                } else {
+                    null
+                }
+                if (fromIndex != null) {
+                    updatedResolved[app.appKey] = fromIndex
+                    continue
+                }
+                val usesGitHub = Resolver.usesGitHubApi(app, settings.checkGithubDirectly)
+                if (usesGitHub && gitHubShortCircuit != null) continue
+                var failure: Exception? = null
                 val res = withContext(Dispatchers.IO) {
                     Resolver.resolve(
                         app = app,
                         etagStore = store,
                         githubToken = settings.githubToken,
                         preferUpstreamLatest = true,
+                        onFailure = { failure = it },
                     )
+                }
+                if (usesGitHub && Resolver.isGitHubFatalAuthOrLimit(failure)) {
+                    gitHubShortCircuit = failure as HttpError
                 }
                 if (res != null) {
                     updatedResolved[app.appKey] = res

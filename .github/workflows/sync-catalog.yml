@@ -53,11 +53,11 @@ jobs:
 
       - name: Publish index to catalog branch
         run: |
-          CHANGED=$(python3 -c 'import json; print("true" if json.load(open("dist_catalog/summary.json")).get("apps_changed", True) else "false")')
-          STATS=$(python3 -c 'import json; s=json.load(open("dist_catalog/summary.json"))["stats"]; print("{total_apps} apps ({forum_apps} forum, {curated_apps} curated)".format(**s))')
-          echo "Catalog stats: $STATS (changed=$CHANGED)"
+          SHOULD_PUBLISH=$(python3 -c 'import json; s=json.load(open("dist_catalog/summary.json")); print("true" if s.get("should_publish", s.get("apps_changed", True)) else "false")')
+          STATS=$(python3 -c 'import json; s=json.load(open("dist_catalog/summary.json"))["stats"]; print("{total_apps} apps ({forum_apps} forum, {curated_apps} curated, {upstream_releases} upstream)".format(total_apps=s["total_apps"], forum_apps=s["forum_apps"], curated_apps=s["curated_apps"], upstream_releases=s.get("upstream_releases", 0)))')
+          echo "Catalog stats: $STATS (publish=$SHOULD_PUBLISH)"
 
-          if [ "$CHANGED" = "false" ] && git rev-parse --verify refs/remotes/origin/catalog >/dev/null 2>&1; then
+          if [ "$SHOULD_PUBLISH" = "false" ] && git rev-parse --verify refs/remotes/origin/catalog >/dev/null 2>&1; then
             echo "Catalog index unchanged; skipping commit."
             exit 0
           fi

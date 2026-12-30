@@ -121,8 +121,22 @@ data class CatalogApp(
     val isCurated: Boolean = false,
     val packageNameHint: String? = null,
     val homepageUrl: String? = null,
+    val upstreamRelease: ResolvedApk? = null,
 ) {
     val source: InstallSource get() = Resolver.classify(apkLink)
+
+    /** Pre-resolved upstream release from the catalog index usable under [checkGithubDirectly]. */
+    fun usableUpstreamRelease(checkGithubDirectly: Boolean): ResolvedApk? {
+        val rel = upstreamRelease ?: return null
+        return when (source) {
+            is InstallSource.DirectApk -> if (checkGithubDirectly) rel else null
+            is InstallSource.GitHubRelease,
+            is InstallSource.FDroidPackage,
+            is InstallSource.CodebergRelease,
+            -> rel
+            is InstallSource.ExternalWeb -> null
+        }
+    }
 
     val forumUrl: String?
         get() = topicId?.let { id ->

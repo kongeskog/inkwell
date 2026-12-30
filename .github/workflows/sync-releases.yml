@@ -1,0 +1,81 @@
+name: Sync Upstream Releases
+
+on:
+  schedule:
+    # Refresh upstream GitHub (GraphQL), Codeberg, and F-Droid releases every 15 minutes
+    # on off-peak minutes without re-crawling forum.mudita.com.
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # Share concurrency group with sync-catalog.yml so catalog branch pushes never race.
+  group: sync-catalog
+  cancel-in-progress: false
+
+jobs:
+  sync-releases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Fetch existing catalog branch
+        run: |
+          if ! git ls-remote --exit-code --heads origin catalog >/dev/null 2>&1; then
+            echo "Catalog branch does not exist yet; run Sync Catalog Index first."
+            exit 0
+          fi
+          git fetch --depth=1 origin catalog:refs/remotes/origin/catalog
+          git show origin/catalog:index.json > prev_index.json
+
+      - name: Refresh upstream GitHub/Codeberg/F-Droid releases
+        if: hashFiles('prev_index.json') != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 tools/sync_catalog.py \
+            --extra catalog/extra-apps.json \
+            --previous prev_index.json \
+            --skip-forum \
+            --no-inspect-apks \
+            --out dist_catalog
+
+      - name: Publish updated releases to catalog branch
+        if: hashFiles('dist_catalog/index.json') != ''
+        run: |
+          SHOULD_PUBLISH=$(python3 -c 'import json; s=json.load(open("dist_catalog/summary.json")); print("true" if s.get("should_publish", s.get("apps_changed", True)) else "false")')
+          APPS_CHANGED=$(python3 -c 'import json; print("true" if json.load(open("dist_catalog/summary.json")).get("apps_changed", True) else "false")')
+          STATS=$(python3 -c 'import json; s=json.load(open("dist_catalog/summary.json"))["stats"]; print("{total_apps} apps ({upstream_releases} upstream)".format(total_apps=s["total_apps"], upstream_releases=s.get("upstream_releases", 0)))')
+          echo "Release sync stats: $STATS (changed=$APPS_CHANGED, publish=$SHOULD_PUBLISH)"
+
+          if [ "$SHOULD_PUBLISH" = "false" ]; then
+            echo "No upstream release changes; skipping commit."
+            exit 0
+          fi
+
+          WORKTREE="$(mktemp -d)"
+          git worktree add "$WORKTREE" origin/catalog
+          git -C "$WORKTREE" checkout -B catalog
+
+          cp dist_catalog/index.json "$WORKTREE/index.json"
+          cp dist_catalog/summary.json "$WORKTREE/summary.json"
+
+          cd "$WORKTREE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json summary.json
+          if git diff --cached --quiet; then
+            echo "No staged changes on catalog branch."
+            exit 0
+          fi
+          MSG="Sync releases: $STATS"
+          if [ "$APPS_CHANGED" = "false" ]; then
+            MSG="Sync releases heartbeat: $STATS"
+          fi
+          git commit -m "$MSG"
+          git push origin catalog

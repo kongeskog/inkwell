@@ -337,4 +337,90 @@ class IndexApiTest {
         assertEquals("", parsed[0].knownIssues)
         assertEquals("Curated description stays intact.", parsed[1].description)
     }
+
+    @Test
+    fun parsesAndPersistsUpstreamReleaseAndChecksFreshness() {
+        val sha = "c".repeat(64)
+        val parsed = IndexApi.parseIndex(
+            """
+            {
+              "schema_version": 1,
+              "generated_at": "2026-12-30T23:45:00Z",
+              "upstream_synced_at": "2026-12-30T23:45:00Z",
+              "apps": [
+                {
+                  "appKey": "forum:16943",
+                  "topicId": 16943,
+                  "name": "InkWell",
+                  "category": "utilities",
+                  "apkLink": "https://github.com/kongeskog/inkwell/releases/download/v1.1.0/InkWell-1.1.0.apk",
+                  "apkVersion": "1.1.0",
+                  "liveForumText": true,
+                  "upstreamRelease": {
+                    "downloadUrl": "https://github.com/kongeskog/inkwell/releases/download/v1.2.0/InkWell-1.2.0.apk",
+                    "versionName": "1.2.0",
+                    "sha256": "$sha",
+                    "sizeBytes": 2946010,
+                    "sourceLabel": "GitHub",
+                    "assetName": "InkWell-1.2.0.apk"
+                  }
+                },
+                {
+                  "appKey": "forum:200",
+                  "topicId": 200,
+                  "name": "Katapult",
+                  "category": "utilities",
+                  "apkLink": "https://github.com/gezimos/Katapult/releases",
+                  "liveForumText": true,
+                  "upstreamRelease": {
+                    "downloadUrl": "https://github.com/gezimos/Katapult/releases/download/v1.8/katapult.apk",
+                    "versionName": "1.8",
+                    "sourceLabel": "GitHub",
+                    "assetName": "katapult.apk"
+                  }
+                }
+              ]
+            }
+            """.trimIndent(),
+        )
+        assertEquals("2026-12-30T23:45:00Z", parsed.upstreamSyncedAt)
+
+        val directApp = parsed.apps[0]
+        assertNotNull(directApp.upstreamRelease)
+        assertEquals("1.2.0", directApp.upstreamRelease!!.versionName)
+        assertEquals(sha, directApp.upstreamRelease!!.sha256)
+        assertEquals(2946010L, directApp.upstreamRelease!!.sizeBytes)
+        // DirectApk respects checkGithubDirectly; GitHubRelease always uses upstreamRelease.
+        assertNotNull(directApp.usableUpstreamRelease(checkGithubDirectly = true))
+        assertNull(directApp.usableUpstreamRelease(checkGithubDirectly = false))
+        assertNotNull(parsed.apps[1].usableUpstreamRelease(checkGithubDirectly = false))
+
+        // Persist and reload through Store
+        val dir = Files.createTempDirectory("inkwell-upstream-test").toFile()
+        try {
+            val store = Store(dir)
+            store.writeCatalog(
+                parsed.apps,
+                fetchedAt = 100L,
+                sourceLabel = "GitHub index",
+                indexGeneratedAt = parsed.generatedAt,
+                upstreamSyncedAt = parsed.upstreamSyncedAt,
+            )
+            val reloaded = store.readCatalog()
+            assertNotNull(reloaded)
+            assertEquals("2026-12-30T23:45:00Z", reloaded!!.upstreamSyncedAt)
+            assertEquals("1.2.0", reloaded.apps[0].upstreamRelease?.versionName)
+            assertEquals(sha, reloaded.apps[0].upstreamRelease?.sha256)
+        } finally {
+            dir.deleteRecursively()
+        }
+
+        // Freshness checks
+        val nowMs = java.time.Instant.parse("2026-12-31T00:15:00Z").toEpochMilli()
+        assertTrue(IndexApi.isUpstreamFresh("2026-12-30T23:45:00Z", nowMillis = nowMs))
+        assertTrue(IndexApi.isUpstreamFresh("2026-12-30T04:00:00Z", nowMillis = nowMs))
+        assertFalse(IndexApi.isUpstreamFresh("2026-12-28T00:00:00Z", nowMillis = nowMs))
+        assertFalse(IndexApi.isUpstreamFresh(null, nowMillis = nowMs))
+        assertFalse(IndexApi.isUpstreamFresh("not-a-timestamp", nowMillis = nowMs))
+    }
 }

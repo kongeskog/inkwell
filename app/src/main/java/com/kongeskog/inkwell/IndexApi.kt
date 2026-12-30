@@ -2,6 +2,7 @@ package com.kongeskog.inkwell
 
 import org.json.JSONArray
 import org.json.JSONObject
+import java.time.Instant
 
 data class ParsedCatalogIndex(
     val schemaVersion: Int,
@@ -10,6 +11,7 @@ data class ParsedCatalogIndex(
     val forumSyncStatus: String?,
     val source: String?,
     val apps: List<CatalogApp>,
+    val upstreamSyncedAt: String? = null,
 )
 
 /**
@@ -19,6 +21,28 @@ data class ParsedCatalogIndex(
  */
 object IndexApi {
     const val DEFAULT_INDEX_URL = "https://raw.githubusercontent.com/kongeskog/inkwell/catalog/index.json"
+    const val UPSTREAM_FRESHNESS_MAX_AGE_MS = 36L * 60L * 60L * 1000L
+
+    /**
+     * Returns true when [timestampIso] parses cleanly and is within [maxAgeMs] of [nowMillis].
+     * Used to decide whether catalog-pre-resolved `upstreamRelease` entries are fresh enough to
+     * satisfy update checks without burning on-device `api.github.com` quota.
+     */
+    fun isUpstreamFresh(
+        timestampIso: String?,
+        nowMillis: Long = System.currentTimeMillis(),
+        maxAgeMs: Long = UPSTREAM_FRESHNESS_MAX_AGE_MS,
+    ): Boolean {
+        val raw = timestampIso?.trim().orEmpty()
+        if (raw.isEmpty()) return false
+        return try {
+            val epochMs = Instant.parse(raw).toEpochMilli()
+            val age = nowMillis - epochMs
+            age <= maxAgeMs && age >= -5L * 60L * 1000L
+        } catch (_: Exception) {
+            false
+        }
+    }
 
     fun fetchIndex(url: String, etagStore: EtagStore): ParsedCatalogIndex {
         val cleanUrl = url.trim().ifBlank { DEFAULT_INDEX_URL }
@@ -43,6 +67,7 @@ object IndexApi {
         val schemaVersion = root.optInt("schema_version", 1)
         val generatedAt = root.optNonBlankAny("generated_at", "generatedAt")
         val forumSyncedAt = root.optNonBlankAny("forum_synced_at", "forumSyncedAt")
+        val upstreamSyncedAt = root.optNonBlankAny("upstream_synced_at", "upstreamSyncedAt")
         val forumSyncStatus = root.optNonBlankAny("forum_sync_status", "forumSyncStatus")
         val source = root.optNonBlankAny("source")
 
@@ -108,6 +133,9 @@ object IndexApi {
                 isCurated = isCurated,
                 packageNameHint = o.optNonBlankAny("packageNameHint", "package_name_hint", "package_name"),
                 homepageUrl = o.optNonBlankAny("homepageUrl", "homepage_url"),
+                upstreamRelease = parseUpstreamRelease(
+                    o.optJSONObject("upstreamRelease") ?: o.optJSONObject("upstream_release"),
+                ),
             )
         }
 
@@ -118,6 +146,25 @@ object IndexApi {
             forumSyncStatus = forumSyncStatus,
             source = source,
             apps = apps,
+            upstreamSyncedAt = upstreamSyncedAt,
+        )
+    }
+
+    private fun parseUpstreamRelease(o: JSONObject?): ResolvedApk? {
+        if (o == null) return null
+        val downloadUrl = o.optNonBlankAny("downloadUrl", "download_url") ?: return null
+        val versionName = o.optNonBlankAny("versionName", "version_name") ?: return null
+        val sourceLabel = o.optNonBlankAny("sourceLabel", "source_label") ?: "Index"
+        return ResolvedApk(
+            downloadUrl = downloadUrl,
+            versionName = versionName,
+            versionCode = o.optLongOrNullAny("versionCode", "version_code"),
+            sha256 = normalizeIndexChecksum(o.optNonBlankAny("sha256", "apk_checksum")),
+            sizeBytes = o.optLongOrNullAny("sizeBytes", "size_bytes"),
+            releaseNotes = "",
+            sourceLabel = sourceLabel,
+            packageNameHint = o.optNonBlankAny("packageNameHint", "package_name_hint"),
+            assetName = o.optNonBlankAny("assetName", "asset_name"),
         )
     }
 
@@ -147,6 +194,21 @@ private fun JSONObject.optIntOrNullAny(vararg keys: String): Int? {
                 else -> null
             }
             if (parsed != null) return parsed
+        }
+    }
+    return null
+}
+
+private fun JSONObject.optLongOrNullAny(vararg keys: String): Long? {
+    for (k in keys) {
+        if (has(k) && !isNull(k)) {
+            val raw = opt(k) ?: continue
+            val parsed = when (raw) {
+                is Number -> raw.toLong()
+                is String -> raw.toLongOrNull()
+                else -> null
+            }
+            if (parsed != null && parsed > 0L) return parsed
         }
     }
     return null

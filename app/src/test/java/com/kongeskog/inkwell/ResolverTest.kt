@@ -254,4 +254,96 @@ class ResolverTest {
         assertEquals(42, results[0].stars)
         assertEquals("", results[1].description)
     }
+
+    @Test
+    fun resolveGitHubStopsImmediatelyOnRateLimitInsteadOfFallingThrough() {
+        val store = InMemoryEtagStore()
+        val requestedUrls = ArrayList<String>()
+        val failures = ArrayList<Exception>()
+
+        val result = Resolver.resolveGitHub(
+            owner = "kongeskog",
+            repo = "inkwell",
+            tagHint = "v1.2.0",
+            etagStore = store,
+            onFailure = { failures += it },
+            httpGet = { url, _, _ ->
+                requestedUrls += url
+                throw HttpError(403, "Rate limit exceeded", gitHubLimitResetAt = 9999L)
+            },
+        )
+
+        assertNull(result)
+        // Must NOT cascade into /releases/tags/v1.2.0 or /releases?per_page=5 after 403!
+        assertEquals(listOf("https://api.github.com/repos/kongeskog/inkwell/releases/latest"), requestedUrls)
+        assertEquals(1, failures.size)
+        assertTrue(Resolver.isGitHubFatalAuthOrLimit(failures[0]))
+    }
+
+    @Test
+    fun resolveGitHubCaches404OnLatestReleaseForPrereleaseOnlyRepos() {
+        val store = InMemoryEtagStore()
+        var now = 1_000_000L
+        val requested = ArrayList<Pair<String, String?>>()
+        val preListJson = """
+            [
+              {
+                "tag_name": "v0.3.0-beta1",
+                "draft": false,
+                "prerelease": true,
+                "assets": [
+                  {"name": "app-arm64.apk", "browser_download_url": "https://github.com/org/pre/releases/download/v0.3.0-beta1/app-arm64.apk"}
+                ]
+              }
+            ]
+        """.trimIndent()
+
+        val fakeGet: (String, Map<String, String>, String?) -> HttpResponse = { url, _, etag ->
+            requested += url to etag
+            when {
+                url.endsWith("/releases/latest") -> throw HttpError(404, "Not Found")
+                url.endsWith("/releases?per_page=5") && etag == "\"etag-pre\"" ->
+                    HttpResponse(304, "", "\"etag-pre\"", url)
+                url.endsWith("/releases?per_page=5") ->
+                    HttpResponse(200, preListJson, "\"etag-pre\"", url)
+                else -> error("Unexpected URL: $url")
+            }
+        }
+
+        // First call: hits /releases/latest (404 -> cached) then /releases?per_page=5 (200).
+        val r1 = Resolver.resolveGitHub("org", "pre", null, store, httpGet = fakeGet, nowMillis = { now })
+        assertEquals("0.3.0-beta1", r1?.versionName)
+        assertEquals(2, requested.size)
+
+        // Second call 1 hour later: skips /releases/latest completely and gets free 304 on /releases?per_page=5!
+        requested.clear()
+        now += 60L * 60L * 1000L
+        val r2 = Resolver.resolveGitHub("org", "pre", null, store, httpGet = fakeGet, nowMillis = { now })
+        assertEquals("0.3.0-beta1", r2?.versionName)
+        assertEquals(
+            listOf("https://api.github.com/repos/org/pre/releases?per_page=5" to "\"etag-pre\""),
+            requested,
+        )
+
+        // Third call 25 hours later (after 24h negative-cache TTL): re-checks /releases/latest without sending internal marker.
+        requested.clear()
+        now += 25L * 60L * 60L * 1000L
+        val r3 = Resolver.resolveGitHub("org", "pre", null, store, httpGet = fakeGet, nowMillis = { now })
+        assertEquals("0.3.0-beta1", r3?.versionName)
+        assertEquals(
+            listOf(
+                "https://api.github.com/repos/org/pre/releases/latest" to null,
+                "https://api.github.com/repos/org/pre/releases?per_page=5" to "\"etag-pre\"",
+            ),
+            requested,
+        )
+    }
+
+    private class InMemoryEtagStore : EtagStore {
+        private val map = LinkedHashMap<String, EtagStore.Entry>()
+        override fun get(url: String): EtagStore.Entry? = map[url]
+        override fun put(url: String, etag: String?, body: String, fetchedAt: Long) {
+            map[url] = EtagStore.Entry(etag, body, fetchedAt)
+        }
+    }
 }

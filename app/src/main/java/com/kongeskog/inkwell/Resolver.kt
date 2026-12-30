@@ -502,6 +502,27 @@ object Resolver {
         }
     }
 
+    private const val NO_LATEST_RELEASE_TAG = "__inkwell_no_latest_404__"
+    private const val NO_LATEST_RELEASE_TTL_MS = 24L * 60L * 60L * 1000L
+
+    private data class FetchResult(
+        val body: String?,
+        val failed: Boolean = false,
+        val error: Exception? = null,
+    )
+
+    /** True when resolving [app] live requires calling `api.github.com`. */
+    fun usesGitHubApi(app: CatalogApp, checkGithubDirectly: Boolean): Boolean =
+        when (val src = app.source) {
+            is InstallSource.GitHubRelease -> true
+            is InstallSource.DirectApk -> checkGithubDirectly && src.githubRepo != null
+            else -> false
+        }
+
+    /** True when [e] is a GitHub rate-limit (403 with reset header) or rejected token (401). */
+    fun isGitHubFatalAuthOrLimit(e: Exception?): Boolean =
+        e is HttpError && (e.gitHubLimitResetAt != null || e.code == 401)
+
     fun resolveGitHub(
         owner: String,
         repo: String,
@@ -509,6 +530,10 @@ object Resolver {
         etagStore: EtagStore,
         githubToken: String = "",
         onFailure: (Exception) -> Unit = {},
+        httpGet: (url: String, headers: Map<String, String>, etag: String?) -> HttpResponse = { u, h, e ->
+            Net.get(u, headers = h, etag = e)
+        },
+        nowMillis: () -> Long = { System.currentTimeMillis() },
     ): ResolvedApk? {
         val headers = LinkedHashMap<String, String>()
         headers["Accept"] = "application/vnd.github+json"
@@ -516,25 +541,54 @@ object Resolver {
             headers["Authorization"] = "Bearer ${githubToken.trim()}"
         }
 
-        // 1. Try /releases/latest first (always gets latest stable release).
+        // 1. Try /releases/latest first (always gets latest stable release), unless recently
+        // known to 404 (prerelease-only repos would otherwise burn 1 uncached API call per check).
         val latestUrl = "https://api.github.com/repos/$owner/$repo/releases/latest"
-        fetchCached(latestUrl, headers, etagStore, onFailure)?.let { body ->
-            parseGitHubRelease(body)?.let { return it }
+        val cachedLatest = etagStore.get(latestUrl)
+        val skipLatest404 = cachedLatest?.etag == NO_LATEST_RELEASE_TAG &&
+            (nowMillis() - cachedLatest.fetchedAt) in 0L..NO_LATEST_RELEASE_TTL_MS
+        if (!skipLatest404) {
+            val latestRes = fetchCached(
+                url = latestUrl,
+                headers = headers,
+                etagStore = etagStore,
+                onFailure = onFailure,
+                cache404Marker = true,
+                httpGet = httpGet,
+                nowMillis = nowMillis,
+            )
+            latestRes.body?.let { body -> parseGitHubRelease(body)?.let { return it } }
+            // Stop immediately on rate-limit, auth, or transport errors instead of hammering
+            // /tags/ and /releases?per_page=5 with doomed fallback calls.
+            if (latestRes.failed) return null
         }
 
         // 2. If a specific tag was linked and /latest had no APK or 404'd, try that tag.
         if (!tagHint.isNullOrBlank()) {
             val tagUrl = "https://api.github.com/repos/$owner/$repo/releases/tags/$tagHint"
-            fetchCached(tagUrl, headers, etagStore, onFailure)?.let { body ->
-                parseGitHubRelease(body)?.let { return it }
-            }
+            val tagRes = fetchCached(
+                url = tagUrl,
+                headers = headers,
+                etagStore = etagStore,
+                onFailure = onFailure,
+                httpGet = httpGet,
+                nowMillis = nowMillis,
+            )
+            tagRes.body?.let { body -> parseGitHubRelease(body)?.let { return it } }
+            if (tagRes.failed) return null
         }
 
         // 3. Fallback to /releases?per_page=5 (catches repos that only publish prereleases!).
         val listUrl = "https://api.github.com/repos/$owner/$repo/releases?per_page=5"
-        fetchCached(listUrl, headers, etagStore, onFailure)?.let { body ->
-            parseGitHubReleasesList(body)?.let { return it }
-        }
+        val listRes = fetchCached(
+            url = listUrl,
+            headers = headers,
+            etagStore = etagStore,
+            onFailure = onFailure,
+            httpGet = httpGet,
+            nowMillis = nowMillis,
+        )
+        listRes.body?.let { body -> parseGitHubReleasesList(body)?.let { return it } }
         return null
     }
 
@@ -544,7 +598,7 @@ object Resolver {
         onFailure: (Exception) -> Unit = {},
     ): ResolvedApk? {
         val url = "https://f-droid.org/api/v1/packages/$packageId"
-        val body = fetchCached(url, emptyMap(), etagStore, onFailure) ?: return null
+        val body = fetchCached(url, emptyMap(), etagStore, onFailure).body ?: return null
         return parseFDroidPackage(packageId, body)
     }
 
@@ -555,13 +609,13 @@ object Resolver {
         onFailure: (Exception) -> Unit = {},
     ): ResolvedApk? {
         val latestUrl = "https://codeberg.org/api/v1/repos/$owner/$repo/releases/latest"
-        fetchCached(latestUrl, emptyMap(), etagStore, onFailure)?.let { body ->
-            parseCodebergRelease(body)?.let { return it }
-        }
+        val latestRes = fetchCached(latestUrl, emptyMap(), etagStore, onFailure)
+        latestRes.body?.let { body -> parseCodebergRelease(body)?.let { return it } }
+        if (latestRes.failed) return null
+
         val listUrl = "https://codeberg.org/api/v1/repos/$owner/$repo/releases?limit=5"
-        fetchCached(listUrl, emptyMap(), etagStore, onFailure)?.let { body ->
-            parseCodebergReleasesList(body)?.let { return it }
-        }
+        val listRes = fetchCached(listUrl, emptyMap(), etagStore, onFailure)
+        listRes.body?.let { body -> parseCodebergReleasesList(body)?.let { return it } }
         return null
     }
 
@@ -570,26 +624,35 @@ object Resolver {
         headers: Map<String, String>,
         etagStore: EtagStore,
         onFailure: (Exception) -> Unit,
-    ): String? {
-        val cached = etagStore.get(url)
+        cache404Marker: Boolean = false,
+        httpGet: (url: String, headers: Map<String, String>, etag: String?) -> HttpResponse = { u, h, e ->
+            Net.get(u, headers = h, etag = e)
+        },
+        nowMillis: () -> Long = { System.currentTimeMillis() },
+    ): FetchResult {
+        val rawCached = etagStore.get(url)
+        val cached = rawCached?.takeUnless { it.etag == NO_LATEST_RELEASE_TAG }
         return try {
-            val resp = Net.get(url, headers = headers, etag = cached?.etag)
+            val resp = httpGet(url, headers, cached?.etag)
             if (resp.code == 304) {
-                cached?.body
+                FetchResult(cached?.body)
             } else {
-                etagStore.put(url, resp.etag, resp.body)
-                resp.body
+                etagStore.put(url, resp.etag, resp.body, nowMillis())
+                FetchResult(resp.body)
             }
         } catch (e: HttpError) {
             if (e.code == 404) {
-                null
+                if (cache404Marker) {
+                    etagStore.put(url, NO_LATEST_RELEASE_TAG, "", nowMillis())
+                }
+                FetchResult(null)
             } else {
                 onFailure(e)
-                cached?.body
+                FetchResult(cached?.body, failed = true, error = e)
             }
         } catch (e: Exception) {
             onFailure(e)
-            cached?.body
+            FetchResult(cached?.body, failed = true, error = e)
         }
     }
 

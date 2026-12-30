@@ -9,6 +9,7 @@ data class StoredCatalog(
     val apps: List<CatalogApp>,
     val sourceLabel: String = "",
     val indexGeneratedAt: String? = null,
+    val upstreamSyncedAt: String? = null,
 )
 
 data class CachedApkHash(
@@ -67,13 +68,17 @@ class Store(private val root: File) : EtagStore {
         fetchedAt: Long = System.currentTimeMillis(),
         sourceLabel: String = "",
         indexGeneratedAt: String? = null,
+        upstreamSyncedAt: String? = null,
     ) {
         val arr = JSONArray()
         apps.forEach { arr.put(it.toJson()) }
         val obj = JSONObject()
             .put("fetchedAt", fetchedAt)
             .put("sourceLabel", sourceLabel)
-            .apply { indexGeneratedAt?.let { put("indexGeneratedAt", it) } }
+            .apply {
+                indexGeneratedAt?.let { put("indexGeneratedAt", it) }
+                upstreamSyncedAt?.let { put("upstreamSyncedAt", it) }
+            }
             .put("apps", arr)
         writeAtomic(catalogFile, obj.toString())
     }
@@ -84,12 +89,13 @@ class Store(private val root: File) : EtagStore {
         val at = o.getLong("fetchedAt")
         val src = o.optString("sourceLabel", "")
         val genAt = o.optString("indexGeneratedAt", "").ifBlank { null }
+        val upAt = o.optString("upstreamSyncedAt", "").ifBlank { null }
         val arr = o.getJSONArray("apps")
         val apps = ArrayList<CatalogApp>(arr.length())
         for (i in 0 until arr.length()) {
             apps += catalogAppFromJson(arr.getJSONObject(i))
         }
-        StoredCatalog(at, apps, src, genAt)
+        StoredCatalog(at, apps, src, genAt, upAt)
     } catch (_: Exception) {
         null
     }
@@ -433,6 +439,21 @@ class Store(private val root: File) : EtagStore {
         put("isCurated", isCurated)
         packageNameHint?.let { put("packageNameHint", it) }
         homepageUrl?.let { put("homepageUrl", it) }
+        upstreamRelease?.let { rel ->
+            put(
+                "upstreamRelease",
+                JSONObject().apply {
+                    put("downloadUrl", rel.downloadUrl)
+                    put("versionName", rel.versionName)
+                    rel.versionCode?.let { put("versionCode", it) }
+                    rel.sha256?.let { put("sha256", it) }
+                    rel.sizeBytes?.let { put("sizeBytes", it) }
+                    put("sourceLabel", rel.sourceLabel)
+                    rel.packageNameHint?.let { put("packageNameHint", it) }
+                    rel.assetName?.let { put("assetName", it) }
+                },
+            )
+        }
     }
 
     private fun catalogAppFromJson(o: JSONObject): CatalogApp {
@@ -477,6 +498,25 @@ class Store(private val root: File) : EtagStore {
             isCurated = o.optBoolean("isCurated", false),
             packageNameHint = o.optString("packageNameHint", "").ifBlank { null },
             homepageUrl = o.optString("homepageUrl", "").ifBlank { null },
+            upstreamRelease = o.optJSONObject("upstreamRelease")?.let { r ->
+                val dl = r.optString("downloadUrl", "").trim()
+                val vn = r.optString("versionName", "").trim()
+                if (dl.isNotEmpty() && vn.isNotEmpty()) {
+                    ResolvedApk(
+                        downloadUrl = dl,
+                        versionName = vn,
+                        versionCode = if (r.has("versionCode") && !r.isNull("versionCode")) r.optLong("versionCode", -1L).takeIf { it > 0L } else null,
+                        sha256 = r.optString("sha256", "").ifBlank { null },
+                        sizeBytes = if (r.has("sizeBytes") && !r.isNull("sizeBytes")) r.optLong("sizeBytes", -1L).takeIf { it > 0L } else null,
+                        releaseNotes = "",
+                        sourceLabel = r.optString("sourceLabel", "Index").ifBlank { "Index" },
+                        packageNameHint = r.optString("packageNameHint", "").ifBlank { null },
+                        assetName = r.optString("assetName", "").ifBlank { null },
+                    )
+                } else {
+                    null
+                }
+            },
         )
     }
 }

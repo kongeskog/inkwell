@@ -139,6 +139,43 @@ def http_get_json(url: str, headers: dict[str, str] | None = None, retries: int 
     raise last_err
 
 
+def http_post_json(
+    url: str,
+    payload: dict[str, Any],
+    headers: dict[str, str] | None = None,
+    retries: int = 3,
+) -> Any:
+    req_headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+    }
+    if headers:
+        req_headers.update(headers)
+    body_bytes = json.dumps(payload).encode("utf-8")
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        req = urllib.request.Request(url, data=body_bytes, headers=req_headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as resp:
+                raw = resp.read().decode("utf-8")
+                return json.loads(raw)
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code in (429, 500, 502, 503, 504) and attempt + 1 < retries:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+            last_err = e
+            if attempt + 1 < retries:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise
+    assert last_err is not None
+    raise last_err
+
+
 # ---- Mudita Forum mirror ----
 
 
@@ -462,6 +499,58 @@ def parse_play_package(url: str) -> str | None:
     return pkg if pkg and ANDROID_PACKAGE_RE.match(pkg) else None
 
 
+def parse_github_repo_any(url: str) -> tuple[str, str] | None:
+    """Extracts (owner, repo) from any GitHub repo, release page, or release download APK URL."""
+    parsed = urllib.parse.urlparse(url.strip())
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    if host != "github.com":
+        return None
+    path = parsed.path or ""
+    segs = [s for s in path.split("/") if s]
+    if path.lower().endswith(".apk"):
+        if len(segs) < 4 or segs[2].lower() != "releases":
+            return None
+    elif len(segs) < 2:
+        return None
+    owner = segs[0]
+    repo = segs[1].removesuffix(".git")
+    if owner.lower() in GITHUB_RESERVED or not repo:
+        return None
+    return owner, repo
+
+
+def parse_codeberg_repo_any(url: str) -> tuple[str, str] | None:
+    """Extracts (owner, repo) from any Codeberg repo, release page, or release download APK URL."""
+    parsed = urllib.parse.urlparse(url.strip())
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    if host != "codeberg.org":
+        return None
+    path = parsed.path or ""
+    segs = [s for s in path.split("/") if s]
+    if path.lower().endswith(".apk"):
+        if len(segs) < 4 or segs[2].lower() != "releases":
+            return None
+    elif len(segs) < 2:
+        return None
+    owner = segs[0]
+    repo = segs[1].removesuffix(".git")
+    return (owner, repo) if repo else None
+
+
+def extract_upstream_source(apk_link: str) -> tuple[str, str, str | None] | None:
+    """Returns ('github', owner, repo), ('codeberg', owner, repo), or ('fdroid', pkg, None)."""
+    gh = parse_github_repo_any(apk_link)
+    if gh:
+        return "github", gh[0], gh[1]
+    cb = parse_codeberg_repo_any(apk_link)
+    if cb:
+        return "codeberg", cb[0], cb[1]
+    fd = parse_fdroid_package(apk_link)
+    if fd:
+        return "fdroid", fd, None
+    return None
+
+
 def extract_known_package_from_url(url: str) -> str | None:
     return parse_fdroid_package(url) or parse_play_package(url)
 
@@ -757,7 +846,8 @@ def enrich_package_name_hints(
         # 3. Inspect remote APK manifest via HTTP Range request
         if not inspect_online:
             continue
-        target_apk = resolve_apk_url_for_inspection(link, github_token=github_token)
+        upstream_dl = non_blank((app.get("upstreamRelease") or {}).get("downloadUrl")) if isinstance(app.get("upstreamRelease"), dict) else None
+        target_apk = upstream_dl or resolve_apk_url_for_inspection(link, github_token=github_token)
         if not target_apk:
             continue
         pkg = inspect_remote_apk_package_name(target_apk)
@@ -766,6 +856,378 @@ def enrich_package_name_hints(
             resolved_count += 1
 
     return resolved_count
+
+
+# ---- Pre-resolved upstream release metadata (GitHub GraphQL + Codeberg + F-Droid) ----
+
+GRAPHQL_BATCH_SIZE = 35
+HEARTBEAT_INTERVAL_SECS = 12 * 3600
+
+
+def _graphql_assets_to_rest_shape(release_node: dict[str, Any]) -> list[dict[str, Any]]:
+    raw_nodes = ((release_node.get("releaseAssets") or {}).get("nodes") or [])
+    out: list[dict[str, Any]] = []
+    for node in raw_nodes:
+        if not isinstance(node, dict):
+            continue
+        out.append({
+            "name": node.get("name") or "",
+            "browser_download_url": node.get("downloadUrl") or "",
+            "size": node.get("size"),
+            "digest": node.get("digest"),
+        })
+    return out
+
+
+def pick_upstream_release_from_graphql(repo_node: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Selects the latest compatible APK release from a GitHub GraphQL repository node."""
+    if not isinstance(repo_node, dict):
+        return None
+
+    chosen_rel: dict[str, Any] | None = None
+    chosen_asset: dict[str, Any] | None = None
+
+    latest = repo_node.get("latestRelease")
+    if isinstance(latest, dict) and not latest.get("isDraft"):
+        asset = pick_best_apk_asset(_graphql_assets_to_rest_shape(latest))
+        if asset is not None:
+            chosen_rel = latest
+            chosen_asset = asset
+
+    if chosen_rel is None:
+        rel_nodes = ((repo_node.get("releases") or {}).get("nodes") or [])
+        prerelease_fallback: tuple[dict[str, Any], dict[str, Any]] | None = None
+        for cand in rel_nodes:
+            if not isinstance(cand, dict) or cand.get("isDraft"):
+                continue
+            asset = pick_best_apk_asset(_graphql_assets_to_rest_shape(cand))
+            if asset is None:
+                continue
+            if not cand.get("isPrerelease"):
+                chosen_rel = cand
+                chosen_asset = asset
+                break
+            if prerelease_fallback is None:
+                prerelease_fallback = (cand, asset)
+        if chosen_rel is None and prerelease_fallback is not None:
+            chosen_rel, chosen_asset = prerelease_fallback
+
+    if chosen_rel is None or chosen_asset is None:
+        return None
+
+    tag = str(chosen_rel.get("tagName") or "").strip()
+    version = normalize_tag_version(tag) or tag
+    entry: dict[str, Any] = {
+        "downloadUrl": str(chosen_asset["browser_download_url"]).strip(),
+        "versionName": version,
+        "sourceLabel": "GitHub",
+        "assetName": str(chosen_asset["name"]).strip(),
+    }
+    sha = normalize_checksum(chosen_asset.get("digest"))
+    if sha:
+        entry["sha256"] = sha
+    size = opt_int(chosen_asset.get("size"))
+    if size and size > 0:
+        entry["sizeBytes"] = size
+    pub = non_blank(chosen_rel.get("publishedAt")) or non_blank(chosen_rel.get("createdAt"))
+    if pub:
+        entry["publishedAt"] = pub
+    return entry
+
+
+def build_github_graphql_query(batch: list[tuple[str, str, str]]) -> str:
+    """Builds a batched GraphQL query for [(alias, owner, repo), ...]."""
+    parts: list[str] = []
+    for alias, owner, repo in batch:
+        parts.append(
+            f"{alias}: repository(owner: {json.dumps(owner)}, name: {json.dumps(repo)}) {{"
+            " latestRelease { tagName isDraft isPrerelease publishedAt createdAt"
+            " releaseAssets(first: 20) { nodes { name downloadUrl size digest } } }"
+            " releases(first: 5, orderBy: { field: CREATED_AT, direction: DESC }) {"
+            " nodes { tagName isDraft isPrerelease publishedAt createdAt"
+            " releaseAssets(first: 20) { nodes { name downloadUrl size digest } } } }"
+            " }"
+        )
+    return "query {\n  " + "\n  ".join(parts) + "\n}"
+
+
+def fetch_github_releases_graphql(
+    repos: list[tuple[str, str]],
+    github_token: str,
+    batch_size: int = GRAPHQL_BATCH_SIZE,
+) -> dict[str, tuple[bool, dict[str, Any] | None]]:
+    """
+    Batch-queries GitHub GraphQL for latest releases across `repos`.
+    Returns `{ 'owner/repo': (ok, release_or_none) }` where `ok=False` indicates
+    a transient batch error (caller should preserve cached release).
+    """
+    unique: dict[str, tuple[str, str]] = {}
+    for owner, repo in repos:
+        slug = f"{owner.lower()}/{repo.lower()}"
+        if slug not in unique:
+            unique[slug] = (owner, repo)
+
+    results: dict[str, tuple[bool, dict[str, Any] | None]] = {}
+    items = list(unique.items())
+    headers = {"Authorization": f"Bearer {github_token.strip()}"}
+
+    for start in range(0, len(items), max(1, batch_size)):
+        chunk = items[start:start + max(1, batch_size)]
+        batch_spec = [(f"r{i}", owner, repo) for i, (_, (owner, repo)) in enumerate(chunk)]
+        query = build_github_graphql_query(batch_spec)
+        try:
+            resp = http_post_json("https://api.github.com/graphql", {"query": query}, headers=headers, retries=2)
+        except Exception as e:
+            print(f"WARNING: GitHub GraphQL batch {start}..{start + len(chunk)} failed: {e}", file=sys.stderr)
+            for slug, _ in chunk:
+                results[slug] = (False, None)
+            continue
+
+        data = resp.get("data") if isinstance(resp, dict) else None
+        if not isinstance(data, dict):
+            print(f"WARNING: GitHub GraphQL batch {start} returned no data object.", file=sys.stderr)
+            for slug, _ in chunk:
+                results[slug] = (False, None)
+            continue
+
+        # Distinguish per-repo NOT_FOUND from transient errors if present.
+        transient_aliases: set[str] = set()
+        for err in (resp.get("errors") or []):
+            if not isinstance(err, dict):
+                continue
+            err_type = str(err.get("type") or "").upper()
+            path = err.get("path") or []
+            if path and isinstance(path[0], str) and err_type not in ("NOT_FOUND", "FORBIDDEN"):
+                transient_aliases.add(path[0])
+
+        for i, (slug, _) in enumerate(chunk):
+            alias = f"r{i}"
+            if alias in transient_aliases:
+                results[slug] = (False, None)
+                continue
+            repo_node = data.get(alias)
+            results[slug] = (True, pick_upstream_release_from_graphql(repo_node))
+
+    return results
+
+
+def fetch_codeberg_upstream_release(owner: str, repo: str) -> tuple[bool, dict[str, Any] | None]:
+    saw_success = False
+    for u in (
+        f"https://codeberg.org/api/v1/repos/{owner}/{repo}/releases/latest",
+        f"https://codeberg.org/api/v1/repos/{owner}/{repo}/releases?limit=5",
+    ):
+        try:
+            data = http_get_json(u, retries=2)
+            saw_success = True
+            candidates = [data] if isinstance(data, dict) else (data if isinstance(data, list) else [])
+            prerelease_fallback: tuple[dict[str, Any], dict[str, Any]] | None = None
+            for cand in candidates:
+                if not isinstance(cand, dict) or cand.get("draft"):
+                    continue
+                asset = pick_best_apk_asset(cand.get("assets") or [])
+                if not asset:
+                    continue
+                if not cand.get("prerelease"):
+                    return True, _build_rest_upstream_release(cand, asset, "Codeberg")
+                if prerelease_fallback is None:
+                    prerelease_fallback = (cand, asset)
+            if prerelease_fallback is not None:
+                return True, _build_rest_upstream_release(prerelease_fallback[0], prerelease_fallback[1], "Codeberg")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                saw_success = True
+                continue
+            continue
+        except Exception:
+            continue
+    return saw_success, None
+
+
+def _build_rest_upstream_release(
+    release: dict[str, Any],
+    asset: dict[str, Any],
+    source_label: str,
+) -> dict[str, Any]:
+    tag = str(release.get("tag_name") or "").strip()
+    version = normalize_tag_version(tag) or tag
+    entry: dict[str, Any] = {
+        "downloadUrl": str(asset["browser_download_url"]).strip(),
+        "versionName": version,
+        "sourceLabel": source_label,
+        "assetName": str(asset["name"]).strip(),
+    }
+    sha = normalize_checksum(asset.get("digest"))
+    if sha:
+        entry["sha256"] = sha
+    size = opt_int(asset.get("size"))
+    if size and size > 0:
+        entry["sizeBytes"] = size
+    pub = non_blank(release.get("published_at")) or non_blank(release.get("created_at"))
+    if pub:
+        entry["publishedAt"] = pub
+    return entry
+
+
+def fetch_fdroid_upstream_release(package_id: str) -> tuple[bool, dict[str, Any] | None]:
+    try:
+        data = http_get_json(f"https://f-droid.org/api/v1/packages/{package_id}", retries=2)
+    except urllib.error.HTTPError as e:
+        return (e.code == 404), None
+    except Exception:
+        return False, None
+
+    if not isinstance(data, dict):
+        return True, None
+    suggested = opt_int(data.get("suggestedVersionCode"))
+    if not suggested or suggested <= 0:
+        return True, None
+    version_name = str(suggested)
+    for p in data.get("packages") or []:
+        if isinstance(p, dict) and opt_int(p.get("versionCode")) == suggested:
+            vn = non_blank(p.get("versionName"))
+            if vn:
+                version_name = vn
+            break
+    asset_name = f"{package_id}_{suggested}.apk"
+    return True, {
+        "downloadUrl": f"https://f-droid.org/repo/{asset_name}",
+        "versionName": version_name,
+        "versionCode": suggested,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": package_id,
+        "assetName": asset_name,
+    }
+
+
+def enrich_upstream_releases(
+    apps: list[dict[str, Any]],
+    prev_apps: list[dict[str, Any]] | None = None,
+    resolve_online: bool = True,
+    github_token: str | None = None,
+    graphql_fetcher: Any = None,
+    codeberg_fetcher: Any = None,
+    fdroid_fetcher: Any = None,
+) -> tuple[int, bool]:
+    """
+    Populates factual `upstreamRelease` metadata for GitHub, Codeberg, and F-Droid apps.
+    Uses batched GitHub GraphQL (requires `github_token` or `graphql_fetcher`).
+    Returns `(resolved_count, synced_live)`.
+    """
+    prev_by_key: dict[str, tuple[tuple[str, str, str | None] | None, dict[str, Any]]] = {}
+    for p in prev_apps or []:
+        if not isinstance(p, dict):
+            continue
+        key = non_blank(p.get("appKey"))
+        rel = p.get("upstreamRelease")
+        if key and isinstance(rel, dict) and non_blank(rel.get("downloadUrl")):
+            prev_src = extract_upstream_source(non_blank(p.get("apkLink")) or "")
+            prev_by_key[key] = (prev_src, dict(rel))
+
+    def _cached_for(app: dict[str, Any], src: tuple[str, str, str | None] | None) -> dict[str, Any] | None:
+        key = non_blank(app.get("appKey")) or ""
+        prev = prev_by_key.get(key)
+        if prev is None:
+            return None
+        prev_src, prev_rel = prev
+        if prev_src == src:
+            return prev_rel
+        return None
+
+    app_sources: list[tuple[dict[str, Any], tuple[str, str, str | None] | None]] = []
+    gh_repos: list[tuple[str, str]] = []
+    cb_repos: list[tuple[str, str]] = []
+    fd_pkgs: list[str] = []
+
+    for app in apps:
+        src = extract_upstream_source(non_blank(app.get("apkLink")) or "")
+        app_sources.append((app, src))
+        if src is None:
+            continue
+        kind, a, b = src
+        if kind == "github" and b:
+            gh_repos.append((a, b))
+        elif kind == "codeberg" and b:
+            cb_repos.append((a, b))
+        elif kind == "fdroid":
+            fd_pkgs.append(a)
+
+    gh_results: dict[str, tuple[bool, dict[str, Any] | None]] = {}
+    cb_results: dict[str, tuple[bool, dict[str, Any] | None]] = {}
+    fd_results: dict[str, tuple[bool, dict[str, Any] | None]] = {}
+    synced_live = False
+
+    if resolve_online:
+        if gh_repos:
+            if graphql_fetcher is not None:
+                gh_results = graphql_fetcher(gh_repos)
+                synced_live = True
+            elif github_token:
+                gh_results = fetch_github_releases_graphql(gh_repos, github_token)
+                synced_live = True
+            else:
+                print(
+                    "INFO: GITHUB_TOKEN not set; skipping batched GitHub GraphQL upstream enrichment.",
+                    file=sys.stderr,
+                )
+
+        cb_fn = codeberg_fetcher or fetch_codeberg_upstream_release
+        for owner, repo in dict.fromkeys((o.lower(), r.lower()) for o, r in cb_repos):
+            cb_results[f"{owner}/{repo}"] = cb_fn(owner, repo)
+            synced_live = True
+
+        fd_fn = fdroid_fetcher or fetch_fdroid_upstream_release
+        for pkg in dict.fromkeys(fd_pkgs):
+            fd_results[pkg] = fd_fn(pkg)
+            synced_live = True
+
+    resolved_count = 0
+    for app, src in app_sources:
+        app.pop("upstreamRelease", None)
+        if src is None:
+            continue
+        kind, a, b = src
+        cached = _cached_for(app, src)
+        final_rel: dict[str, Any] | None = None
+
+        if kind == "github" and b:
+            slug = f"{a.lower()}/{b.lower()}"
+            if slug in gh_results:
+                ok, rel = gh_results[slug]
+                final_rel = rel if ok else cached
+            else:
+                final_rel = cached
+        elif kind == "codeberg" and b:
+            slug = f"{a.lower()}/{b.lower()}"
+            if slug in cb_results:
+                ok, rel = cb_results[slug]
+                final_rel = rel if ok else cached
+            else:
+                final_rel = cached
+        elif kind == "fdroid":
+            if a in fd_results:
+                ok, rel = fd_results[a]
+                final_rel = rel if ok else cached
+            else:
+                final_rel = cached
+
+        if final_rel:
+            app["upstreamRelease"] = final_rel
+            resolved_count += 1
+
+    return resolved_count, synced_live
+
+
+def parse_iso_timestamp(value: str | None) -> dt.datetime | None:
+    if not value:
+        return None
+    try:
+        s = value.strip()
+        if s.endswith("Z"):
+            s = s[:-1] + "+00:00"
+        return dt.datetime.fromisoformat(s)
+    except Exception:
+        return None
 
 
 def enrich_curated_from_github(
@@ -1093,6 +1555,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-forum", action="store_true", help="Skip live forum fetch and reuse --previous forum apps")
     parser.add_argument("--offline-curated", action="store_true", help="Do not resolve curated GitHub/F-Droid URLs online")
     parser.add_argument("--no-inspect-apks", action="store_true", help="Skip inspecting remote APK manifests for packageNameHint")
+    parser.add_argument("--no-upstream-releases", action="store_true", help="Skip pre-resolving upstream GitHub/Codeberg/F-Droid releases")
     args = parser.parse_args(argv)
 
     now_iso = utc_now_iso()
@@ -1134,11 +1597,16 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"ERROR: Forum sync failed ({e}) and no fallback/curated apps exist.", file=sys.stderr)
                 return 1
 
+    prev_root: dict[str, Any] = {}
     prev_all_apps: list[dict[str, Any]] = []
+    prev_upstream_synced_at: str | None = None
     if args.previous and args.previous.exists():
         try:
-            prev_all_apps = json.loads(args.previous.read_text(encoding="utf-8")).get("apps") or []
+            prev_root = json.loads(args.previous.read_text(encoding="utf-8"))
+            prev_all_apps = prev_root.get("apps") or []
+            prev_upstream_synced_at = non_blank(prev_root.get("upstream_synced_at"))
         except Exception:
+            prev_root = {}
             prev_all_apps = []
 
     combined, forum_count, curated_count = merge_catalog(
@@ -1149,6 +1617,14 @@ def main(argv: list[str] | None = None) -> int:
         github_token=github_token,
     )
 
+    upstream_count, upstream_synced_live = enrich_upstream_releases(
+        combined,
+        prev_apps=prev_all_apps,
+        resolve_online=not args.offline_curated and not args.no_upstream_releases,
+        github_token=github_token,
+    )
+    upstream_synced_at = now_iso if upstream_synced_live else prev_upstream_synced_at
+
     pkg_hint_count = enrich_package_name_hints(
         combined,
         prev_apps=prev_all_apps,
@@ -1157,14 +1633,18 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     # Check if apps content actually changed compared to --previous so Actions can skip no-op commits.
+    # Also emit a heartbeat commit every 12h when live upstream sync succeeded so clients know the
+    # pre-resolved catalog is still actively maintained even during quiet stretches with no releases.
     apps_changed = True
-    if args.previous and args.previous.exists():
-        try:
-            prev_root = json.loads(args.previous.read_text(encoding="utf-8"))
-            if prev_root.get("apps") == combined:
-                apps_changed = False
-        except Exception:
-            apps_changed = True
+    heartbeat_due = False
+    if prev_root:
+        if prev_root.get("apps") == combined:
+            apps_changed = False
+            if upstream_synced_live:
+                prev_dt = parse_iso_timestamp(prev_upstream_synced_at or non_blank(prev_root.get("generated_at")))
+                now_dt = parse_iso_timestamp(now_iso)
+                if prev_dt is None or (now_dt is not None and (now_dt - prev_dt).total_seconds() >= HEARTBEAT_INTERVAL_SECS):
+                    heartbeat_due = True
 
     index_doc: dict[str, Any] = {
         "schema_version": 1,
@@ -1182,20 +1662,28 @@ def main(argv: list[str] | None = None) -> int:
             "total_apps": len(combined),
             "forum_apps": forum_count,
             "curated_apps": curated_count,
+            "upstream_releases": upstream_count,
         },
         "apps": combined,
     }
+    if upstream_synced_at:
+        index_doc["upstream_synced_at"] = upstream_synced_at
     if forum_sync_error:
         index_doc["forum_sync_error"] = forum_sync_error
 
+    should_publish = apps_changed or heartbeat_due
     summary_doc: dict[str, Any] = {
         "schema_version": 1,
         "generated_at": now_iso,
         "forum_synced_at": forum_synced_at,
         "forum_sync_status": forum_sync_status,
         "apps_changed": apps_changed,
+        "heartbeat_due": heartbeat_due,
+        "should_publish": should_publish,
         "stats": index_doc["stats"],
     }
+    if upstream_synced_at:
+        summary_doc["upstream_synced_at"] = upstream_synced_at
     if forum_sync_error:
         summary_doc["forum_sync_error"] = forum_sync_error
 
@@ -1211,7 +1699,8 @@ def main(argv: list[str] | None = None) -> int:
 
     print(
         f"Synced catalog: {len(combined)} total ({forum_count} forum, {curated_count} curated, "
-        f"{pkg_hint_count} with packageNameHint), status={forum_sync_status}, changed={apps_changed}"
+        f"{upstream_count} upstreamReleases, {pkg_hint_count} with packageNameHint), "
+        f"status={forum_sync_status}, changed={apps_changed}, heartbeat={heartbeat_due}"
     )
     return 0
 

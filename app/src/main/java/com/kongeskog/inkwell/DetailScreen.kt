@@ -84,6 +84,7 @@ fun DetailScreen(
     val isSelfApp = binding?.packageName == context.packageName
     val update = Repo.updates[app.appKey]
     val resolved = Repo.resolvedReleases[app.appKey]
+        ?: app.usableUpstreamRelease(Repo.settings.checkGithubDirectly)
     val permissions = Repo.permissionsFor(app.appKey)
     val topicDetail = app.topicId?.let { Repo.topicDetails[it] }
     val cachedText = app.topicId?.let { Repo.topicTexts[it] }
