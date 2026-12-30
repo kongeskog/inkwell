@@ -254,11 +254,52 @@ class IndexApiTest {
         val dir = Files.createTempDirectory("inkwell-filter-test").toFile()
         try {
             val store = Store(dir)
-            val saved = BrowseFilter(mmdOnly = true, directOnly = false, ossOnly = true, sort = SortOption.TOP_RATED)
+            val saved = BrowseFilter(
+                mmdOnly = true,
+                directOnly = false,
+                ossOnly = true,
+                inkAppsFilter = InkAppsFilter.ONLY_INKAPPS,
+                sort = SortOption.TOP_RATED,
+            )
             store.writeFilter(saved)
             assertEquals(saved, store.readFilter())
         } finally {
             dir.deleteRecursively()
         }
+    }
+
+    @Test
+    fun filtersCatalogByOnInkAppsAndNotOnInkApps() {
+        val apps = IndexApi.parseIndex(
+            """
+            {
+              "apps": [
+                {
+                  "appKey": "forum:1",
+                  "name": "Level",
+                  "category": "utilities",
+                  "apkLink": "https://example.com/level.apk",
+                  "inkappsUrl": "https://inkapps.mudita.com/apps/27058cf7-f6bc-418c-b8fc-efe297182c6f"
+                },
+                {
+                  "appKey": "forum:2",
+                  "name": "Car",
+                  "category": "tools",
+                  "apkLink": "https://example.com/car.apk",
+                  "inkappsUrl": null
+                }
+              ]
+            }
+            """.trimIndent(),
+        ).apps
+
+        val onlyInkApps = filterAndSort(apps, "", BrowseFilter(inkAppsFilter = InkAppsFilter.ONLY_INKAPPS), null)
+        assertEquals(listOf("Level"), onlyInkApps.map { it.name })
+
+        val notInkApps = filterAndSort(apps, "", BrowseFilter(inkAppsFilter = InkAppsFilter.NOT_INKAPPS), null)
+        assertEquals(listOf("Car"), notInkApps.map { it.name })
+
+        val all = filterAndSort(apps, "", BrowseFilter(inkAppsFilter = InkAppsFilter.ALL), null)
+        assertEquals(2, all.size)
     }
 }

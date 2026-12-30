@@ -81,6 +81,7 @@ fun DetailScreen(
 
     val src = remember(app.apkLink) { app.source }
     val binding = Repo.bindings[app.appKey]
+    val isSelfApp = binding?.packageName == context.packageName
     val update = Repo.updates[app.appKey]
     val resolved = Repo.resolvedReleases[app.appKey]
     val permissions = Repo.permissionsFor(app.appKey)
@@ -138,7 +139,7 @@ fun DetailScreen(
                                 },
                             )
                         }
-                        if (binding != null) {
+                        if (binding != null && !isSelfApp) {
                             DropdownMenuItemMMD(
                                 text = { TextMMD("Unlink installed app") },
                                 onClick = {
@@ -146,7 +147,7 @@ fun DetailScreen(
                                     Repo.unbind(app.appKey)
                                 },
                             )
-                        } else {
+                        } else if (binding == null) {
                             DropdownMenuItemMMD(
                                 text = { TextMMD("Link installed app") },
                                 onClick = {
@@ -171,6 +172,15 @@ fun DetailScreen(
                                 onClick = {
                                     menuOpen = false
                                     Installer.openExternalUrl(context, app.forumUrl!!)
+                                },
+                            )
+                        }
+                        if (!app.inkappsUrl.isNullOrBlank()) {
+                            DropdownMenuItemMMD(
+                                text = { TextMMD("Open on InkApps web") },
+                                onClick = {
+                                    menuOpen = false
+                                    Installer.openExternalUrl(context, app.inkappsUrl)
                                 },
                             )
                         }
@@ -225,7 +235,7 @@ fun DetailScreen(
                                 if (app.mmdDedicated) PillBadge("MMD")
                                 if (src.isOpenSource) PillBadge("Open Source")
                                 if (app.authorIsDeveloper) PillBadge("Developer")
-                                if (app.isOnInkApps) PillBadge("InkApps")
+                                if (app.isOnInkApps) PillBadge("On InkApps")
                                 if (app.isCurated) PillBadge("Curated")
                                 if (app.isCustom) PillBadge("Custom")
                             }
@@ -252,6 +262,7 @@ fun DetailScreen(
                         app = app,
                         src = src,
                         binding = binding,
+                        isSelfApp = isSelfApp,
                         update = update,
                         resolved = resolved,
                         checkingUpstream = checkingUpstream,
@@ -427,6 +438,7 @@ private fun ActionBlock(
     app: CatalogApp,
     src: InstallSource,
     binding: AppBinding?,
+    isSelfApp: Boolean,
     update: UpdateCandidate?,
     resolved: ResolvedApk?,
     checkingUpstream: Boolean,
@@ -547,12 +559,14 @@ private fun ActionBlock(
             }
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButtonMMD(
-                    onClick = { Installer.launchApp(context, binding.packageName) },
-                    modifier = Modifier.weight(1f).height(48.dp),
-                    border = BorderStroke(2.dp, Color.Black),
-                ) {
-                    TextMMD("Open", style = MaterialTheme.typography.labelLarge)
+                if (!isSelfApp) {
+                    OutlinedButtonMMD(
+                        onClick = { Installer.launchApp(context, binding.packageName) },
+                        modifier = Modifier.weight(1f).height(48.dp),
+                        border = BorderStroke(2.dp, Color.Black),
+                    ) {
+                        TextMMD("Open", style = MaterialTheme.typography.labelLarge)
+                    }
                 }
                 OutlinedButtonMMD(
                     onClick = { Repo.ignoreUpdate(app.appKey, update.availableVersion) },
@@ -561,10 +575,42 @@ private fun ActionBlock(
                 ) {
                     TextMMD("Ignore", style = MaterialTheme.typography.labelLarge)
                 }
+                if (isSelfApp) {
+                    OutlinedButtonMMD(
+                        onClick = { Installer.launchUninstall(context, binding.packageName) },
+                        modifier = Modifier.weight(1f).height(48.dp),
+                        border = BorderStroke(2.dp, Color.Black),
+                    ) {
+                        TextMMD("Uninstall", style = MaterialTheme.typography.labelLarge)
+                    }
+                }
             }
             Spacer(Modifier.height(6.dp))
             TextMMD(
                 text = "Installed: ${formatVersionTag(binding.installedVersionName)} · ${linkedByLabel(binding.linkedBy)}",
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+        binding != null && isSelfApp -> {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButtonMMD(
+                    onClick = { Repo.checkSelfUpdate() },
+                    modifier = Modifier.weight(1f).height(50.dp),
+                    border = BorderStroke(2.dp, Color.Black),
+                ) {
+                    TextMMD("Check update", style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                }
+                OutlinedButtonMMD(
+                    onClick = { Installer.launchUninstall(context, binding.packageName) },
+                    modifier = Modifier.weight(1f).height(50.dp),
+                    border = BorderStroke(2.dp, Color.Black),
+                ) {
+                    TextMMD("Uninstall", style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+            TextMMD(
+                text = Repo.selfUpdateStatus ?: "Installed: ${formatVersionTag(binding.installedVersionName)} · Up to date (this app)",
                 style = MaterialTheme.typography.bodySmall,
             )
         }
@@ -815,6 +861,10 @@ private fun TransparencyCard(
 
                 val sourceKind = if (src.isOpenSource) "Open source" else "External / closed"
                 InfoLine("Source", "${src.hostLabel} ($sourceKind)")
+
+                if (app.isOnInkApps) {
+                    InfoLine("InkApps store", "Also listed on Mudita's official InkApps store")
+                }
 
                 val permLine = when {
                     permSummary == null -> "Inspected before install"
