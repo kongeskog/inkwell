@@ -193,7 +193,9 @@ data class AppBinding(
     val installedSha256: String,
     val linkedBy: String, // "install" | "sha256" | "fdroid_id" | "play_id" | "label" | "manual"
     val ignoredVersion: String? = null,
-)
+) {
+    val installedIcon: InstalledIcon get() = InstalledIcon(packageName, installedVersionCode)
+}
 
 /** Pure model representing a locally installed user app. */
 data class InstalledAppInfo(
@@ -298,13 +300,21 @@ enum class SortOption(val label: String) {
     NAME_AZ("A–Z"),
 }
 
+enum class InkAppsFilter(val label: String) {
+    ALL("All"),
+    ONLY_INKAPPS("On InkApps"),
+    NOT_INKAPPS("Not on InkApps"),
+}
+
 data class BrowseFilter(
     val mmdOnly: Boolean = false,
     val directOnly: Boolean = false,
     val ossOnly: Boolean = false,
+    val inkAppsFilter: InkAppsFilter = InkAppsFilter.ALL,
     val sort: SortOption = SortOption.RECENTLY_UPDATED,
 ) {
-    val hasActiveToggle: Boolean get() = mmdOnly || directOnly || ossOnly
+    val hasActiveToggle: Boolean
+        get() = mmdOnly || directOnly || ossOnly || inkAppsFilter != InkAppsFilter.ALL
     val isNonDefault: Boolean get() = hasActiveToggle || sort != SortOption.RECENTLY_UPDATED
 }
 

@@ -529,7 +529,10 @@ fun LinkInstalledAppScreen(
     app: CatalogApp,
     onBack: () -> Unit,
 ) {
-    val installed = Repo.installedApps
+    val selfPkg = LocalContext.current.packageName
+    val installed = remember(Repo.installedApps, selfPkg) {
+        Repo.installedApps.filter { it.packageName != selfPkg }
+    }
 
     Column(Modifier.fillMaxSize()) {
         InkAppBar(title = "Link installed app", onBack = onBack)

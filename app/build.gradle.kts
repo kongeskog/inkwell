@@ -15,8 +15,8 @@ android {
         applicationId = "com.kongeskog.inkwell"
         minSdk = 31
         targetSdk = 31 // Mudita Kompakt runs Android 12
-        versionCode = 3
-        versionName = "1.1.0"
+        versionCode = 4
+        versionName = "1.1.1"
     }
 
     // Release signing stays out of the repo; read from gitignored keystore.properties, falling back to debug key.
@@ -69,6 +69,7 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.compose.material:material-icons-extended:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("com.caverock:androidsvg-aar:1.4")
 
     testImplementation("junit:junit:4.13.2")
     // android.jar has throwing stubs of org.json; JVM unit tests need the real implementation.

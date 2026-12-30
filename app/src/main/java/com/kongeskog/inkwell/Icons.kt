@@ -16,9 +16,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.graphics.drawable.toBitmap
+import com.caverock.androidsvg.SVG
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.ByteArrayInputStream
 import java.io.File
+import java.net.URI
 import java.security.MessageDigest
 
 enum class ImageKind(val maxDim: Int, val contrast: Float) {
@@ -70,7 +75,7 @@ object ImageCache {
 
             try {
                 val bytes = Net.getBytes(url, maxBytes = if (kind == ImageKind.ICON) 2 * 1024 * 1024 else 5 * 1024 * 1024)
-                val decoded = decodeSampled(bytes, kind.maxDim) ?: return@withContext null
+                val decoded = decodeImage(bytes, url, kind.maxDim) ?: return@withContext null
                 val processed = toEinkMonochrome(decoded, kind.contrast)
                 if (processed !== decoded) decoded.recycle()
 
@@ -85,6 +90,84 @@ object ImageCache {
                 null
             }
         }
+    }
+
+    private fun installedKey(app: InstalledIcon) = "installed:${app.packageName}:${app.versionCode}"
+
+    fun getInstalledMemory(app: InstalledIcon): Bitmap? = mem.get(installedKey(app))
+
+    /** The installed app's own launcher icon, processed like the catalog icons. No network. */
+    suspend fun loadInstalled(context: Context, app: InstalledIcon): Bitmap? {
+        getInstalledMemory(app)?.let { return it }
+        return withContext(Dispatchers.IO) {
+            try {
+                val size = ImageKind.ICON.maxDim
+                val raw = context.packageManager.getApplicationIcon(app.packageName).toBitmap(size, size)
+                val processed = toEinkMonochrome(raw, ImageKind.ICON.contrast)
+                if (processed !== raw) raw.recycle()
+                mem.put(installedKey(app), processed)
+                processed
+            } catch (_: Exception) {
+                null
+            }
+        }
+    }
+
+    private fun decodeImage(bytes: ByteArray, url: String, maxDim: Int): Bitmap? {
+        if (isLikelySvg(bytes, url)) {
+            decodeSvg(bytes, maxDim)?.let { return it }
+        }
+        decodeSampled(bytes, maxDim)?.let { return it }
+        // Fallback: if BitmapFactory could not decode it (e.g. SVG served without .svg suffix), try SVG.
+        return if (!isLikelySvg(bytes, url)) decodeSvg(bytes, maxDim) else null
+    }
+
+    internal fun isLikelySvg(bytes: ByteArray, url: String = ""): Boolean {
+        val path = try {
+            URI(url.trim()).path?.lowercase().orEmpty()
+        } catch (_: Exception) {
+            url.lowercase()
+        }
+        if (path.endsWith(".svg")) return true
+        val limit = minOf(bytes.size, 512)
+        if (limit < 4) return false
+        val head = String(bytes, 0, limit, Charsets.UTF_8).trimStart('\uFEFF', ' ', '\t', '\r', '\n').lowercase()
+        return head.startsWith("<svg") ||
+            head.startsWith("<!doctype svg") ||
+            (head.startsWith("<?xml") && head.contains("<svg")) ||
+            head.contains("<svg ") ||
+            head.contains("<svg>")
+    }
+
+    private fun decodeSvg(bytes: ByteArray, maxDim: Int): Bitmap? = try {
+        val svg = SVG.getFromInputStream(ByteArrayInputStream(bytes)) ?: return null
+        val viewBox = svg.documentViewBox
+        val rawW = when {
+            viewBox != null && viewBox.width() > 0f -> viewBox.width()
+            svg.documentWidth > 0f -> svg.documentWidth
+            else -> maxDim.toFloat()
+        }
+        val rawH = when {
+            viewBox != null && viewBox.height() > 0f -> viewBox.height()
+            svg.documentHeight > 0f -> svg.documentHeight
+            else -> maxDim.toFloat()
+        }
+        if (viewBox == null && rawW > 0f && rawH > 0f) {
+            svg.setDocumentViewBox(0f, 0f, rawW, rawH)
+        }
+        val scale = maxDim.toFloat() / maxOf(rawW, rawH).coerceAtLeast(1f)
+        val w = (rawW * scale).toInt().coerceIn(1, maxDim)
+        val h = (rawH * scale).toInt().coerceIn(1, maxDim)
+        svg.setDocumentWidth(w.toFloat())
+        svg.setDocumentHeight(h.toFloat())
+
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        canvas.drawColor(Color.WHITE)
+        svg.renderToCanvas(canvas)
+        bmp
+    } catch (_: Throwable) {
+        null
     }
 
     private fun decodeSampled(bytes: ByteArray, maxDim: Int): Bitmap? {
@@ -161,6 +244,9 @@ object ImageCache {
         }
     }
 }
+
+/** Points at the icon of an installed app; the version makes an update load the new icon. */
+data class InstalledIcon(val packageName: String, val versionCode: Long)
 
 data class EinkIcon(val bitmap: ImageBitmap, val hasOwnFrame: Boolean)
 
@@ -241,15 +327,22 @@ fun rememberEinkBitmap(url: String?, kind: ImageKind): State<ImageBitmap?> {
     return state
 }
 
+/** The icon at [url], or the [installed] app's own icon when there is none or it can't be loaded. */
 @Composable
-fun rememberEinkIcon(url: String?): State<EinkIcon?> {
-    val state = remember(url) {
-        val cached = if (!url.isNullOrBlank()) ImageCache.getMemory(url, ImageKind.ICON) else null
+fun rememberEinkIcon(url: String?, installed: InstalledIcon? = null): State<EinkIcon?> {
+    val context = LocalContext.current
+    val state = remember(url, installed) {
+        val cached = if (!url.isNullOrBlank()) {
+            ImageCache.getMemory(url, ImageKind.ICON)
+        } else {
+            installed?.let { ImageCache.getInstalledMemory(it) }
+        }
         mutableStateOf(cached?.let { EinkIcon(it.asImageBitmap(), bitmapHasOwnFrame(it)) })
     }
-    LaunchedEffect(url) {
-        if (url.isNullOrBlank() || state.value != null) return@LaunchedEffect
-        val bmp = ImageCache.load(url, ImageKind.ICON)
+    LaunchedEffect(url, installed) {
+        if (state.value != null) return@LaunchedEffect
+        val bmp = url?.ifBlank { null }?.let { ImageCache.load(it, ImageKind.ICON) }
+            ?: installed?.let { ImageCache.loadInstalled(context, it) }
         if (bmp != null) state.value = EinkIcon(bmp.asImageBitmap(), bitmapHasOwnFrame(bmp))
     }
     return state
