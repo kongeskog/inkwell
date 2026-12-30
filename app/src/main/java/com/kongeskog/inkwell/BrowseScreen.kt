@@ -65,13 +65,13 @@ fun HomeTab(
     val bindings = Repo.bindings
     val updates = Repo.updates
     val showIcons = Repo.settings.showIconsInBrowse
-    val sort = Repo.filter.sort
+    val filter = Repo.filter
 
-    val apps = remember(allApps, sort) {
-        filterAndSort(allApps, "", BrowseFilter(sort = sort), categoryFilter = null)
+    val apps = remember(allApps, filter) {
+        filterAndSort(allApps, "", filter, categoryFilter = null)
     }
 
-    LaunchedEffect(sort) {
+    LaunchedEffect(filter) {
         if (listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0) {
             listState.scrollToItem(0)
         }
@@ -92,6 +92,14 @@ fun HomeTab(
                     modifier = Modifier.weight(1f),
                     actionLabel = "Retry",
                     onAction = { Repo.refreshCatalog() },
+                )
+            }
+            apps.isEmpty() && filter.hasActiveToggle -> {
+                CenteredState(
+                    text = "No apps match your active filters.",
+                    modifier = Modifier.weight(1f),
+                    actionLabel = "Clear filters",
+                    onAction = { Repo.updateFilter(BrowseFilter(sort = filter.sort)) },
                 )
             }
             apps.isEmpty() -> {
@@ -369,9 +377,39 @@ private fun FilterTogglePill(
     }
 }
 
+@Composable
+fun FilterIconButton(
+    active: Boolean,
+    onClick: () -> Unit,
+) {
+    val shape = RoundedCornerShape(8.dp)
+    Box(
+        modifier = Modifier
+            .size(48.dp)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(shape)
+                .background(if (active) Color.Black else Color.White)
+                .then(if (active) Modifier.border(2.dp, Color.Black, shape) else Modifier),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Tune,
+                contentDescription = "Filter and sort",
+                tint = if (active) Color.White else Color.Black,
+                modifier = Modifier.size(22.dp),
+            )
+        }
+    }
+}
+
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-private fun FilterAndSortBottomSheet(
+fun FilterAndSortBottomSheet(
     filter: BrowseFilter,
     onFilterChange: (BrowseFilter) -> Unit,
     onDismiss: () -> Unit,
@@ -433,6 +471,40 @@ private fun FilterAndSortBottomSheet(
                     selected = filter.ossOnly,
                     modifier = Modifier.weight(1f),
                     onClick = { onFilterChange(filter.copy(ossOnly = !filter.ossOnly)) },
+                )
+            }
+
+            Spacer(Modifier.height(8.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FilterTogglePill(
+                    label = "On InkApps",
+                    selected = filter.inkAppsFilter == InkAppsFilter.ONLY_INKAPPS,
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        val next = if (filter.inkAppsFilter == InkAppsFilter.ONLY_INKAPPS) {
+                            InkAppsFilter.ALL
+                        } else {
+                            InkAppsFilter.ONLY_INKAPPS
+                        }
+                        onFilterChange(filter.copy(inkAppsFilter = next))
+                    },
+                )
+                FilterTogglePill(
+                    label = "Not on InkApps",
+                    selected = filter.inkAppsFilter == InkAppsFilter.NOT_INKAPPS,
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        val next = if (filter.inkAppsFilter == InkAppsFilter.NOT_INKAPPS) {
+                            InkAppsFilter.ALL
+                        } else {
+                            InkAppsFilter.NOT_INKAPPS
+                        }
+                        onFilterChange(filter.copy(inkAppsFilter = next))
+                    },
                 )
             }
 
@@ -549,6 +621,7 @@ private fun CompactAppRow(
                     PillBadge("INST")
                 }
                 if (app.mmdDedicated) PillBadge("MMD")
+                if (app.isOnInkApps) PillBadge("InkApps")
                 if (app.isCurated) PillBadge("CUR")
                 else if (app.isCustom) PillBadge("REPO")
             }
@@ -623,28 +696,47 @@ fun CategoryDetailScreen(
     onOpenApp: (CatalogApp) -> Unit,
 ) {
     val listState = remember(categoryKey) { LazyListState() }
+    var filterSheetOpen by remember { mutableStateOf(false) }
 
     val allApps = Repo.catalog
     val bindings = Repo.bindings
     val updates = Repo.updates
     val showIcons = Repo.settings.showIconsInBrowse
-    val sort = Repo.filter.sort
+    val filter = Repo.filter
 
-    val apps = remember(allApps, categoryKey, sort) {
-        filterAndSort(allApps, "", BrowseFilter(sort = sort), categoryFilter = categoryKey)
+    val apps = remember(allApps, categoryKey, filter) {
+        filterAndSort(allApps, "", filter, categoryFilter = categoryKey)
+    }
+
+    LaunchedEffect(filter) {
+        if (listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0) {
+            listState.scrollToItem(0)
+        }
     }
 
     Column(Modifier.fillMaxSize()) {
         InkAppBar(
             title = "${CategoryMeta.displayName(categoryKey)} (${apps.size})",
             onBack = onBack,
+            actions = {
+                FilterIconButton(
+                    active = filter.isNonDefault,
+                    onClick = { filterSheetOpen = true },
+                )
+            },
         )
         SolidDivider(thickness = 2.dp)
 
         if (apps.isEmpty()) {
             CenteredState(
-                text = "No apps in this category.",
+                text = if (filter.hasActiveToggle) "No apps match your active filters in this category." else "No apps in this category.",
                 modifier = Modifier.weight(1f),
+                actionLabel = if (filter.hasActiveToggle) "Clear filters" else null,
+                onAction = if (filter.hasActiveToggle) {
+                    { Repo.updateFilter(BrowseFilter(sort = filter.sort)) }
+                } else {
+                    null
+                },
             )
         } else {
             ScrollList(Modifier.weight(1f), state = listState) {
@@ -660,6 +752,14 @@ fun CategoryDetailScreen(
                 }
             }
         }
+    }
+
+    if (filterSheetOpen) {
+        FilterAndSortBottomSheet(
+            filter = filter,
+            onFilterChange = { Repo.updateFilter(it) },
+            onDismiss = { filterSheetOpen = false },
+        )
     }
 }
 
@@ -731,6 +831,7 @@ fun AppListRow(
                     PillBadge("INSTALLED")
                 }
                 if (app.mmdDedicated) PillBadge("MMD")
+                if (app.isOnInkApps) PillBadge("INKAPPS")
                 if (src.isOpenSource) PillBadge("OSS")
                 if (!src.installableDirectly) PillBadge("EXTERNAL")
                 if (app.isCurated) PillBadge("CURATED")
@@ -828,6 +929,11 @@ internal fun filterAndSort(
         if (filter.mmdOnly && !app.mmdDedicated) return@filter false
         if (filter.directOnly && !app.source.installableDirectly) return@filter false
         if (filter.ossOnly && !app.source.isOpenSource) return@filter false
+        when (filter.inkAppsFilter) {
+            InkAppsFilter.ALL -> Unit
+            InkAppsFilter.ONLY_INKAPPS -> if (!app.isOnInkApps) return@filter false
+            InkAppsFilter.NOT_INKAPPS -> if (app.isOnInkApps) return@filter false
+        }
         if (q.isNotEmpty() && searchMatchRank(app, q) < 0) return@filter false
         true
     }

@@ -441,6 +441,7 @@ fun formatVersionTag(version: String): String {
 }
 
 fun linkedByLabel(linkedBy: String): String = when (linkedBy) {
+    "self" -> "This app"
     "sha256" -> "Matched by SHA-256"
     "install" -> "Installed via InkWell"
     "fdroid_id" -> "Matched by F-Droid ID"

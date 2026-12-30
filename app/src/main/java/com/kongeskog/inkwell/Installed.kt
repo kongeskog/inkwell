@@ -38,10 +38,14 @@ object Installed {
         installed: List<InstalledAppInfo>,
         existingBindings: Map<String, AppBinding>,
         resolvedReleases: Map<String, ResolvedApk> = emptyMap(),
+        selfPackageName: String? = null,
     ): Map<String, AppBinding> {
         val installedByPkg = installed.associateBy { it.packageName }
         val result = LinkedHashMap<String, AppBinding>()
         val claimedPackages = HashSet<String>()
+
+        fun linkReason(pkg: String, defaultReason: String): String =
+            if (!selfPackageName.isNullOrBlank() && pkg == selfPackageName) "self" else defaultReason
 
         // Layer 1: Retain valid existing bindings and refresh installed version/hash metadata.
         for ((appKey, old) in existingBindings) {
@@ -55,6 +59,7 @@ object Installed {
                 installedVersionName = info.versionName,
                 installedVersionCode = info.versionCode,
                 installedSha256 = info.sha256,
+                linkedBy = linkReason(info.packageName, old.linkedBy),
                 ignoredVersion = stillIgnored,
             )
             claimedPackages += info.packageName
@@ -85,7 +90,7 @@ object Installed {
                 installedVersionName = match.versionName,
                 installedVersionCode = match.versionCode,
                 installedSha256 = match.sha256,
-                linkedBy = "sha256",
+                linkedBy = linkReason(match.packageName, "sha256"),
             )
             claimedPackages += match.packageName
         }
@@ -112,7 +117,7 @@ object Installed {
                 installedVersionName = match.versionName,
                 installedVersionCode = match.versionCode,
                 installedSha256 = match.sha256,
-                linkedBy = reason,
+                linkedBy = linkReason(match.packageName, reason),
             )
             claimedPackages += match.packageName
         }
@@ -146,7 +151,7 @@ object Installed {
                     installedVersionName = resolvedMatch.versionName,
                     installedVersionCode = resolvedMatch.versionCode,
                     installedSha256 = resolvedMatch.sha256,
-                    linkedBy = "repo_slug",
+                    linkedBy = linkReason(resolvedMatch.packageName, "repo_slug"),
                 )
                 claimedPackages += resolvedMatch.packageName
             }
@@ -166,7 +171,7 @@ object Installed {
                     installedVersionName = resolvedMatch.versionName,
                     installedVersionCode = resolvedMatch.versionCode,
                     installedSha256 = resolvedMatch.sha256,
-                    linkedBy = "label",
+                    linkedBy = linkReason(resolvedMatch.packageName, "label"),
                 )
                 claimedPackages += resolvedMatch.packageName
             }
@@ -441,7 +446,6 @@ object Installed {
             val ai = pkg.applicationInfo ?: continue
             val isSystem = (ai.flags and ApplicationInfo.FLAG_SYSTEM) != 0
             if (isSystem) continue
-            if (pkg.packageName == context.packageName) continue
 
             seenPackages += pkg.packageName
             val sourceDir = ai.sourceDir.orEmpty()

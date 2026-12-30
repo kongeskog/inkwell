@@ -345,4 +345,74 @@ class MatchingTest {
         assertEquals("com.kongeskog.still", bindings["forum:16001"]?.packageName)
         assertEquals("label", bindings["forum:16001"]?.linkedBy)
     }
+
+    @Test
+    fun matchesInkWellSelfPackageWithoutFalseSameVersionPrompt() {
+        val inkwellListing = fakeApp(
+            16943,
+            "InkWell",
+            "https://github.com/kongeskog/inkwell/releases/download/v1.1.0/InkWell-1.1.0.apk",
+            version = "1.1.0",
+            checksum = "a".repeat(64),
+        ).copy(packageNameHint = "com.kongeskog.inkwell")
+
+        val installedSelf = InstalledAppInfo(
+            packageName = "com.kongeskog.inkwell",
+            label = "InkWell",
+            versionName = "1.1.0",
+            versionCode = 3L,
+            sourceDir = "/inkwell.apk",
+            lastUpdateTime = 100L,
+            sha256 = "b".repeat(64), // e.g. locally built/signed APK at same version
+            permissions = emptyList(),
+        )
+
+        val bindings = Installed.matchBindings(
+            catalog = listOf(inkwellListing),
+            installed = listOf(installedSelf),
+            existingBindings = emptyMap(),
+            selfPackageName = "com.kongeskog.inkwell",
+        )
+        val selfBinding = bindings["forum:16943"]
+        assertNotNull(selfBinding)
+        assertEquals("com.kongeskog.inkwell", selfBinding!!.packageName)
+        assertEquals("self", selfBinding.linkedBy)
+
+        // Same version must be treated as up to date (no false update prompt)
+        assertNull(Installed.checkAppUpdate(inkwellListing, selfBinding, null))
+
+        // Genuinely newer release is detected as an update
+        val newerResolved = ResolvedApk(
+            downloadUrl = "https://github.com/kongeskog/inkwell/releases/download/v1.2.0/InkWell-1.2.0.apk",
+            versionName = "1.2.0",
+            sourceLabel = "GitHub",
+        )
+        val upd = Installed.checkAppUpdate(inkwellListing, selfBinding, newerResolved)
+        assertNotNull(upd)
+        assertEquals("1.2.0", upd!!.availableVersion)
+    }
+
+    @Test
+    fun detectsSvgIconsByUrlAndContentHeaders() {
+        val pngHeader = byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)
+        assertFalse(ImageCache.isLikelySvg(pngHeader, "https://example.com/icon.png"))
+        assertTrue(
+            ImageCache.isLikelySvg(
+                "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 108 108\"></svg>".toByteArray(),
+                "https://example.com/no-ext",
+            ),
+        )
+        assertTrue(
+            ImageCache.isLikelySvg(
+                "<?xml version=\"1.0\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\">\n<svg></svg>".toByteArray(),
+                "https://example.com/raw",
+            ),
+        )
+        assertTrue(
+            ImageCache.isLikelySvg(
+                ByteArray(0),
+                "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg?utm_source=test",
+            ),
+        )
+    }
 }

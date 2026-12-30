@@ -86,6 +86,7 @@ private fun InkWellApp() {
     var searchOpen by remember { mutableStateOf(false) }
     var searchAutoFocus by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
+    var homeFilterSheetOpen by remember { mutableStateOf(false) }
 
     fun pop() {
         if (backStack.isNotEmpty()) backStack.removeAt(backStack.lastIndex)
@@ -174,7 +175,7 @@ private fun InkWellApp() {
                         },
                     )
                 } else {
-                    val totalUpdates = Repo.updates.size + if (Repo.selfUpdateRelease != null) 1 else 0
+                    val totalUpdates = Repo.totalUpdateCount()
                     Column(Modifier.fillMaxSize()) {
                         InkAppBar(
                             title = when (selectedTab) {
@@ -183,6 +184,12 @@ private fun InkWellApp() {
                                 else -> "Installed"
                             },
                             actions = {
+                                if (selectedTab == 0) {
+                                    FilterIconButton(
+                                        active = Repo.filter.isNonDefault,
+                                        onClick = { homeFilterSheetOpen = true },
+                                    )
+                                }
                                 IconButton(
                                     onClick = {
                                         searchAutoFocus = true
@@ -284,6 +291,14 @@ private fun InkWellApp() {
                     }
                 }
             }
+        }
+
+        if (homeFilterSheetOpen) {
+            FilterAndSortBottomSheet(
+                filter = Repo.filter,
+                onFilterChange = { Repo.updateFilter(it) },
+                onDismiss = { homeFilterSheetOpen = false },
+            )
         }
 
         // Global Installer modal dialogs (Unknown Sources, SHA-256 mismatch, Signature conflict)

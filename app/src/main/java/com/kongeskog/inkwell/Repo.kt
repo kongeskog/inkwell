@@ -77,6 +77,24 @@ object Repo {
     var auroraInstalled by mutableStateOf(false)
         private set
 
+    fun selfPackageName(): String =
+        if (::appContext.isInitialized) appContext.packageName else ""
+
+    fun selfCatalogAppKey(): String? {
+        val selfPkg = selfPackageName()
+        if (selfPkg.isBlank()) return null
+        return bindings.entries.firstOrNull { it.value.packageName == selfPkg }?.key
+    }
+
+    /** Unique count of available updates without double-counting InkWell's own catalog listing. */
+    fun totalUpdateCount(): Int {
+        val selfPkg = selfPackageName()
+        val nonSelf = updates.values.count { it.packageName != selfPkg }
+        val hasSelf = selfUpdateRelease != null ||
+            (selfPkg.isNotBlank() && updates.values.any { it.packageName == selfPkg })
+        return nonSelf + if (hasSelf) 1 else 0
+    }
+
     fun init(context: Context) {
         if (::appContext.isInitialized) return
         appContext = context.applicationContext
@@ -171,7 +189,13 @@ object Repo {
 
     private fun recomputeMatchesAndUpdates() {
         if (installedApps.isNotEmpty() || bindings.isNotEmpty()) {
-            val matched = Installed.matchBindings(catalog, installedApps, bindings, resolvedReleases)
+            val matched = Installed.matchBindings(
+                catalog = catalog,
+                installed = installedApps,
+                existingBindings = bindings,
+                resolvedReleases = resolvedReleases,
+                selfPackageName = selfPackageName().ifBlank { null },
+            )
             if (matched != bindings) {
                 bindings = matched
                 scope.launch(Dispatchers.IO) { store.writeBindings(matched.values) }
@@ -183,7 +207,7 @@ object Repo {
             }
             val byRepo = matched.values.count { it.linkedBy == "repo_slug" }
             val byLabel = matched.values.count { it.linkedBy == "label" }
-            val byInstall = matched.values.count { it.linkedBy == "install" || it.linkedBy == "manual" }
+            val byInstall = matched.values.count { it.linkedBy == "install" || it.linkedBy == "manual" || it.linkedBy == "self" }
             logInfo(
                 "State: catalog=${catalog.size}, installed=${installedApps.size}, " +
                     "matched=${matched.size} (sha256=$bySha, id=$byId, repo=$byRepo, label=$byLabel, explicit=$byInstall), " +
@@ -340,7 +364,11 @@ object Repo {
                 installedApps = scanned
                 recomputeMatchesAndUpdates()
 
-                val boundApps = catalog.filter { it.appKey in bindings }
+                val selfPkg = appContext.packageName
+                val boundApps = catalog.filter { app ->
+                    val b = bindings[app.appKey]
+                    b != null && b.packageName != selfPkg
+                }
                 val resolvable = boundApps.filter { app ->
                     when (val src = app.source) {
                         is InstallSource.GitHubRelease,
@@ -376,6 +404,9 @@ object Repo {
                 val selfRes = withContext(Dispatchers.IO) {
                     Resolver.resolveGitHub(SELF_GITHUB_OWNER, SELF_GITHUB_REPO, null, store, settings.githubToken)
                 }
+                if (selfRes != null) {
+                    selfCatalogAppKey()?.let { updatedResolved[it] = selfRes }
+                }
                 if (selfRes != null && VersionCompare.isNewer(selfRes.versionName, BuildConfig.VERSION_NAME)) {
                     selfUpdateRelease = selfRes
                     selfUpdateStatus = "Update available: ${formatVersionTag(selfRes.versionName)}"
@@ -387,7 +418,7 @@ object Repo {
                 resolvedReleases = updatedResolved
                 recomputeMatchesAndUpdates()
 
-                val count = updates.size + if (selfUpdateRelease != null) 1 else 0
+                val count = totalUpdateCount()
                 updateCheckStatus = when (count) {
                     0 -> "Up to date"
                     1 -> "1 update"
@@ -746,6 +777,7 @@ object Repo {
             var installedCount = 0
             for (cand in updates.values.toList()) {
                 if (!settings.autoUpdate) break
+                if (cand.packageName == appContext.packageName) continue
                 val app = catalogByKey[cand.appKey] ?: continue
                 if (!Installer.isManagedByInkWell(appContext, cand.packageName)) continue
                 val resolved = cand.resolved ?: withContext(Dispatchers.IO) {
@@ -781,6 +813,12 @@ object Repo {
         scope.launch {
             val res = withContext(Dispatchers.IO) {
                 Resolver.resolveGitHub(SELF_GITHUB_OWNER, SELF_GITHUB_REPO, null, store, settings.githubToken)
+            }
+            if (res != null) {
+                selfCatalogAppKey()?.let { key ->
+                    resolvedReleases = resolvedReleases + (key to res)
+                    recomputeMatchesAndUpdates()
+                }
             }
             if (res == null) {
                 selfUpdateStatus = "InkWell v${BuildConfig.VERSION_NAME} (no newer GitHub release found)"

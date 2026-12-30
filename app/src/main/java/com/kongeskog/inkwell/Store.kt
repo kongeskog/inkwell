@@ -253,6 +253,7 @@ class Store(private val root: File) : EtagStore {
             .put("mmdOnly", f.mmdOnly)
             .put("directOnly", f.directOnly)
             .put("ossOnly", f.ossOnly)
+            .put("inkAppsFilter", f.inkAppsFilter.name)
             .put("sort", f.sort.name)
         writeAtomic(filterFile, obj.toString())
     }
@@ -265,10 +266,13 @@ class Store(private val root: File) : EtagStore {
             "NEWEST" -> SortOption.RECENTLY_UPDATED
             else -> SortOption.entries.firstOrNull { it.name == sortName } ?: SortOption.RECENTLY_UPDATED
         }
+        val inkAppsName = o.optString("inkAppsFilter", InkAppsFilter.ALL.name)
+        val inkAppsFilter = InkAppsFilter.entries.firstOrNull { it.name == inkAppsName } ?: InkAppsFilter.ALL
         BrowseFilter(
             mmdOnly = o.optBoolean("mmdOnly", false),
             directOnly = o.optBoolean("directOnly", false),
             ossOnly = o.optBoolean("ossOnly", false),
+            inkAppsFilter = inkAppsFilter,
             sort = sort,
         )
     } catch (_: Exception) {

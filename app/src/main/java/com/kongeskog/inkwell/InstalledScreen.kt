@@ -54,33 +54,45 @@ fun InstalledTab(
     onLinkPackageToCustomSource: (InstalledAppInfo) -> Unit,
 ) {
     val context = LocalContext.current
+    val selfPkg = context.packageName
     val catalogByKey = remember(Repo.catalog) { Repo.catalog.associateBy { it.appKey } }
     val bindings = Repo.bindings
     val updates = Repo.updates
     val installedApps = Repo.installedApps
     val installedByPkg = remember(installedApps) { installedApps.associateBy { it.packageName } }
     val showIcons = Repo.settings.showIconsInBrowse
-    val selfRelease = Repo.selfUpdateRelease
-    val selfInstallState = Installer.state.takeIf { Installer.appKeyOf(it) == Repo.SELF_APP_KEY }
-
-    val appsWithUpdates = remember(catalogByKey, updates) {
-        updates.values.mapNotNull { cand ->
-            catalogByKey[cand.appKey]?.let { it to cand }
-        }.sortedBy { it.first.name.lowercase() }
+    val selfCatalogUpdate = remember(updates, selfPkg) {
+        updates.values.firstOrNull { it.packageName == selfPkg }
     }
-    val upToDateApps = remember(catalogByKey, bindings, updates) {
+    val selfCatalogApp = remember(catalogByKey, bindings, selfPkg) {
+        bindings.values.firstOrNull { it.packageName == selfPkg }?.let { catalogByKey[it.appKey] }
+    }
+    val selfRelease = Repo.selfUpdateRelease ?: selfCatalogUpdate?.resolved
+    val selfHasUpdate = selfRelease != null || selfCatalogUpdate != null
+    val selfInstallState = Installer.state.takeIf {
+        val k = Installer.appKeyOf(it)
+        k == Repo.SELF_APP_KEY || (selfCatalogApp != null && k == selfCatalogApp.appKey)
+    }
+
+    val appsWithUpdates = remember(catalogByKey, updates, selfPkg) {
+        updates.values
+            .filter { it.packageName != selfPkg }
+            .mapNotNull { cand -> catalogByKey[cand.appKey]?.let { it to cand } }
+            .sortedBy { it.first.name.lowercase() }
+    }
+    val upToDateApps = remember(catalogByKey, bindings, updates, selfPkg) {
         bindings.values
-            .filter { it.appKey !in updates }
+            .filter { it.packageName != selfPkg && it.appKey !in updates }
             .mapNotNull { b -> catalogByKey[b.appKey]?.let { it to b } }
             .sortedBy { it.first.name.lowercase() }
     }
     val boundPackages = remember(bindings) { bindings.values.map { it.packageName }.toSet() }
-    val otherSideloaded = remember(installedApps, boundPackages) {
-        installedApps.filter { it.packageName !in boundPackages }
+    val otherSideloaded = remember(installedApps, boundPackages, selfPkg) {
+        installedApps.filter { it.packageName != selfPkg && it.packageName !in boundPackages }
     }
 
-    val totalUpdates = appsWithUpdates.size + if (selfRelease != null) 1 else 0
-    val installedSectionCount = upToDateApps.size + if (selfRelease == null) 1 else 0
+    val totalUpdates = appsWithUpdates.size + if (selfHasUpdate) 1 else 0
+    val installedSectionCount = upToDateApps.size + if (!selfHasUpdate) 1 else 0
 
     // Scroll to the top whenever newly discovered updates appear so they aren't pushed above the fold.
     LaunchedEffect(totalUpdates) {
@@ -130,14 +142,20 @@ fun InstalledTab(
                 item(key = "hdr_updates") {
                     SectionHeader("Updates available ($totalUpdates)")
                 }
-                if (selfRelease != null) {
+                if (selfHasUpdate) {
                     item(key = "upd_self_inkwell") {
                         InkWellSelfRow(
-                            updateRelease = selfRelease,
+                            updateVersion = selfRelease?.versionName ?: selfCatalogUpdate?.availableVersion,
                             installState = selfInstallState,
                             onClick = { inkwellSheetOpen = true },
                             onUpdate = {
-                                Installer.startDirectResolvedInstall(context, Repo.SELF_APP_KEY, selfRelease)
+                                when {
+                                    selfRelease != null ->
+                                        Installer.startDirectResolvedInstall(context, Repo.SELF_APP_KEY, selfRelease)
+                                    selfCatalogApp != null ->
+                                        Installer.startInstall(context, selfCatalogApp)
+                                    else -> Repo.checkSelfUpdate()
+                                }
                             },
                             onDelete = { Installer.launchUninstall(context, context.packageName) },
                         )
@@ -164,10 +182,10 @@ fun InstalledTab(
                 SectionHeader("Installed ($installedSectionCount)")
             }
 
-            if (selfRelease == null) {
+            if (!selfHasUpdate) {
                 item(key = "ok_self_inkwell") {
                     InkWellSelfRow(
-                        updateRelease = null,
+                        updateVersion = null,
                         installState = selfInstallState,
                         onClick = { inkwellSheetOpen = true },
                         onUpdate = { Repo.checkSelfUpdate() },
@@ -392,7 +410,7 @@ private fun SectionHeader(title: String) {
 
 @Composable
 private fun InkWellSelfRow(
-    updateRelease: ResolvedApk?,
+    updateVersion: String?,
     installState: InstallState?,
     onClick: () -> Unit,
     onUpdate: () -> Unit,
@@ -428,8 +446,8 @@ private fun InkWellSelfRow(
                     PillBadge("THIS APP")
                 }
                 val sub = when {
-                    updateRelease != null ->
-                        "${formatVersionTag(BuildConfig.VERSION_NAME)} → ${formatVersionTag(updateRelease.versionName)} · GitHub"
+                    !updateVersion.isNullOrBlank() ->
+                        "${formatVersionTag(BuildConfig.VERSION_NAME)} → ${formatVersionTag(updateVersion)} · GitHub"
                     !Repo.selfUpdateStatus.isNullOrBlank() -> Repo.selfUpdateStatus!!
                     else -> "${formatVersionTag(BuildConfig.VERSION_NAME)} · github.com/kongeskog/inkwell"
                 }
@@ -440,7 +458,7 @@ private fun InkWellSelfRow(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            if (updateRelease != null && installState !is InstallState.Downloading && installState !is InstallState.Verifying) {
+            if (!updateVersion.isNullOrBlank() && installState !is InstallState.Downloading && installState !is InstallState.Verifying) {
                 Spacer(Modifier.width(6.dp))
                 ButtonMMD(
                     onClick = onUpdate,
