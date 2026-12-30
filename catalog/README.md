@@ -6,7 +6,9 @@ InkWell maintains its own open catalog mirror on the **`catalog`** branch of thi
 https://raw.githubusercontent.com/kongeskog/inkwell/catalog/index.json
 ```
 
-A daily GitHub Action (`.github/workflows/sync-catalog.yml`) mirrors live listings from the Mudita Forum Community Apps section (`forum.mudita.com/c/sideloaded-apps-ranking`) and merges them with [`extra-apps.json`](./extra-apps.json) so apps can be added, fixed, or preserved independently of Mudita Forum moderation or acceptance.
+A daily GitHub Action (`.github/workflows/sync-catalog.yml`) builds a **factual directory index** from the Mudita Forum Community Apps section (`forum.mudita.com/c/sideloaded-apps-ranking`) and merges it with [`extra-apps.json`](./extra-apps.json) so apps can be added, fixed, or preserved independently of Mudita Forum moderation or acceptance.
+
+To avoid re-hosting third-party creative content on GitHub, forum-sourced entries in `index.json` intentionally omit `description` and `knownIssues` (as well as reviews, icons, screenshots, and APK binaries). InkWell loads forum descriptions, known issues, and reviews directly on-device from `forum.mudita.com/t/<topicId>.json` with author and source-topic attribution (**CC BY-NC-SA 3.0** per the Mudita Forum Terms of Service). InkWell's own source code is licensed under MIT.
 
 Editing [`extra-apps.json`](./extra-apps.json) on `main` (including directly in the GitHub web editor) automatically triggers the workflow and republishes `index.json` on the `catalog` branch within ~30 seconds — without adding automated daily commits to `main`.
 

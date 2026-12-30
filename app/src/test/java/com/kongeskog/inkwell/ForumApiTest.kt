@@ -179,6 +179,10 @@ class ForumApiTest {
         val topicJson = """
             {
               "id": 16449,
+              "apk_review": {
+                "app_description": "A clean Beeper alternative for E Ink.",
+                "known_issues": "Notifications require keep-alive."
+              },
               "apk_verification": {
                 "availability_status": "available",
                 "consistency_status": "consistent",
@@ -229,6 +233,8 @@ class ForumApiTest {
         assertNotNull(detail.verification)
         assertEquals("available", detail.verification!!.availabilityStatus)
         assertEquals("consistent", detail.verification!!.consistencyStatus)
+        assertEquals("A clean Beeper alternative for E Ink.", detail.description)
+        assertEquals("Notifications require keep-alive.", detail.knownIssues)
 
         val userReview = detail.posts[1]
         assertEquals("0.3.4-beta", userReview.reviewedVersion)

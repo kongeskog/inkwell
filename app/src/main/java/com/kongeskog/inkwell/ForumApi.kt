@@ -269,6 +269,10 @@ object ForumApi {
             null
         }
 
+        val revObj = root.optJSONObject("apk_review")
+        val description = revObj?.optNonBlank("app_description").orEmpty()
+        val knownIssues = revObj?.optNonBlank("known_issues").orEmpty()
+
         val ps = root.optJSONObject("post_stream")
         val streamIds = ArrayList<Int>()
         val sArr = ps?.optJSONArray("stream")
@@ -279,7 +283,14 @@ object ForumApi {
             }
         }
         val posts = parsePostsArray(ps?.optJSONArray("posts"))
-        return TopicDetail(topicId, verification, posts, streamIds)
+        return TopicDetail(
+            topicId = topicId,
+            verification = verification,
+            posts = posts,
+            streamIds = streamIds,
+            description = description,
+            knownIssues = knownIssues,
+        )
     }
 
     fun parsePostsBatch(json: String): List<ReviewPost> {

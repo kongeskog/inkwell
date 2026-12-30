@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -43,6 +45,7 @@ fun ReviewsScreen(
     app: CatalogApp,
     onBack: () -> Unit,
 ) {
+    val context = LocalContext.current
     val topicId = app.topicId
     if (topicId == null) {
         Column(Modifier.fillMaxSize()) {
@@ -171,6 +174,17 @@ fun ReviewsScreen(
                                 }
                             }
                         }
+                    }
+                    item(key = "cc_attribution") {
+                        TextMMD(
+                            text = "Reviews loaded directly from forum.mudita.com · User posts licensed under CC BY-NC-SA 3.0",
+                            style = MaterialTheme.typography.labelSmall,
+                            lineHeight = 18.sp,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { app.forumUrl?.let { Installer.openExternalUrl(context, it) } }
+                                .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 20.dp),
+                        )
                     }
                 }
             }

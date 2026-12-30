@@ -15,11 +15,13 @@ InkWell is a catalog viewer and download/update helper. It does **not** host, mo
 - **No security guarantee:** SHA-256 verification and pre-install permission previews are best-effort informational aids only—they do not guarantee that a third-party app is safe, legal, accurate, or free of bugs or malware.
 - **Your responsibility:** Sideloading third-party apps (and opting into **Automatic updates**, which is off by default) is entirely at your own risk. Each app you install is governed by its own author's license, terms, and privacy policy.
 
-## 3. Catalog Mirror & Removal Requests
+## 3. Factual Catalog Index, Attribution & Removal Requests
 
-The default catalog mirrors publicly available listings from the Mudita Forum Community Apps section alongside curated public links for discoverability. All app names, descriptions, icons, screenshots, and software remain the property of their respective authors.
+The default catalog index (`catalog` branch `index.json`) is a **factual directory index** of public Mudita Forum Community Apps links and metadata (app name, category, version, upstream download link, SHA-256 checksum, package ID hint, ratings summary, and topic link) alongside curated public links. It does **not** re-host forum descriptions, known issues, user reviews, icons, screenshots, or APK binaries; those are loaded directly on your device from their original hosts.
 
-If you are an app developer or rights holder and want a listing, link, icon, or screenshot updated or removed from the catalog mirror, please open an issue at <https://github.com/kongeskog/inkwell/issues> (or submit a pull request adding the topic ID to `exclude_topic_ids` in `catalog/extra-apps.json`). Requests will be handled promptly.
+All app names, descriptions, reviews, icons, screenshots, and software remain the property of their respective authors. Mudita Forum community posts are attributed to their authors and source topics and remain subject to the Mudita Forum Terms of Service (**CC BY-NC-SA 3.0** for user contributions). InkWell's own source code is separately licensed under the MIT License.
+
+If you are an app developer or rights holder and want a listing, link, icon, or screenshot updated or removed from the catalog index, please open an issue at <https://github.com/kongeskog/inkwell/issues> (or submit a pull request adding the topic ID to `exclude_topic_ids` in `catalog/extra-apps.json`). Requests will be handled promptly.
 
 ## 4. Acceptable Use
 

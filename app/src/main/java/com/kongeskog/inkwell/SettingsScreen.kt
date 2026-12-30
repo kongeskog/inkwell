@@ -636,8 +636,8 @@ fun LegalScreen(onBack: () -> Unit) {
 
             item(key = "removal") {
                 LegalSection(
-                    title = "Listing removal & full docs",
-                    body = "App names, icons, screenshots, and binaries belong to their respective owners. Authors or rights holders can request listing updates or removal anytime via GitHub Issues (kongeskog/inkwell).",
+                    title = "Attribution, removal & full docs",
+                    body = "The GitHub catalog index stores only factual directory metadata and public links—forum descriptions, known issues, reviews, icons, screenshots, and binaries are loaded directly on-device from their original hosts. Community forum posts belong to their respective authors (CC BY-NC-SA 3.0 on forum.mudita.com). Authors or rights holders can request listing updates or removal anytime via GitHub Issues (kongeskog/inkwell).",
                 )
                 Column(
                     modifier = Modifier

@@ -112,8 +112,11 @@ class SyncCatalogTest(unittest.TestCase):
         self.assertEqual(calm["appKey"], "forum:1001")
         self.assertEqual(calm["apkChecksum"], "a" * 64)
         self.assertEqual(calm["updatedAt"], "2026-12-26T19:37:30Z")
+        self.assertEqual(calm["description"], "")
+        self.assertEqual(calm["knownIssues"], "")
         broken = next(a for a in forum_apps if a["topicId"] == 1002)
         self.assertIsNone(broken["apkChecksum"])
+        self.assertEqual(broken["description"], "")
 
     def test_merge_adds_curated_applies_overrides_and_excludes(self):
         forum_apps = self._sample_forum_topics_and_reviews()
@@ -228,6 +231,11 @@ class SyncCatalogTest(unittest.TestCase):
             summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
             self.assertFalse(summary["apps_changed"])
             self.assertEqual(summary["stats"]["total_apps"], 2)
+            idx_doc = json.loads((out / "index.json").read_text(encoding="utf-8"))
+            self.assertIn("CC BY-NC-SA 3.0", idx_doc["license_note"])
+            for a in idx_doc["apps"]:
+                self.assertEqual(a["description"], "")
+                self.assertEqual(a["knownIssues"], "")
 
     def _build_synthetic_axml(self, package_name: str, utf8: bool = True) -> bytes:
         import struct

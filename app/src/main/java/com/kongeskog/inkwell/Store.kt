@@ -34,6 +34,7 @@ class Store(private val root: File) : EtagStore {
     private val autoCheckFile get() = File(root, "auto_check.json")
     private val etagsFile get() = File(root, "etags.json")
     private val permsFile get() = File(root, "scanned_perms.json")
+    private val topicTextFile get() = File(root, "topic_text.json")
 
     private val lock = Any()
 
@@ -357,6 +358,46 @@ class Store(private val root: File) : EtagStore {
 
     fun clearEtags() {
         synchronized(lock) { etagsFile.delete() }
+    }
+
+    // ---- On-device cache of forum topic descriptions & known issues ----
+
+    fun readTopicTexts(): Map<Int, CachedTopicText> = try {
+        val raw = readTextOrNull(topicTextFile) ?: return emptyMap()
+        val obj = JSONObject(raw)
+        val out = LinkedHashMap<Int, CachedTopicText>()
+        val keys = obj.keys()
+        while (keys.hasNext()) {
+            val k = keys.next()
+            val tid = k.toIntOrNull() ?: continue
+            val v = obj.optJSONObject(k) ?: continue
+            out[tid] = CachedTopicText(
+                description = v.optString("d", ""),
+                knownIssues = v.optString("k", ""),
+            )
+        }
+        out
+    } catch (_: Exception) {
+        emptyMap()
+    }
+
+    fun putTopicText(topicId: Int, text: CachedTopicText) {
+        synchronized(lock) {
+            val all = readTopicTexts().toMutableMap()
+            all.remove(topicId)
+            all[topicId] = text
+            // Keep bounded to 300 most recently viewed topics.
+            val entries = all.entries.toList().let { if (it.size > 300) it.takeLast(300) else it }
+            val obj = JSONObject()
+            entries.forEach { (id, t) ->
+                obj.put(id.toString(), JSONObject().put("d", t.description).put("k", t.knownIssues))
+            }
+            writeAtomic(topicTextFile, obj.toString())
+        }
+    }
+
+    fun clearTopicTexts() {
+        synchronized(lock) { topicTextFile.delete() }
     }
 
     private fun CatalogApp.toJson(): JSONObject = JSONObject().apply {

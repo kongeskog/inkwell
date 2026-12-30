@@ -239,8 +239,11 @@ def join_forum_catalog(topics: list[dict[str, Any]], reviews: list[dict[str, Any
             "apkLink": r["apkLink"],
             "apkVersion": r["apkVersion"],
             "apkChecksum": r["apkChecksum"],
-            "description": r["appDescription"],
-            "knownIssues": r["knownIssues"],
+            # Do not re-host third-party forum prose in the GitHub catalog mirror;
+            # InkWell loads descriptions and known issues directly on-device from
+            # forum.mudita.com/t/<topicId>.json.
+            "description": "",
+            "knownIssues": "",
             "screenshotUrls": r["screenshotUrls"],
             "iconUrl": r["iconUrl"] or t["apkIconUrl"],
             "inkappsUrl": r["inkappsUrl"] or t["apkInkappsUrl"],
@@ -1043,6 +1046,8 @@ def merge_catalog(
         item = dict(app)
         item["sourceOrigin"] = "forum"
         item["isCurated"] = False
+        item["description"] = ""
+        item["knownIssues"] = ""
         if tid is not None and tid in overrides_by_tid:
             item = apply_override(item, overrides_by_tid[tid])
         merged_forum.append(item)
@@ -1155,6 +1160,12 @@ def main(argv: list[str] | None = None) -> int:
         "forum_synced_at": forum_synced_at,
         "forum_sync_status": forum_sync_status,
         "source": "kongeskog/inkwell",
+        "license_note": (
+            "Factual directory index of public Mudita Forum Community Apps links and metadata. "
+            "Forum descriptions, known issues, reviews, icons, screenshots, and APKs are not "
+            "re-hosted here; community listings on forum.mudita.com belong to their respective "
+            "authors (CC BY-NC-SA 3.0)."
+        ),
         "stats": {
             "total_apps": len(combined),
             "forum_apps": forum_count,

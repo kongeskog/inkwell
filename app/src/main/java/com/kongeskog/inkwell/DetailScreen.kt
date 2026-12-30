@@ -86,6 +86,13 @@ fun DetailScreen(
     val resolved = Repo.resolvedReleases[app.appKey]
     val permissions = Repo.permissionsFor(app.appKey)
     val topicDetail = app.topicId?.let { Repo.topicDetails[it] }
+    val cachedText = app.topicId?.let { Repo.topicTexts[it] }
+    val effectiveDesc = app.description.ifBlank {
+        topicDetail?.description.orEmpty().ifBlank { cachedText?.description.orEmpty() }
+    }
+    val effectiveKnownIssues = app.knownIssues.ifBlank {
+        topicDetail?.knownIssues.orEmpty().ifBlank { cachedText?.knownIssues.orEmpty() }
+    }
     val installState = Installer.state
     val isThisAppInstalling = Installer.appKeyOf(installState) == app.appKey
 
@@ -94,12 +101,23 @@ fun DetailScreen(
     var shotIndex by remember(app.appKey) { mutableIntStateOf(0) }
     var resolveNote by remember(app.appKey) { mutableStateOf<String?>(null) }
     var checkingUpstream by remember(app.appKey) { mutableStateOf(false) }
+    var loadingTopic by remember(app.appKey) {
+        mutableStateOf(app.topicId != null && Repo.topicDetails[app.topicId] == null)
+    }
+    var topicLoadFailed by remember(app.appKey) { mutableStateOf(false) }
 
-    // Lazily load forum verification/reviews and resolve GitHub / F-Droid / Codeberg URLs on open.
+    // Lazily load forum verification, description, known issues, and reviews from forum.mudita.com on open.
     LaunchedEffect(app.appKey) {
         app.topicId?.let { id ->
             if (Repo.topicDetails[id] == null) {
-                Repo.loadTopicDetail(id)
+                loadingTopic = true
+                topicLoadFailed = false
+                Repo.loadTopicDetail(id) { res ->
+                    loadingTopic = false
+                    topicLoadFailed = res.isFailure
+                }
+            } else {
+                loadingTopic = false
             }
         }
         if (resolved == null && (src is InstallSource.GitHubRelease || src is InstallSource.FDroidPackage || src is InstallSource.CodebergRelease)) {
@@ -294,8 +312,7 @@ fun DetailScreen(
             // About App (18sp generous line height, collapsible when long)
             item(key = "about") {
                 val displayVersion = resolved?.versionName?.ifBlank { null } ?: app.apkVersion
-                val desc = app.description.ifBlank { "No description provided." }
-                val isLong = desc.length > 280 || desc.count { it == '\n' } > 4
+                val isLong = effectiveDesc.length > 280 || effectiveDesc.count { it == '\n' } > 4
 
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 18.dp)) {
                     TextMMD(
@@ -312,31 +329,62 @@ fun DetailScreen(
                         )
                     }
                     Spacer(Modifier.height(8.dp))
-                    TextMMD(
-                        text = desc,
-                        style = MaterialTheme.typography.bodyMedium,
-                        lineHeight = 25.sp,
-                        maxLines = if (aboutExpanded || !isLong) Int.MAX_VALUE else 5,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (isLong) {
-                        Spacer(Modifier.height(8.dp))
-                        OutlinedButtonMMD(
-                            onClick = { aboutExpanded = !aboutExpanded },
-                            modifier = Modifier.height(48.dp),
-                            border = BorderStroke(2.dp, Color.Black),
-                        ) {
+                    when {
+                        effectiveDesc.isBlank() && loadingTopic -> {
                             TextMMD(
-                                text = if (aboutExpanded) "Show less ▲" else "Read more ▼",
-                                style = MaterialTheme.typography.labelLarge,
+                                text = "Loading description from forum.mudita.com…",
+                                style = MaterialTheme.typography.bodySmall,
                             )
+                        }
+                        effectiveDesc.isBlank() && topicLoadFailed && app.topicId != null -> {
+                            TextMMD(
+                                text = "Could not load description from forum.mudita.com.",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            OutlinedButtonMMD(
+                                onClick = {
+                                    loadingTopic = true
+                                    topicLoadFailed = false
+                                    Repo.loadTopicDetail(app.topicId, force = true) { res ->
+                                        loadingTopic = false
+                                        topicLoadFailed = res.isFailure
+                                    }
+                                },
+                                modifier = Modifier.height(48.dp),
+                                border = BorderStroke(2.dp, Color.Black),
+                            ) {
+                                TextMMD("Retry", style = MaterialTheme.typography.labelLarge)
+                            }
+                        }
+                        else -> {
+                            TextMMD(
+                                text = effectiveDesc.ifBlank { "No description provided." },
+                                style = MaterialTheme.typography.bodyMedium,
+                                lineHeight = 25.sp,
+                                maxLines = if (aboutExpanded || !isLong) Int.MAX_VALUE else 5,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            if (isLong) {
+                                Spacer(Modifier.height(8.dp))
+                                OutlinedButtonMMD(
+                                    onClick = { aboutExpanded = !aboutExpanded },
+                                    modifier = Modifier.height(48.dp),
+                                    border = BorderStroke(2.dp, Color.Black),
+                                ) {
+                                    TextMMD(
+                                        text = if (aboutExpanded) "Show less ▲" else "Read more ▼",
+                                        style = MaterialTheme.typography.labelLarge,
+                                    )
+                                }
+                            }
                         }
                     }
                 }
             }
 
             // Known Issues (only when non-blank, inside bordered CardMMD)
-            if (app.knownIssues.isNotBlank()) {
+            if (effectiveKnownIssues.isNotBlank()) {
                 item(key = "issues") {
                     Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 16.dp)) {
                         CardMMD(
@@ -351,7 +399,7 @@ fun DetailScreen(
                                 )
                                 Spacer(Modifier.height(6.dp))
                                 TextMMD(
-                                    text = app.knownIssues,
+                                    text = effectiveKnownIssues,
                                     style = MaterialTheme.typography.bodyMedium,
                                     lineHeight = 24.sp,
                                 )
@@ -424,6 +472,20 @@ fun DetailScreen(
                             )
                         }
                         DottedDivider(Modifier.padding(start = 16.dp))
+                        val attrLine = if (app.username.isNotBlank()) {
+                            "Community listing by @${app.username} on forum.mudita.com · CC BY-NC-SA 3.0"
+                        } else {
+                            "Community listing on forum.mudita.com · CC BY-NC-SA 3.0"
+                        }
+                        TextMMD(
+                            text = attrLine,
+                            style = MaterialTheme.typography.labelSmall,
+                            lineHeight = 18.sp,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { app.forumUrl?.let { Installer.openExternalUrl(context, it) } }
+                                .padding(start = 16.dp, end = 8.dp, top = 12.dp),
+                        )
                     }
                 }
             } else {

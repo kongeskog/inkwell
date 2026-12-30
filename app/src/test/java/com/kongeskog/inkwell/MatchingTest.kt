@@ -191,6 +191,12 @@ class MatchingTest {
 
             store.put("https://api.github.com/repos/a/b/releases/latest", "\"etag-1\"", "{\"tag_name\":\"v1.0\"}", 999L)
             assertEquals("\"etag-1\"", store.get("https://api.github.com/repos/a/b/releases/latest")?.etag)
+
+            store.putTopicText(42, CachedTopicText("Offline QR scanner", "None"))
+            assertEquals("Offline QR scanner", store.readTopicTexts()[42]?.description)
+            assertEquals("None", store.readTopicTexts()[42]?.knownIssues)
+            store.clearTopicTexts()
+            assertTrue(store.readTopicTexts().isEmpty())
         } finally {
             dir.deleteRecursively()
         }

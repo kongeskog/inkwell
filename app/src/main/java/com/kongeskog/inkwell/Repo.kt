@@ -58,6 +58,8 @@ object Repo {
         private set
     var topicDetails by mutableStateOf<Map<Int, TopicDetail>>(emptyMap())
         private set
+    var topicTexts by mutableStateOf<Map<Int, CachedTopicText>>(emptyMap())
+        private set
 
     var customRepos by mutableStateOf<List<CustomRepo>>(emptyList())
         private set
@@ -111,6 +113,7 @@ object Repo {
         customRepos = store.readCustomRepos()
         bindings = store.readBindings()
         scannedPermissions = store.readScannedPermissions()
+        topicTexts = store.readTopicTexts()
         auroraInstalled = Installed.isPackageInstalled(appContext, Installer.AURORA_STORE_PKG)
 
         store.readCatalog()?.let { stored ->
@@ -467,6 +470,11 @@ object Repo {
             }
             res.onSuccess { detail ->
                 topicDetails = topicDetails + (topicId to detail)
+                if (detail.description.isNotBlank() || detail.knownIssues.isNotBlank()) {
+                    val cached = CachedTopicText(detail.description, detail.knownIssues)
+                    topicTexts = topicTexts + (topicId to cached)
+                    withContext(Dispatchers.IO) { store.putTopicText(topicId, cached) }
+                }
             }
             onDone(res)
         }
@@ -859,7 +867,12 @@ object Repo {
     fun clearAllCaches() {
         ImageCache.clear()
         Installer.clearApkCache(appContext)
-        scope.launch(Dispatchers.IO) { store.clearEtags() }
+        topicDetails = emptyMap()
+        topicTexts = emptyMap()
+        scope.launch(Dispatchers.IO) {
+            store.clearEtags()
+            store.clearTopicTexts()
+        }
     }
 
     private fun logInfo(msg: String) {

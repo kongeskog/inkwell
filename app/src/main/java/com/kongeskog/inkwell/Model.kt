@@ -169,6 +169,14 @@ data class TopicDetail(
     val verification: TopicVerification?,
     val posts: List<ReviewPost>,
     val streamIds: List<Int>,
+    val description: String = "",
+    val knownIssues: String = "",
+)
+
+/** On-device cache of listing prose fetched directly from forum.mudita.com/t/<topicId>.json. */
+data class CachedTopicText(
+    val description: String,
+    val knownIssues: String,
 )
 
 /** A concrete downloadable APK resolved from a direct URL, GitHub, F-Droid, or Codeberg. */
