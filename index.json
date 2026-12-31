@@ -1,14 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T23:24:53Z",
-  "forum_synced_at": "2026-12-30T23:24:53Z",
+  "generated_at": "2026-12-31T00:01:28Z",
+  "forum_synced_at": "2026-12-31T00:01:28Z",
   "forum_sync_status": "ok",
   "source": "kongeskog/inkwell",
   "license_note": "Factual directory index of public Mudita Forum Community Apps links and metadata. Forum descriptions, known issues, reviews, icons, screenshots, and APKs are not re-hosted here; community listings on forum.mudita.com belong to their respective authors (CC BY-NC-SA 3.0).",
   "stats": {
     "total_apps": 197,
     "forum_apps": 197,
-    "curated_apps": 0
+    "curated_apps": 0,
+    "upstream_releases": 160
   },
   "apps": [
     {
@@ -51,8 +52,17 @@
       "createdAt": "2026-04-28T14:57:51.911Z",
       "updatedAt": "2026-12-01T17:35:02.177Z",
       "versionUpdatedAt": "2026-11-15T09:53:53.547Z",
-      "lastAccessDate": "2026-12-30T23:12:57.537Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:43:23.417Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/gezimos/Katapult/releases/download/v1.7/katapult-v1.7-release.apk",
+        "versionName": "1.7",
+        "sourceLabel": "GitHub",
+        "assetName": "katapult-v1.7-release.apk",
+        "sha256": "b5f9e344fc69375a36663278dd3d1b608d249527b492f48d00697f8672e19901",
+        "sizeBytes": 3309455,
+        "publishedAt": "2026-11-15T09:39:29Z"
+      }
     },
     {
       "appKey": "forum:14071",
@@ -95,7 +105,7 @@
       "createdAt": "2026-04-29T08:17:12.494Z",
       "updatedAt": "2026-12-24T05:32:30.342Z",
       "versionUpdatedAt": "2026-08-22T05:26:39.648Z",
-      "lastAccessDate": "2026-12-30T23:12:58.345Z",
+      "lastAccessDate": "2026-12-30T23:43:24.283Z",
       "isCurated": false
     },
     {
@@ -137,8 +147,17 @@
       "createdAt": "2026-04-29T20:11:02.269Z",
       "updatedAt": "2026-05-24T08:44:25.253Z",
       "versionUpdatedAt": "2026-05-24T08:44:25.253Z",
-      "lastAccessDate": "2026-12-30T23:12:58.707Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:43:24.627Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/fridim/KISS-eink/releases/download/v0.1.0/KISS-eink-v0.1.0.apk",
+        "versionName": "0.1.0",
+        "sourceLabel": "GitHub",
+        "assetName": "KISS-eink-v0.1.0.apk",
+        "sha256": "3128badab16cecb2debaeecb61a9c5ac7d0ac21ec43108d000bdc83a1d99ab53",
+        "sizeBytes": 1211554,
+        "publishedAt": "2026-04-27T22:03:52Z"
+      }
     },
     {
       "appKey": "forum:14089",
@@ -173,14 +192,23 @@
       "communityCount": 23,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 2979,
+      "views": 2980,
       "postsCount": 16,
       "likeCount": 19,
       "createdAt": "2026-04-30T07:16:27.851Z",
       "updatedAt": "2026-09-13T17:30:17.120Z",
       "versionUpdatedAt": "2026-09-11T20:42:48.160Z",
-      "lastAccessDate": "2026-12-30T23:12:59.484Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:43:25.488Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ScreenSensitive/KompaktX/releases/download/V1.2/KompaktX-v1.2.apk",
+        "versionName": "1.2",
+        "sourceLabel": "GitHub",
+        "assetName": "KompaktX-v1.2.apk",
+        "sha256": "bf142a402682eb6b0c1c0d00399ddb6eded8ba3c24e746a70ec6041eeca36cc3",
+        "sizeBytes": 1277413,
+        "publishedAt": "2026-09-11T20:14:35Z"
+      }
     },
     {
       "appKey": "forum:14090",
@@ -214,7 +242,7 @@
       "createdAt": "2026-04-30T07:17:20.060Z",
       "updatedAt": "2026-04-30T07:17:20.060Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:12:59.690Z",
+      "lastAccessDate": "2026-12-30T23:43:25.550Z",
       "isCurated": false
     },
     {
@@ -258,8 +286,17 @@
       "createdAt": "2026-04-30T10:05:18.127Z",
       "updatedAt": "2026-11-22T06:05:39.054Z",
       "versionUpdatedAt": "2026-06-16T16:47:45.725Z",
-      "lastAccessDate": "2026-12-30T23:13:00.121Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:43:26.047Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/gezimos/inkOS/releases/download/v0.6/app.inkos_v0.6-Signed.apk",
+        "versionName": "0.6",
+        "sourceLabel": "GitHub",
+        "assetName": "app.inkos_v0.6-Signed.apk",
+        "sha256": "8e09698279a857651b38590315952eb6c4bd6451f7dd22ff4f7a1893d83a051f",
+        "sizeBytes": 5914348,
+        "publishedAt": "2026-06-09T12:36:19Z"
+      }
     },
     {
       "appKey": "forum:14165",
@@ -297,7 +334,7 @@
       "createdAt": "2026-05-07T11:19:15.187Z",
       "updatedAt": "2026-08-17T00:20:36.168Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:13:00.248Z",
+      "lastAccessDate": "2026-12-30T23:43:26.166Z",
       "isCurated": false
     },
     {
@@ -332,7 +369,7 @@
       "createdAt": "2026-05-09T21:38:23.941Z",
       "updatedAt": "2026-09-09T05:45:10.144Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:18:02.914Z",
+      "lastAccessDate": "2026-12-30T23:48:23.538Z",
       "isCurated": false
     },
     {
@@ -373,8 +410,16 @@
       "createdAt": "2026-05-10T02:46:01.009Z",
       "updatedAt": "2026-10-11T04:38:39.028Z",
       "versionUpdatedAt": "2026-05-13T16:28:31.728Z",
-      "lastAccessDate": "2026-12-30T22:57:58.995Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:58:42.834Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://codeberg.org/davidanderlohr/KompaktCalendar/releases/download/v1.1.1/KompaktCalendar.apk",
+        "versionName": "1.1.1",
+        "sourceLabel": "Codeberg",
+        "assetName": "KompaktCalendar.apk",
+        "sizeBytes": 51054567,
+        "publishedAt": "2026-05-10T11:21:43+02:00"
+      }
     },
     {
       "appKey": "forum:14193",
@@ -408,7 +453,7 @@
       "createdAt": "2026-05-10T02:56:33.752Z",
       "updatedAt": "2026-12-26T13:03:50.496Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T22:58:01.621Z",
+      "lastAccessDate": "2026-12-30T23:58:44.821Z",
       "isCurated": false
     },
     {
@@ -462,8 +507,17 @@
       "createdAt": "2026-05-10T12:41:08.193Z",
       "updatedAt": "2026-09-22T10:54:41.702Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T22:58:01.868Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:58:45.041Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/davidraywilson/CalmMusic/releases/download/v1.1.9-beta.10/CalmMusic-1_1_9-beta_10.apk",
+        "versionName": "1.1.9-beta.10",
+        "sourceLabel": "GitHub",
+        "assetName": "CalmMusic-1_1_9-beta_10.apk",
+        "sha256": "4426bee078328e16d526c5cc5970bdd00772aae9b5b1bb627a715945b5e75712",
+        "sizeBytes": 73282433,
+        "publishedAt": "2026-02-02T22:39:11Z"
+      }
     },
     {
       "appKey": "forum:14197",
@@ -507,8 +561,17 @@
       "createdAt": "2026-05-10T12:41:22.239Z",
       "updatedAt": "2026-12-10T03:56:39.474Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T22:58:02.811Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:58:45.975Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/davidraywilson/CalmCast/releases/download/v1.1.4/CalmCast-1_1_4.apk",
+        "versionName": "1.1.4",
+        "sourceLabel": "GitHub",
+        "assetName": "CalmCast-1_1_4.apk",
+        "sha256": "984b65a60973be3b3be997cd4cb2587396dc64270cafe7f6b950339145962d1d",
+        "sizeBytes": 57311676,
+        "publishedAt": "2026-01-24T19:13:45Z"
+      }
     },
     {
       "appKey": "forum:14207",
@@ -544,8 +607,17 @@
       "createdAt": "2026-05-12T07:25:06.068Z",
       "updatedAt": "2026-05-20T15:04:41.608Z",
       "versionUpdatedAt": "2026-05-20T14:24:33.729Z",
-      "lastAccessDate": "2026-12-30T22:58:03.622Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:58:46.827Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/cyberdynesoftware/MusinK/releases/download/release_0.1.2/musink-0.1.2.apk",
+        "versionName": "release_0.1.2",
+        "sourceLabel": "GitHub",
+        "assetName": "musink-0.1.2.apk",
+        "sha256": "63ab654c89bca9d69c70f78c29c1ea9b976106b44db75ea6be13477018c0ce0c",
+        "sizeBytes": 3798858,
+        "publishedAt": "2026-05-20T14:20:19Z"
+      }
     },
     {
       "appKey": "forum:14222",
@@ -579,8 +651,17 @@
       "createdAt": "2026-05-14T11:03:59.396Z",
       "updatedAt": "2026-07-24T12:47:52.106Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T22:58:04.005Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:58:47.127Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/mollyim/mollyim-android/releases/download/v8.37.3-2/Molly-v8.37.3-2.apk",
+        "versionName": "8.37.3-2",
+        "sourceLabel": "GitHub",
+        "assetName": "Molly-v8.37.3-2.apk",
+        "sha256": "eb39828b85534d726035b3dd456ae50880a342307d0b7408dbbd5185e7bcaa6c",
+        "sizeBytes": 96694278,
+        "publishedAt": "2026-12-04T12:13:41Z"
+      }
     },
     {
       "appKey": "forum:14223",
@@ -616,8 +697,17 @@
       "createdAt": "2026-05-14T11:04:08.226Z",
       "updatedAt": "2026-08-24T21:01:07.364Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T22:58:05.878Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:58:48.999Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.6/app-arm64-v8a-fdroid-release.apk",
+        "versionName": "1.7.6",
+        "sourceLabel": "GitHub",
+        "assetName": "app-arm64-v8a-fdroid-release.apk",
+        "sha256": "a4259bc2b4c105e925e3d7104efea77f07e68a714fd601baecfc511644be7e26",
+        "sizeBytes": 34351790,
+        "publishedAt": "2026-12-18T05:01:20Z"
+      }
     },
     {
       "appKey": "forum:14224",
@@ -651,8 +741,17 @@
       "createdAt": "2026-05-14T11:04:14.480Z",
       "updatedAt": "2026-12-05T20:27:01.936Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T22:58:06.212Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:58:49.228Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ProtonMail/android-mail/releases/download/7.12.14%2819532%29/ProtonMail-7.12.14_19532.apk",
+        "versionName": "7.12.14(19532)",
+        "sourceLabel": "GitHub",
+        "assetName": "ProtonMail-7.12.14_19532.apk",
+        "sha256": "600d0e9438d3fd69d997caa8fa57fe0bdba4b68163b43180998a889a6a9b97fb",
+        "sizeBytes": 177962332,
+        "publishedAt": "2026-12-17T13:25:59Z"
+      }
     },
     {
       "appKey": "forum:14243",
@@ -696,8 +795,17 @@
       "createdAt": "2026-05-15T08:16:00.507Z",
       "updatedAt": "2026-08-26T15:36:09.427Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T22:58:07.768Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:58:50.680Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/lamdanAmiti/InkMessage/releases/download/v0.0.4/InkMessage-v0.0.4-release.apk",
+        "versionName": "0.0.4",
+        "sourceLabel": "GitHub",
+        "assetName": "InkMessage-v0.0.4-release.apk",
+        "sha256": "89a1c50bc10267335ede0fc6daed64a02a4a6e1972c536e816a7b211a380f9a5",
+        "sizeBytes": 51684033,
+        "publishedAt": "2025-12-12T20:45:57Z"
+      }
     },
     {
       "appKey": "forum:14270",
@@ -731,8 +839,16 @@
       "createdAt": "2026-05-18T14:34:17.232Z",
       "updatedAt": "2026-05-18T14:34:17.232Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T22:58:08.367Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:58:51.267Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/com.aistra.hail_35.apk",
+        "versionName": "1.11.0",
+        "versionCode": 35,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "com.aistra.hail",
+        "assetName": "com.aistra.hail_35.apk"
+      }
     },
     {
       "appKey": "forum:14271",
@@ -766,7 +882,7 @@
       "createdAt": "2026-05-18T14:34:26.346Z",
       "updatedAt": "2026-06-03T09:02:10.972Z",
       "versionUpdatedAt": "2026-05-24T08:14:48.667Z",
-      "lastAccessDate": "2026-12-30T22:58:08.938Z",
+      "lastAccessDate": "2026-12-30T23:58:52.087Z",
       "isCurated": false
     },
     {
@@ -805,7 +921,7 @@
       "createdAt": "2026-05-18T14:34:34.540Z",
       "updatedAt": "2026-05-18T14:34:34.540Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T22:58:09.084Z",
+      "lastAccessDate": "2026-12-30T23:58:52.191Z",
       "isCurated": false
     },
     {
@@ -840,8 +956,16 @@
       "createdAt": "2026-05-21T10:58:50.076Z",
       "updatedAt": "2026-06-02T07:16:34.248Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:07:57.662Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:13.289Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/helium314.keyboard_4201.apk",
+        "versionName": "4.2",
+        "versionCode": 4201,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "helium314.keyboard",
+        "assetName": "helium314.keyboard_4201.apk"
+      }
     },
     {
       "appKey": "forum:14347",
@@ -875,8 +999,17 @@
       "createdAt": "2026-05-25T07:23:07.754Z",
       "updatedAt": "2026-05-25T08:35:11.594Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:00.167Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:22.000Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/kumawatpriyank/PomoBlocks/releases/download/v1.2.4/PomoBlocks_V_1.2.4_debug.apk",
+        "versionName": "1.2.4",
+        "sourceLabel": "GitHub",
+        "assetName": "PomoBlocks_V_1.2.4_debug.apk",
+        "sha256": "016b2f74fdea75e1f006283c1c2bd52d3b5d0763e5bc7e1eb4f7594f1c31c820",
+        "sizeBytes": 336863,
+        "publishedAt": "2026-05-25T08:34:47Z"
+      }
     },
     {
       "appKey": "forum:14348",
@@ -910,7 +1043,7 @@
       "createdAt": "2026-05-25T07:23:20.049Z",
       "updatedAt": "2026-05-25T07:23:20.049Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:00.467Z",
+      "lastAccessDate": "2026-12-30T23:38:22.291Z",
       "isCurated": false
     },
     {
@@ -945,7 +1078,7 @@
       "createdAt": "2026-05-25T07:23:23.922Z",
       "updatedAt": "2026-05-25T07:23:23.922Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:00.752Z",
+      "lastAccessDate": "2026-12-30T23:38:22.583Z",
       "isCurated": false
     },
     {
@@ -980,7 +1113,7 @@
       "createdAt": "2026-05-25T07:23:27.588Z",
       "updatedAt": "2026-08-09T13:41:18.114Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:01.031Z",
+      "lastAccessDate": "2026-12-30T23:38:22.903Z",
       "isCurated": false
     },
     {
@@ -1015,7 +1148,7 @@
       "createdAt": "2026-05-25T07:23:33.585Z",
       "updatedAt": "2026-05-25T07:23:33.585Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:01.409Z",
+      "lastAccessDate": "2026-12-30T23:38:23.219Z",
       "isCurated": false
     },
     {
@@ -1056,8 +1189,17 @@
       "createdAt": "2026-05-25T07:24:04.715Z",
       "updatedAt": "2026-10-26T21:22:34.591Z",
       "versionUpdatedAt": "2026-10-26T21:21:32.149Z",
-      "lastAccessDate": "2026-12-30T23:08:02.455Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:24.733Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/fridim/KompaktWind/releases/download/v0.2.0/KompaktWind-0.2.0.apk",
+        "versionName": "0.2.0",
+        "sourceLabel": "GitHub",
+        "assetName": "KompaktWind-0.2.0.apk",
+        "sha256": "a6b0d18ab3b568be77de2241b6e874285c98c3d54ecd67f6af5e3d5cdfd5994f",
+        "sizeBytes": 54693857,
+        "publishedAt": "2026-10-26T20:55:02Z"
+      }
     },
     {
       "appKey": "forum:14354",
@@ -1091,7 +1233,7 @@
       "createdAt": "2026-05-25T07:24:16.803Z",
       "updatedAt": "2026-05-25T07:24:16.803Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:03.284Z",
+      "lastAccessDate": "2026-12-30T23:38:26.055Z",
       "isCurated": false
     },
     {
@@ -1126,7 +1268,7 @@
       "createdAt": "2026-05-25T10:01:28.172Z",
       "updatedAt": "2026-11-23T17:51:18.623Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:03.827Z",
+      "lastAccessDate": "2026-12-30T23:38:26.574Z",
       "isCurated": false
     },
     {
@@ -1165,8 +1307,17 @@
       "createdAt": "2026-05-27T18:04:31.615Z",
       "updatedAt": "2026-06-14T13:05:45.050Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:04.069Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:26.928Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/EXPELER/NOS-Teletekst-Eink/releases/download/v1.0/eink-teletekst-1.0.apk",
+        "versionName": "1.0",
+        "sourceLabel": "GitHub",
+        "assetName": "eink-teletekst-1.0.apk",
+        "sha256": "89dcf4aa5d9601afa163022f0c9623b5ce7837028e817640d57e104f5fe89c82",
+        "sizeBytes": 10376712,
+        "publishedAt": "2026-05-27T17:33:50Z"
+      }
     },
     {
       "appKey": "forum:14404",
@@ -1200,8 +1351,17 @@
       "createdAt": "2026-05-27T18:10:37.108Z",
       "updatedAt": "2026-08-16T20:18:12.509Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:04.799Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:27.664Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/tutao/tutanota/releases/download/tuta-calendar-android-release-377.261222.0/calendar-tutao-release-377.261222.0.apk",
+        "versionName": "tuta-calendar-android-release-377.261222.0",
+        "sourceLabel": "GitHub",
+        "assetName": "calendar-tutao-release-377.261222.0.apk",
+        "sha256": "e5196219fb9eb71bbbd03d4458f2959e320907c885363ef3844e1d0371ded567",
+        "sizeBytes": 66055394,
+        "publishedAt": "2026-12-23T13:32:09Z"
+      }
     },
     {
       "appKey": "forum:14415",
@@ -1240,8 +1400,17 @@
       "createdAt": "2026-05-29T08:01:48.425Z",
       "updatedAt": "2026-07-25T04:36:25.632Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:05.034Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:27.972Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/KashCal/KashCal/releases/download/v2026.12.25/KashCal-2026.12.25-release.apk",
+        "versionName": "2026.12.25",
+        "sourceLabel": "GitHub",
+        "assetName": "KashCal-2026.12.25-release.apk",
+        "sha256": "87b3a002e9687dcea9a87ffee147565ce639fd10b31acae3ed5919f231ca69ba",
+        "sizeBytes": 15565836,
+        "publishedAt": "2026-12-25T00:54:25Z"
+      }
     },
     {
       "appKey": "forum:14473",
@@ -1279,8 +1448,17 @@
       "createdAt": "2026-06-03T08:28:28.238Z",
       "updatedAt": "2026-06-03T08:56:41.776Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:05.528Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:28.585Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ACINQ/phoenix/releases/download/android-v2.9.0/phoenix-121-2.9.0-mainnet.apk",
+        "versionName": "android-v2.9.0",
+        "sourceLabel": "GitHub",
+        "assetName": "phoenix-121-2.9.0-mainnet.apk",
+        "sha256": "f02213ccdc668cc1f0448441cade8f1c4a8b98323a852e727832c5b1cac6efcf",
+        "sizeBytes": 17965620,
+        "publishedAt": "2026-12-17T10:33:35Z"
+      }
     },
     {
       "appKey": "forum:14474",
@@ -1318,8 +1496,16 @@
       "createdAt": "2026-06-03T09:30:33.456Z",
       "updatedAt": "2026-06-03T09:30:33.456Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:06.068Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:29.112Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/segler-alex/RadioDroid/releases/download/0.86/RadioDroid-free-release-0.86-bafa5f3.apk",
+        "versionName": "0.86",
+        "sourceLabel": "GitHub",
+        "assetName": "RadioDroid-free-release-0.86-bafa5f3.apk",
+        "sizeBytes": 10399084,
+        "publishedAt": "2023-09-28T20:29:41Z"
+      }
     },
     {
       "appKey": "forum:14475",
@@ -1358,8 +1544,16 @@
       "createdAt": "2026-06-03T09:32:45.906Z",
       "updatedAt": "2026-08-18T19:46:44.523Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:06.376Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:29.363Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/de.grobox.liberario_131.apk",
+        "versionName": "2.2.7",
+        "versionCode": 131,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "de.grobox.liberario",
+        "assetName": "de.grobox.liberario_131.apk"
+      }
     },
     {
       "appKey": "forum:14504",
@@ -1399,8 +1593,17 @@
       "createdAt": "2026-06-08T08:03:57.153Z",
       "updatedAt": "2026-12-03T14:09:41.259Z",
       "versionUpdatedAt": "2026-06-12T13:39:50.358Z",
-      "lastAccessDate": "2026-12-30T23:08:07.423Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:38.466Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/Yvdriel/mudita-today/releases/download/v1.1.0/today-v1.1.0.apk",
+        "versionName": "1.1.0",
+        "sourceLabel": "GitHub",
+        "assetName": "today-v1.1.0.apk",
+        "sha256": "3416ca03a2d23e332c6699d815862ceb0c6bf7e27c4e62a5bba72ace1eb5f00c",
+        "sizeBytes": 5062860,
+        "publishedAt": "2026-06-12T13:36:16Z"
+      }
     },
     {
       "appKey": "forum:14505",
@@ -1428,14 +1631,23 @@
       "communityCount": 6,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 608,
+      "views": 609,
       "postsCount": 6,
       "likeCount": 3,
       "createdAt": "2026-06-08T08:05:34.576Z",
       "updatedAt": "2026-08-17T00:01:48.539Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:07.758Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:38.785Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/bitfireAT/davx5-ose/releases/download/v4.5.24.1-ose/davx5-405240100-4.5.24.1-ose-release.apk",
+        "versionName": "4.5.24.1-ose",
+        "sourceLabel": "GitHub",
+        "assetName": "davx5-405240100-4.5.24.1-ose-release.apk",
+        "sha256": "cb19c237f3bd1b4e7bec7dfe594cc8faa90158883dc8a1119be57d036d2ffd4f",
+        "sizeBytes": 18249126,
+        "publishedAt": "2026-12-20T12:29:18Z"
+      }
     },
     {
       "appKey": "forum:14517",
@@ -1473,8 +1685,17 @@
       "createdAt": "2026-06-09T16:36:38.921Z",
       "updatedAt": "2026-12-09T23:23:38.903Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:08.362Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:39.202Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/stephane849/simplesalat/releases/download/build-33/salatapp.apk",
+        "versionName": "build-33",
+        "sourceLabel": "GitHub",
+        "assetName": "salatapp.apk",
+        "sha256": "1f0178ed3628e8af61086009cc1e6b5ae7355905d3f3631dea1473fa69fe65d2",
+        "sizeBytes": 9990460,
+        "publishedAt": "2026-10-27T23:40:09Z"
+      }
     },
     {
       "appKey": "forum:14553",
@@ -1521,7 +1742,7 @@
       "createdAt": "2026-06-16T08:03:56.425Z",
       "updatedAt": "2026-11-24T10:27:17.994Z",
       "versionUpdatedAt": "2026-07-12T20:41:05.904Z",
-      "lastAccessDate": "2026-12-30T23:08:09.099Z",
+      "lastAccessDate": "2026-12-30T23:38:40.139Z",
       "isCurated": false
     },
     {
@@ -1561,8 +1782,17 @@
       "createdAt": "2026-06-19T06:42:32.978Z",
       "updatedAt": "2026-10-14T16:14:56.424Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:10.605Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:41.717Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/profispojka/Heller-expense-tracker/releases/download/1.5.0/app-release-1.5.0.apk",
+        "versionName": "1.5.0",
+        "sourceLabel": "GitHub",
+        "assetName": "app-release-1.5.0.apk",
+        "sha256": "07dd351bac0cf35d8c6ea805b9d63bf7c74597526026146d6dd03cd8952eb8d3",
+        "sizeBytes": 7179935,
+        "publishedAt": "2026-10-02T20:10:50Z"
+      }
     },
     {
       "appKey": "forum:14590",
@@ -1598,8 +1828,16 @@
       "createdAt": "2026-06-19T11:37:59.092Z",
       "updatedAt": "2026-07-01T01:21:51.299Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:10.801Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:41.874Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://codeberg.org/jtaekman/sidespot/releases/download/v0.4.0/sidespot-v0.4.0.apk",
+        "versionName": "0.4.0",
+        "sourceLabel": "Codeberg",
+        "assetName": "sidespot-v0.4.0.apk",
+        "sizeBytes": 7647303,
+        "publishedAt": "2026-08-01T06:14:22+02:00"
+      }
     },
     {
       "appKey": "forum:14591",
@@ -1633,7 +1871,7 @@
       "createdAt": "2026-06-19T11:55:44.231Z",
       "updatedAt": "2026-06-29T15:49:19.341Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:11.232Z",
+      "lastAccessDate": "2026-12-30T23:38:42.256Z",
       "isCurated": false
     },
     {
@@ -1668,8 +1906,16 @@
       "createdAt": "2026-06-19T12:08:03.751Z",
       "updatedAt": "2026-09-17T17:55:55.981Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:11.403Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:42.472Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/com.fsck.k9_39049.apk",
+        "versionName": "26.1",
+        "versionCode": 39049,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "com.fsck.k9",
+        "assetName": "com.fsck.k9_39049.apk"
+      }
     },
     {
       "appKey": "forum:14597",
@@ -1708,8 +1954,17 @@
       "createdAt": "2026-06-19T17:50:50.576Z",
       "updatedAt": "2026-06-19T17:53:16.425Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:28.478Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:48.930Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/michael-bain/AstroWatch/releases/download/v1.1.0/AstroWatch-v1.1.0.apk",
+        "versionName": "1.1.0",
+        "sourceLabel": "GitHub",
+        "assetName": "AstroWatch-v1.1.0.apk",
+        "sha256": "636cab86463bafc25871a627b65d7ca3b60c4d77830ca2f3dd4caa2e968641ce",
+        "sizeBytes": 105263464,
+        "publishedAt": "2026-06-19T15:22:02Z"
+      }
     },
     {
       "appKey": "forum:14598",
@@ -1745,8 +2000,16 @@
       "createdAt": "2026-06-19T17:51:00.788Z",
       "updatedAt": "2026-06-19T17:51:00.788Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:28.629Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:49.087Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/com.ismartcoding.plain_757.apk",
+        "versionName": "4.0.17",
+        "versionCode": 757,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "com.ismartcoding.plain",
+        "assetName": "com.ismartcoding.plain_757.apk"
+      }
     },
     {
       "appKey": "forum:14599",
@@ -1782,8 +2045,16 @@
       "createdAt": "2026-06-19T17:51:10.130Z",
       "updatedAt": "2026-09-24T16:26:02.158Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:32.494Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:38:50.677Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/org.kde.kdeconnect_tp_13708.apk",
+        "versionName": "1.37.8",
+        "versionCode": 13708,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "org.kde.kdeconnect_tp",
+        "assetName": "org.kde.kdeconnect_tp_13708.apk"
+      }
     },
     {
       "appKey": "forum:14632",
@@ -1817,8 +2088,16 @@
       "createdAt": "2026-06-22T07:29:19.067Z",
       "updatedAt": "2026-06-22T07:29:19.067Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:08:33.202Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:43:26.303Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/io.github.sds100.keymapper_301.apk",
+        "versionName": "4.7.3-foss",
+        "versionCode": 301,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "io.github.sds100.keymapper",
+        "assetName": "io.github.sds100.keymapper_301.apk"
+      }
     },
     {
       "appKey": "forum:14633",
@@ -1852,8 +2131,16 @@
       "createdAt": "2026-06-22T07:29:25.458Z",
       "updatedAt": "2026-06-22T14:28:49.298Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:02.920Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:43:26.595Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/net.sourceforge.opencamera_98.apk",
+        "versionName": "1.57.1",
+        "versionCode": 98,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "net.sourceforge.opencamera",
+        "assetName": "net.sourceforge.opencamera_98.apk"
+      }
     },
     {
       "appKey": "forum:14634",
@@ -1887,8 +2174,16 @@
       "createdAt": "2026-06-22T07:29:31.179Z",
       "updatedAt": "2026-11-04T12:29:45.428Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:18:05.076Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:48:25.558Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/ch.protonvpn.android_605223800.apk",
+        "versionName": "5.22.38.0",
+        "versionCode": 605223800,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "ch.protonvpn.android",
+        "assetName": "ch.protonvpn.android_605223800.apk"
+      }
     },
     {
       "appKey": "forum:14635",
@@ -1924,8 +2219,16 @@
       "createdAt": "2026-06-22T07:29:37.103Z",
       "updatedAt": "2026-06-22T07:29:37.103Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:03.528Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:43:28.173Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/dev.davidv.translator_342.apk",
+        "versionName": "0.9.0",
+        "versionCode": 342,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "dev.davidv.translator",
+        "assetName": "dev.davidv.translator_342.apk"
+      }
     },
     {
       "appKey": "forum:14636",
@@ -1961,8 +2264,16 @@
       "createdAt": "2026-06-22T07:29:43.576Z",
       "updatedAt": "2026-06-22T07:29:43.576Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:05.105Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:43:50.006Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/com.looker.droidify_790.apk",
+        "versionName": "0.7.9",
+        "versionCode": 790,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "com.looker.droidify",
+        "assetName": "com.looker.droidify_790.apk"
+      }
     },
     {
       "appKey": "forum:14640",
@@ -2002,7 +2313,7 @@
       "createdAt": "2026-06-22T11:02:43.011Z",
       "updatedAt": "2026-06-22T23:50:19.360Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:15.040Z",
+      "lastAccessDate": "2026-12-30T23:43:52.474Z",
       "isCurated": false
     },
     {
@@ -2072,8 +2383,16 @@
       "createdAt": "2026-06-29T18:13:16.377Z",
       "updatedAt": "2026-08-17T00:15:25.726Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:15.887Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:43:53.354Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/info.plateaukao.einkbro_160800.apk",
+        "versionName": "16.8.0",
+        "versionCode": 160800,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "info.plateaukao.einkbro",
+        "assetName": "info.plateaukao.einkbro_160800.apk"
+      }
     },
     {
       "appKey": "forum:14722",
@@ -2110,8 +2429,17 @@
       "createdAt": "2026-07-01T06:40:51.746Z",
       "updatedAt": "2026-07-10T01:07:23.845Z",
       "versionUpdatedAt": "2026-07-10T01:05:20.477Z",
-      "lastAccessDate": "2026-12-30T23:09:16.720Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:43:56.578Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/jppelt/mudita-timer/releases/download/v1.6.1/mudita-timer-v1.6.1.apk",
+        "versionName": "1.6.1",
+        "sourceLabel": "GitHub",
+        "assetName": "mudita-timer-v1.6.1.apk",
+        "sha256": "6a52800de594200ec75d1b3e5b9ecfc27070b612d4fb832dc7c22aa864205cb2",
+        "sizeBytes": 175173,
+        "publishedAt": "2026-11-27T19:09:51Z"
+      }
     },
     {
       "appKey": "forum:14752",
@@ -2148,8 +2476,17 @@
       "createdAt": "2026-07-03T06:55:03.340Z",
       "updatedAt": "2026-11-10T13:38:33.776Z",
       "versionUpdatedAt": "2026-07-03T16:13:10.804Z",
-      "lastAccessDate": "2026-12-30T23:09:18.018Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:00.522Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/snoozetown/ruhezeiten/releases/download/v1.1.0/ruhezeiten.apk",
+        "versionName": "1.1.0",
+        "sourceLabel": "GitHub",
+        "assetName": "ruhezeiten.apk",
+        "sha256": "735d1d4b0fddf10026e5da3560e1c55b74af702f36df09d5d01b15956cc504ef",
+        "sizeBytes": 19971346,
+        "publishedAt": "2026-07-03T15:52:14Z"
+      }
     },
     {
       "appKey": "forum:14773",
@@ -2188,8 +2525,17 @@
       "createdAt": "2026-07-08T07:10:58.285Z",
       "updatedAt": "2026-08-16T12:59:59.660Z",
       "versionUpdatedAt": "2026-08-10T01:07:10.753Z",
-      "lastAccessDate": "2026-12-30T23:09:18.678Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:00.976Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/CBaier33/minesweeper_eink/releases/download/v1.0.2/minesweeper-arm64-v8a-v1.0.2.apk",
+        "versionName": "1.0.2",
+        "sourceLabel": "GitHub",
+        "assetName": "minesweeper-arm64-v8a-v1.0.2.apk",
+        "sha256": "603f45977c9bda31896a75daf9317892c9cc308f2e6c295e5a72200ed8eabe8f",
+        "sizeBytes": 17239687,
+        "publishedAt": "2026-08-10T01:01:40Z"
+      }
     },
     {
       "appKey": "forum:14846",
@@ -2232,8 +2578,17 @@
       "createdAt": "2026-07-20T07:46:13.627Z",
       "updatedAt": "2026-07-20T16:41:11.005Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:19.177Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:01.490Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/Snarr/Spoke/releases/download/v1.0/Spoke-v1.0.apk",
+        "versionName": "1.0",
+        "sourceLabel": "GitHub",
+        "assetName": "Spoke-v1.0.apk",
+        "sha256": "c1d0c6d2b9f0106570097d034f7975ef7801dbc25ecb30b4d461c9620dbb4516",
+        "sizeBytes": 3500059,
+        "publishedAt": "2026-07-18T23:57:53Z"
+      }
     },
     {
       "appKey": "forum:14882",
@@ -2275,7 +2630,7 @@
       "createdAt": "2026-07-23T07:45:53.886Z",
       "updatedAt": "2026-07-25T17:48:45.896Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:19.340Z",
+      "lastAccessDate": "2026-12-30T23:44:01.646Z",
       "isCurated": false
     },
     {
@@ -2315,8 +2670,17 @@
       "createdAt": "2026-07-27T06:40:31.462Z",
       "updatedAt": "2026-11-26T12:46:46.430Z",
       "versionUpdatedAt": "2026-11-26T12:46:45.190Z",
-      "lastAccessDate": "2026-12-30T23:09:19.819Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:02.053Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/download/v1.3.36-chessplus/chessplus.apk",
+        "versionName": "1.3.36-chessplus",
+        "sourceLabel": "GitHub",
+        "assetName": "chessplus.apk",
+        "sha256": "591c9336e01ba18f95b0876a4d3885d110094cef2e1f2a71fc569220f45a2138",
+        "sizeBytes": 32159087,
+        "publishedAt": "2026-12-30T01:34:24Z"
+      }
     },
     {
       "appKey": "forum:14935",
@@ -2355,8 +2719,17 @@
       "createdAt": "2026-07-27T06:41:12.806Z",
       "updatedAt": "2026-12-23T06:11:25.873Z",
       "versionUpdatedAt": "2026-11-26T15:02:42.985Z",
-      "lastAccessDate": "2026-12-30T23:09:21.045Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:02.776Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/mimidoku/releases/download/v1.3.87/mimidoku.apk",
+        "versionName": "1.3.87",
+        "sourceLabel": "GitHub",
+        "assetName": "mimidoku.apk",
+        "sha256": "87db9e286003e2d1b5c61e84c745d5a200b5e115f82dd51231515b878ea8f6d7",
+        "sizeBytes": 6121788,
+        "publishedAt": "2026-12-30T01:34:07Z"
+      }
     },
     {
       "appKey": "forum:14939",
@@ -2395,8 +2768,17 @@
       "createdAt": "2026-07-27T11:53:43.041Z",
       "updatedAt": "2026-07-31T12:08:03.859Z",
       "versionUpdatedAt": "2026-07-31T12:08:03.859Z",
-      "lastAccessDate": "2026-12-30T23:09:21.369Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:03.235Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/erdius/ErdStream/releases/download/v0.4.0/ErdStream-0.4.0.apk",
+        "versionName": "0.4.0",
+        "sourceLabel": "GitHub",
+        "assetName": "ErdStream-0.4.0.apk",
+        "sha256": "6217d07727c9e3b429b4e15087459f6a4b8c38ca31e9b1913d8b642eebc28cc4",
+        "sizeBytes": 55322941,
+        "publishedAt": "2026-09-11T11:46:56Z"
+      }
     },
     {
       "appKey": "forum:14948",
@@ -2436,8 +2818,17 @@
       "createdAt": "2026-07-27T18:48:05.151Z",
       "updatedAt": "2026-07-27T18:48:05.151Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:22.222Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:04.340Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ankidroid/Anki-Android/releases/download/v2.25.3/AnkiDroid-2.25.3-arm64-v8a.apk",
+        "versionName": "2.25.3",
+        "sourceLabel": "GitHub",
+        "assetName": "AnkiDroid-2.25.3-arm64-v8a.apk",
+        "sha256": "68de13faf1819008946850aa7c7873f8d60f057ffa96dc2bb5b1ad1bade4df80",
+        "sizeBytes": 41173951,
+        "publishedAt": "2026-10-17T15:34:13Z"
+      }
     },
     {
       "appKey": "forum:15060",
@@ -2471,8 +2862,17 @@
       "createdAt": "2026-08-12T15:16:58.477Z",
       "updatedAt": "2026-08-12T15:16:58.477Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:22.847Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:04.969Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/andreabenetton/pcontacts/releases/download/v2.8.1/pcontacts-release.apk",
+        "versionName": "2.8.1",
+        "sourceLabel": "GitHub",
+        "assetName": "pcontacts-release.apk",
+        "sha256": "c6ef7da50ff4305231c4c368f8d298f0b4106e6abb2411ddd9ebaa9a8e11ebb1",
+        "sizeBytes": 5160055,
+        "publishedAt": "2026-12-27T18:35:59Z"
+      }
     },
     {
       "appKey": "forum:15093",
@@ -2508,8 +2908,17 @@
       "createdAt": "2026-08-17T07:12:34.455Z",
       "updatedAt": "2026-12-06T07:22:54.617Z",
       "versionUpdatedAt": "2026-09-19T21:31:55.599Z",
-      "lastAccessDate": "2026-12-30T23:09:23.304Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:05.417Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/chadchad4423/MK-Volume-Plus/releases/download/v1.2.0/MK-Volume-Plus-v1.2.0.apk",
+        "versionName": "1.2.0",
+        "sourceLabel": "GitHub",
+        "assetName": "MK-Volume-Plus-v1.2.0.apk",
+        "sha256": "4ccfb5b0fb863ad4ebdd2cfc79ab99273d579227a5ea344f3f0dc8b05c56ddd0",
+        "sizeBytes": 24695935,
+        "publishedAt": "2026-09-19T20:21:05Z"
+      }
     },
     {
       "appKey": "forum:15094",
@@ -2545,7 +2954,7 @@
       "createdAt": "2026-08-17T07:12:46.868Z",
       "updatedAt": "2026-08-17T07:12:46.868Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:23.432Z",
+      "lastAccessDate": "2026-12-30T23:44:05.543Z",
       "isCurated": false
     },
     {
@@ -2588,7 +2997,7 @@
       "createdAt": "2026-08-17T07:13:04.928Z",
       "updatedAt": "2026-08-17T07:13:04.928Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:23.565Z",
+      "lastAccessDate": "2026-12-30T23:44:05.664Z",
       "isCurated": false
     },
     {
@@ -2629,7 +3038,7 @@
       "createdAt": "2026-08-17T07:13:18.857Z",
       "updatedAt": "2026-08-17T07:13:18.857Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:23.694Z",
+      "lastAccessDate": "2026-12-30T23:44:05.787Z",
       "isCurated": false
     },
     {
@@ -2668,8 +3077,17 @@
       "createdAt": "2026-08-18T11:55:41.085Z",
       "updatedAt": "2026-09-02T06:36:46.796Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:24.007Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:06.108Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/CBaier33/calm_sudoku/releases/download/v1.0.0/calm-sudoku-1.0.0.apk",
+        "versionName": "1.0.0",
+        "sourceLabel": "GitHub",
+        "assetName": "calm-sudoku-1.0.0.apk",
+        "sha256": "f38b2d79efdd1c7596e149e904ac316c42db00f297f89ed9d44ae1d8ee3d7f42",
+        "sizeBytes": 1683359,
+        "publishedAt": "2026-08-18T03:31:27Z"
+      }
     },
     {
       "appKey": "forum:15127",
@@ -2703,8 +3121,17 @@
       "createdAt": "2026-08-20T16:36:17.095Z",
       "updatedAt": "2026-08-20T16:36:17.095Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:24.592Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:06.624Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/techlore/Plexus-app/releases/download/v2.2.1/Plexus_v2.2.1.apk",
+        "versionName": "2.2.1",
+        "sourceLabel": "GitHub",
+        "assetName": "Plexus_v2.2.1.apk",
+        "sha256": "bd57154901cd54d7c557d1a93925c36c7371ccab2553a6daae20ba0bc7ff6d95",
+        "sizeBytes": 8363248,
+        "publishedAt": "2026-07-28T22:34:31Z"
+      }
     },
     {
       "appKey": "forum:15190",
@@ -2743,8 +3170,17 @@
       "createdAt": "2026-08-27T12:47:44.584Z",
       "updatedAt": "2026-11-26T13:08:14.467Z",
       "versionUpdatedAt": "2026-11-26T13:08:13.580Z",
-      "lastAccessDate": "2026-12-30T23:09:25.089Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:07.038Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/kuroban/releases/download/v1.2.34/kuroban.apk",
+        "versionName": "1.2.34",
+        "sourceLabel": "GitHub",
+        "assetName": "kuroban.apk",
+        "sha256": "c615c8858fe334c2c05f6f5e94acee40b643e1484a5c965d77785b3f4c80b0d0",
+        "sizeBytes": 3670798,
+        "publishedAt": "2026-12-30T01:17:54Z"
+      }
     },
     {
       "appKey": "forum:15205",
@@ -2778,7 +3214,7 @@
       "createdAt": "2026-08-28T07:26:44.098Z",
       "updatedAt": "2026-08-28T07:26:44.098Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:25.251Z",
+      "lastAccessDate": "2026-12-30T23:44:07.174Z",
       "isCurated": false
     },
     {
@@ -2818,8 +3254,17 @@
       "createdAt": "2026-08-28T14:06:30.751Z",
       "updatedAt": "2026-11-26T12:43:27.195Z",
       "versionUpdatedAt": "2026-11-26T12:43:26.308Z",
-      "lastAccessDate": "2026-12-30T23:09:25.690Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:07.690Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/cycle/releases/download/v0.3.23/cycle.apk",
+        "versionName": "0.3.23",
+        "sourceLabel": "GitHub",
+        "assetName": "cycle.apk",
+        "sha256": "61406dd09d12ffdca82096309f815b7cb313af7592f501b0ff5d918c3c2f54c7",
+        "sizeBytes": 2747632,
+        "publishedAt": "2026-12-30T02:03:01Z"
+      }
     },
     {
       "appKey": "forum:15210",
@@ -2852,14 +3297,23 @@
       "communityCount": 33,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 5729,
+      "views": 5730,
       "postsCount": 297,
       "likeCount": 186,
       "createdAt": "2026-08-28T15:37:40.644Z",
       "updatedAt": "2026-12-30T01:55:03.435Z",
       "versionUpdatedAt": "2026-12-02T15:02:58.608Z",
-      "lastAccessDate": "2026-12-30T23:09:26.190Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:08.267Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.85/kotozute.apk",
+        "versionName": "1.35.85",
+        "sourceLabel": "GitHub",
+        "assetName": "kotozute.apk",
+        "sha256": "3a505c7265c357d85a7054030f6d9c77f2efabd354a5749a020534fed018bdd0",
+        "sizeBytes": 60822121,
+        "publishedAt": "2026-12-30T23:20:31Z"
+      }
     },
     {
       "appKey": "forum:15260",
@@ -2893,7 +3347,7 @@
       "createdAt": "2026-08-31T15:50:18.668Z",
       "updatedAt": "2026-09-11T15:59:08.622Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:26.867Z",
+      "lastAccessDate": "2026-12-30T23:44:09.916Z",
       "isCurated": false
     },
     {
@@ -2928,7 +3382,7 @@
       "createdAt": "2026-08-31T15:50:35.073Z",
       "updatedAt": "2026-09-06T16:18:52.908Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:26.960Z",
+      "lastAccessDate": "2026-12-30T23:44:10.000Z",
       "isCurated": false
     },
     {
@@ -2963,7 +3417,7 @@
       "createdAt": "2026-08-31T15:50:39.547Z",
       "updatedAt": "2026-08-31T15:50:39.547Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:27.074Z",
+      "lastAccessDate": "2026-12-30T23:44:10.093Z",
       "isCurated": false
     },
     {
@@ -2998,7 +3452,7 @@
       "createdAt": "2026-08-31T15:50:44.158Z",
       "updatedAt": "2026-08-31T15:50:44.158Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:27.158Z",
+      "lastAccessDate": "2026-12-30T23:44:10.164Z",
       "isCurated": false
     },
     {
@@ -3038,8 +3492,17 @@
       "createdAt": "2026-08-31T15:51:14.641Z",
       "updatedAt": "2026-11-26T12:51:38.930Z",
       "versionUpdatedAt": "2026-11-26T12:51:37.407Z",
-      "lastAccessDate": "2026-12-30T23:09:27.649Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:10.576Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/tancho/releases/download/v1.7.53/tancho.apk",
+        "versionName": "1.7.53",
+        "sourceLabel": "GitHub",
+        "assetName": "tancho.apk",
+        "sha256": "f0563b2ccecd9265daee1533c90eb5b36759e1112c63604817eeebc265e454cf",
+        "sizeBytes": 52283162,
+        "publishedAt": "2026-12-30T01:30:01Z"
+      }
     },
     {
       "appKey": "forum:15266",
@@ -3073,7 +3536,7 @@
       "createdAt": "2026-08-31T15:51:27.454Z",
       "updatedAt": "2026-08-31T15:51:27.454Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:29.120Z",
+      "lastAccessDate": "2026-12-30T23:44:11.671Z",
       "isCurated": false
     },
     {
@@ -3108,7 +3571,7 @@
       "createdAt": "2026-08-31T15:52:18.866Z",
       "updatedAt": "2026-08-31T15:52:18.866Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:30.042Z",
+      "lastAccessDate": "2026-12-30T23:44:12.563Z",
       "isCurated": false
     },
     {
@@ -3143,7 +3606,7 @@
       "createdAt": "2026-08-31T15:52:46.409Z",
       "updatedAt": "2026-12-30T18:43:34.891Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:30.142Z",
+      "lastAccessDate": "2026-12-30T23:44:12.704Z",
       "isCurated": false
     },
     {
@@ -3183,8 +3646,17 @@
       "createdAt": "2026-08-31T15:53:03.448Z",
       "updatedAt": "2026-09-24T01:26:14.367Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:30.203Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:12.749Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.85/kotozute.apk",
+        "versionName": "1.35.85",
+        "sourceLabel": "GitHub",
+        "assetName": "kotozute.apk",
+        "sha256": "3a505c7265c357d85a7054030f6d9c77f2efabd354a5749a020534fed018bdd0",
+        "sizeBytes": 60822121,
+        "publishedAt": "2026-12-30T23:20:31Z"
+      }
     },
     {
       "appKey": "forum:15448",
@@ -3223,8 +3695,17 @@
       "createdAt": "2026-09-11T14:54:28.401Z",
       "updatedAt": "2026-12-08T11:21:10.632Z",
       "versionUpdatedAt": "2026-12-08T11:16:46.429Z",
-      "lastAccessDate": "2026-12-30T23:09:31.074Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:13.670Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/edknight490/NTSMK/releases/download/v1.0.3/NTS-Live-Radio.apk",
+        "versionName": "1.0.3",
+        "sourceLabel": "GitHub",
+        "assetName": "NTS-Live-Radio.apk",
+        "sha256": "e08bc9ca2358c56ef689ec65b8d30f34a33fbdf0048ed101695cd5b30748f26f",
+        "sizeBytes": 13033184,
+        "publishedAt": "2026-12-08T10:59:30Z"
+      }
     },
     {
       "appKey": "forum:15449",
@@ -3257,14 +3738,23 @@
       "communityCount": 16,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 2174,
+      "views": 2175,
       "postsCount": 68,
       "likeCount": 26,
       "createdAt": "2026-09-11T14:54:32.575Z",
       "updatedAt": "2026-12-30T09:39:42.270Z",
       "versionUpdatedAt": "2026-12-02T02:34:12.514Z",
-      "lastAccessDate": "2026-12-30T23:09:31.787Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:14.298Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/jimeikin/releases/download/v2.18.66/jimeikin.apk",
+        "versionName": "2.18.66",
+        "sourceLabel": "GitHub",
+        "assetName": "jimeikin.apk",
+        "sha256": "279574db1ce9f2b539e43ca7b9302c7e36ea649591c1b1364bcbd32fd423972a",
+        "sizeBytes": 10460301,
+        "publishedAt": "2026-12-30T22:48:00Z"
+      }
     },
     {
       "appKey": "forum:15451",
@@ -3307,8 +3797,17 @@
       "createdAt": "2026-09-11T14:54:41.893Z",
       "updatedAt": "2026-11-15T14:46:38.317Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:32.194Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:14.777Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/gezimos/futo-keyboard-eink/releases/download/v0.1.30-eink2/futo-keyboard-eink-stable-release.apk",
+        "versionName": "0.1.30-eink2",
+        "sourceLabel": "GitHub",
+        "assetName": "futo-keyboard-eink-stable-release.apk",
+        "sha256": "632cdb8ce0a375e10f828a018521ef4880bf98ccef0a91777069abed1a149189",
+        "sizeBytes": 140235022,
+        "publishedAt": "2026-09-06T11:46:06Z"
+      }
     },
     {
       "appKey": "forum:15452",
@@ -3345,8 +3844,17 @@
       "createdAt": "2026-09-11T14:54:47.391Z",
       "updatedAt": "2026-09-11T14:54:47.391Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:34.466Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:16.758Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ok1cdj/kSread/releases/download/v1.1/ksread-1.1.apk",
+        "versionName": "1.1",
+        "sourceLabel": "GitHub",
+        "assetName": "ksread-1.1.apk",
+        "sha256": "1416300448257d4665f1eb8da1598775253bb681f69cb13238ea9299c972758e",
+        "sizeBytes": 2108754,
+        "publishedAt": "2026-09-07T07:09:40Z"
+      }
     },
     {
       "appKey": "forum:15456",
@@ -3382,8 +3890,17 @@
       "createdAt": "2026-09-11T14:55:46.840Z",
       "updatedAt": "2026-09-22T11:01:27.514Z",
       "versionUpdatedAt": "2026-09-22T11:01:27.514Z",
-      "lastAccessDate": "2026-12-30T23:09:35.134Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:17.400Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ok1cdj/kRadar/releases/download/v1.4/kradar-1.4.apk",
+        "versionName": "1.4",
+        "sourceLabel": "GitHub",
+        "assetName": "kradar-1.4.apk",
+        "sha256": "51475e5e14537bc975bf59091fd36af1c7bb172c74a627ecff31f1f14bac7560",
+        "sizeBytes": 3051913,
+        "publishedAt": "2026-09-22T10:57:32Z"
+      }
     },
     {
       "appKey": "forum:15457",
@@ -3421,8 +3938,17 @@
       "createdAt": "2026-09-11T14:55:59.079Z",
       "updatedAt": "2026-09-11T14:55:59.079Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:35.436Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:17.794Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/avukadin/e_ink_fitness/releases/download/v1.0.0/app-release.apk",
+        "versionName": "1.0.0",
+        "sourceLabel": "GitHub",
+        "assetName": "app-release.apk",
+        "sha256": "15dcecc55b4bd76687b683e19992c8cdc215fe28180497360b07fac0c5bd244e",
+        "sizeBytes": 13305916,
+        "publishedAt": "2026-09-03T12:41:32Z"
+      }
     },
     {
       "appKey": "forum:15459",
@@ -3456,7 +3982,7 @@
       "createdAt": "2026-09-11T14:56:03.649Z",
       "updatedAt": "2026-12-10T02:27:38.387Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:36.435Z",
+      "lastAccessDate": "2026-12-30T23:44:19.193Z",
       "isCurated": false
     },
     {
@@ -3495,8 +4021,17 @@
       "createdAt": "2026-09-11T14:56:13.103Z",
       "updatedAt": "2026-09-18T19:32:35.249Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:36.900Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:19.595Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/berendsliedrecht/MonoPark/releases/download/v0.1.5/MonoPark-v0.1.5.apk",
+        "versionName": "0.1.5",
+        "sourceLabel": "GitHub",
+        "assetName": "MonoPark-v0.1.5.apk",
+        "sha256": "08a1809f340f6c4ab91f04ae3d5d1e8be056147b36a8aa82dfcd80b52c1622fb",
+        "sizeBytes": 42432966,
+        "publishedAt": "2026-12-17T09:56:45Z"
+      }
     },
     {
       "appKey": "forum:15461",
@@ -3534,8 +4069,17 @@
       "createdAt": "2026-09-11T14:56:25.943Z",
       "updatedAt": "2026-10-06T07:42:28.679Z",
       "versionUpdatedAt": "2026-10-06T07:42:28.679Z",
-      "lastAccessDate": "2026-12-30T23:09:37.133Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:19.920Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/berendsliedrecht/MonoTransit/releases/download/v0.3.1/MonoTransit-v0.3.1.apk",
+        "versionName": "0.3.1",
+        "sourceLabel": "GitHub",
+        "assetName": "MonoTransit-v0.3.1.apk",
+        "sha256": "f0e13f93a5b44731e27d10e2e60440b51ceed7034194f6dcd312ec97c8d73080",
+        "sizeBytes": 48681647,
+        "publishedAt": "2026-12-17T09:57:47Z"
+      }
     },
     {
       "appKey": "forum:15462",
@@ -3573,8 +4117,17 @@
       "createdAt": "2026-09-11T14:56:30.518Z",
       "updatedAt": "2026-10-01T17:49:07.823Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:38.065Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:21.250Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/berendsliedrecht/MonoReader/releases/download/v0.1.5/MonoReader-v0.1.5.apk",
+        "versionName": "0.1.5",
+        "sourceLabel": "GitHub",
+        "assetName": "MonoReader-v0.1.5.apk",
+        "sha256": "d4432b46b5beeb00230ab50563ccb5c346b917387a8b562d29f9be1dabd2cca3",
+        "sizeBytes": 43454825,
+        "publishedAt": "2026-12-17T09:58:07Z"
+      }
     },
     {
       "appKey": "forum:15507",
@@ -3612,8 +4165,17 @@
       "createdAt": "2026-09-14T09:41:41.144Z",
       "updatedAt": "2026-10-18T17:45:52.837Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:38.805Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:22.249Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/Nikola17/calm-tasks-mudita/releases/download/v0.2.1/app-debug.apk",
+        "versionName": "0.2.1",
+        "sourceLabel": "GitHub",
+        "assetName": "app-debug.apk",
+        "sha256": "e62d77586a717f38e2009e7db864b384946a365a5bddc91d12e25953e15804dc",
+        "sizeBytes": 28084920,
+        "publishedAt": "2026-10-18T21:34:23Z"
+      }
     },
     {
       "appKey": "forum:15511",
@@ -3650,8 +4212,16 @@
       "createdAt": "2026-09-14T09:41:53.429Z",
       "updatedAt": "2026-09-14T09:41:53.429Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:39.205Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:23.087Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/com.atharok.btremote_28.apk",
+        "versionName": "1.14.0",
+        "versionCode": 28,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "com.atharok.btremote",
+        "assetName": "com.atharok.btremote_28.apk"
+      }
     },
     {
       "appKey": "forum:15512",
@@ -3690,8 +4260,17 @@
       "createdAt": "2026-09-14T09:41:57.384Z",
       "updatedAt": "2026-11-26T13:17:01.429Z",
       "versionUpdatedAt": "2026-11-26T13:17:00.495Z",
-      "lastAccessDate": "2026-12-30T23:09:40.886Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:25.671Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/seizu/releases/download/v0.5.29/seizu.apk",
+        "versionName": "0.5.29",
+        "sourceLabel": "GitHub",
+        "assetName": "seizu.apk",
+        "sha256": "f3d1e0c118dc9636b3763169e5174df7c53a067d7ef0eee78b5430e8e070da95",
+        "sizeBytes": 3756911,
+        "publishedAt": "2026-12-30T01:19:42Z"
+      }
     },
     {
       "appKey": "forum:15513",
@@ -3730,8 +4309,17 @@
       "createdAt": "2026-09-14T09:42:04.903Z",
       "updatedAt": "2026-12-02T01:03:08.789Z",
       "versionUpdatedAt": "2026-11-26T13:14:41.329Z",
-      "lastAccessDate": "2026-12-30T23:09:41.479Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:26.107Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/onsa/releases/download/v0.1.63/onsa.apk",
+        "versionName": "0.1.63",
+        "sourceLabel": "GitHub",
+        "assetName": "onsa.apk",
+        "sha256": "268acea3c68a53f56f01addea0a57c3148d428dadba1247b9c7fa05867fd959e",
+        "sizeBytes": 3666006,
+        "publishedAt": "2026-12-30T01:27:42Z"
+      }
     },
     {
       "appKey": "forum:15514",
@@ -3764,14 +4352,23 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 577,
+      "views": 578,
       "postsCount": 7,
       "likeCount": 0,
       "createdAt": "2026-09-14T09:42:10.711Z",
       "updatedAt": "2026-11-26T13:04:41.726Z",
       "versionUpdatedAt": "2026-11-26T13:04:40.798Z",
-      "lastAccessDate": "2026-12-30T23:09:42.068Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:26.566Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/yorimichi/releases/download/v0.1.36/yorimichi.apk",
+        "versionName": "0.1.36",
+        "sourceLabel": "GitHub",
+        "assetName": "yorimichi.apk",
+        "sha256": "1311b23cc836a562a2caeda09a859d3012f7bd9ca7703f64439451ff2a17edd0",
+        "sizeBytes": 2394859,
+        "publishedAt": "2026-12-30T01:31:21Z"
+      }
     },
     {
       "appKey": "forum:15515",
@@ -3810,8 +4407,17 @@
       "createdAt": "2026-09-14T09:42:20.646Z",
       "updatedAt": "2026-12-30T01:55:22.877Z",
       "versionUpdatedAt": "2026-12-02T00:51:47.849Z",
-      "lastAccessDate": "2026-12-30T23:09:42.534Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:27.139Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/kirinuki/releases/download/v0.6.39/kirinuki.apk",
+        "versionName": "0.6.39",
+        "sourceLabel": "GitHub",
+        "assetName": "kirinuki.apk",
+        "sha256": "99141d0802fcb70a2fbc832638c48b1f36f782cf367ad68c6721eaa01fe02dac",
+        "sizeBytes": 33102327,
+        "publishedAt": "2026-12-30T01:42:03Z"
+      }
     },
     {
       "appKey": "forum:15519",
@@ -3849,8 +4455,17 @@
       "createdAt": "2026-09-14T13:24:21.848Z",
       "updatedAt": "2026-11-29T20:42:18.783Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:43.109Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:28.078Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ok1cdj/kchat/releases/download/v1.0.0/kchat-1.0.0.apk",
+        "versionName": "1.0.0",
+        "sourceLabel": "GitHub",
+        "assetName": "kchat-1.0.0.apk",
+        "sha256": "d0daa5147ce0c6dfb5fc50f57d01fed71f3feff37525af15e9db3d619dd0c62e",
+        "sizeBytes": 5505766,
+        "publishedAt": "2026-09-14T08:19:49Z"
+      }
     },
     {
       "appKey": "forum:15528",
@@ -3888,8 +4503,17 @@
       "createdAt": "2026-09-15T07:25:52.695Z",
       "updatedAt": "2026-09-15T07:25:52.695Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:43.428Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:28.475Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ok1cdj/kCompass/releases/download/v1.0/kcompass-1.0.apk",
+        "versionName": "1.0",
+        "sourceLabel": "GitHub",
+        "assetName": "kcompass-1.0.apk",
+        "sha256": "b753d2155513b8a1e2d39f8287e339ad7c3ef715dbf14e884ff0ae9aa72c7e51",
+        "sizeBytes": 1810557,
+        "publishedAt": "2026-09-15T06:44:50Z"
+      }
     },
     {
       "appKey": "forum:15529",
@@ -3925,8 +4549,17 @@
       "createdAt": "2026-09-15T07:25:59.389Z",
       "updatedAt": "2026-09-15T17:15:45.036Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:43.735Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:28.863Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/pablo-esteban-serrano/Workout/releases/download/release/Workout_1_0.apk",
+        "versionName": "release",
+        "sourceLabel": "GitHub",
+        "assetName": "Workout_1_0.apk",
+        "sha256": "7a37b36ec6e01a988783f49d8b70c0a1371d3b50b83c24186241ac18ff8e03b6",
+        "sizeBytes": 9062950,
+        "publishedAt": "2026-09-15T00:16:35Z"
+      }
     },
     {
       "appKey": "forum:15535",
@@ -3960,8 +4593,17 @@
       "createdAt": "2026-09-15T13:15:23.178Z",
       "updatedAt": "2026-09-15T13:15:23.178Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:44.358Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:29.433Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/anthonymaison/Hodl/releases/download/v1.0.0/Hodl.apk",
+        "versionName": "1.0.0",
+        "sourceLabel": "GitHub",
+        "assetName": "Hodl.apk",
+        "sha256": "034b8021007d704185d5143cdd20018e96e21a373612fbad23bac982fad86cf2",
+        "sizeBytes": 21059,
+        "publishedAt": "2026-09-15T12:38:27Z"
+      }
     },
     {
       "appKey": "forum:15599",
@@ -4000,8 +4642,17 @@
       "createdAt": "2026-09-21T07:13:51.849Z",
       "updatedAt": "2026-10-21T17:37:02.042Z",
       "versionUpdatedAt": "2026-09-21T20:37:17.654Z",
-      "lastAccessDate": "2026-12-30T23:09:44.582Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:29.770Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ok1cdj/kVexed/releases/download/v1.2/kvexed-1.2.apk",
+        "versionName": "1.2",
+        "sourceLabel": "GitHub",
+        "assetName": "kvexed-1.2.apk",
+        "sha256": "5dba7894bfe2f1eda514a3b8b9d8e7f2d8712e525b5b77e7af95c2554d13b12b",
+        "sizeBytes": 2309486,
+        "publishedAt": "2026-09-21T20:35:48Z"
+      }
     },
     {
       "appKey": "forum:15600",
@@ -4039,8 +4690,17 @@
       "createdAt": "2026-09-21T07:13:57.066Z",
       "updatedAt": "2026-09-22T19:54:14.146Z",
       "versionUpdatedAt": "2026-09-22T09:13:00.848Z",
-      "lastAccessDate": "2026-12-30T23:09:44.869Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:30.179Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/berendsliedrecht/MonoFiles/releases/download/v0.3.3/MonoFiles-v0.3.3.apk",
+        "versionName": "0.3.3",
+        "sourceLabel": "GitHub",
+        "assetName": "MonoFiles-v0.3.3.apk",
+        "sha256": "785df3495aac428596d60426664c875c0f54aa1e9a9dfdecca54fab9bbf966a5",
+        "sizeBytes": 42291850,
+        "publishedAt": "2026-12-17T09:55:47Z"
+      }
     },
     {
       "appKey": "forum:15617",
@@ -4076,8 +4736,17 @@
       "createdAt": "2026-09-22T07:11:32.455Z",
       "updatedAt": "2026-09-22T07:36:44.780Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:45.581Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:31.204Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ok1cdj/kGems/releases/download/v1.0.1/kgems-1.0.1.apk",
+        "versionName": "1.0.1",
+        "sourceLabel": "GitHub",
+        "assetName": "kgems-1.0.1.apk",
+        "sha256": "d5868c37839799f3d9517d05832bff73146aae90356241648cb4b82f09b7d28b",
+        "sizeBytes": 1967872,
+        "publishedAt": "2026-09-21T21:13:24Z"
+      }
     },
     {
       "appKey": "forum:15618",
@@ -4115,8 +4784,17 @@
       "createdAt": "2026-09-22T09:27:08.890Z",
       "updatedAt": "2026-09-22T09:27:08.890Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:45.837Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:31.609Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/berendsliedrecht/MonoLights/releases/download/v0.2.1/MonoLights-v0.2.1.apk",
+        "versionName": "0.2.1",
+        "sourceLabel": "GitHub",
+        "assetName": "MonoLights-v0.2.1.apk",
+        "sha256": "3f5b11d85e7943cdf576a3911540cdd8af613bb369362969ca2a4ab74aeb2b11",
+        "sizeBytes": 43448937,
+        "publishedAt": "2026-12-17T09:56:01Z"
+      }
     },
     {
       "appKey": "forum:15635",
@@ -4149,14 +4827,23 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 610,
+      "views": 611,
       "postsCount": 15,
       "likeCount": 7,
       "createdAt": "2026-09-23T06:40:26.727Z",
       "updatedAt": "2026-09-30T06:08:44.108Z",
       "versionUpdatedAt": "2026-09-30T06:08:44.108Z",
-      "lastAccessDate": "2026-12-30T23:09:46.766Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:32.396Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/ok1cdj/kAuth/releases/download/v1.4/kauth-1.4.apk",
+        "versionName": "1.4",
+        "sourceLabel": "GitHub",
+        "assetName": "kauth-1.4.apk",
+        "sha256": "c8c4f814bed2db5d23e05d2460675ec5f75e540f7f25f132991e488dcc74ff50",
+        "sizeBytes": 9870463,
+        "publishedAt": "2026-09-29T10:31:11Z"
+      }
     },
     {
       "appKey": "forum:15641",
@@ -4195,8 +4882,17 @@
       "createdAt": "2026-09-24T07:14:57.036Z",
       "updatedAt": "2026-12-22T03:20:40.037Z",
       "versionUpdatedAt": "2026-11-26T13:09:18.014Z",
-      "lastAccessDate": "2026-12-30T23:09:47.462Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:32.918Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/mizumori/releases/download/v0.1.48/mizumori.apk",
+        "versionName": "0.1.48",
+        "sourceLabel": "GitHub",
+        "assetName": "mizumori.apk",
+        "sha256": "c8581ded487208a2c0956188a9544cae7aa34615a49a1c2c6c3aac317bd126b7",
+        "sizeBytes": 2403719,
+        "publishedAt": "2026-12-30T01:19:26Z"
+      }
     },
     {
       "appKey": "forum:15642",
@@ -4235,8 +4931,17 @@
       "createdAt": "2026-09-24T07:15:01.505Z",
       "updatedAt": "2026-11-26T12:42:25.627Z",
       "versionUpdatedAt": "2026-11-26T12:42:24.702Z",
-      "lastAccessDate": "2026-12-30T23:09:48.306Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:33.370Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/sokudokei/releases/download/v0.1.41/sokudokei.apk",
+        "versionName": "0.1.41",
+        "sourceLabel": "GitHub",
+        "assetName": "sokudokei.apk",
+        "sha256": "0c8cca165aa1cbc462414f02e7581c15df9d4318a835360e67e94035cd3ba9e9",
+        "sizeBytes": 2384263,
+        "publishedAt": "2026-12-30T01:20:44Z"
+      }
     },
     {
       "appKey": "forum:15643",
@@ -4275,8 +4980,17 @@
       "createdAt": "2026-09-24T07:15:06.052Z",
       "updatedAt": "2026-11-26T12:52:13.223Z",
       "versionUpdatedAt": "2026-11-26T12:52:12.255Z",
-      "lastAccessDate": "2026-12-30T23:09:49.012Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:33.837Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/keitaiyugi/releases/download/v0.1.47/keitaiyugi.apk",
+        "versionName": "0.1.47",
+        "sourceLabel": "GitHub",
+        "assetName": "keitaiyugi.apk",
+        "sha256": "e2fa708e7de4baaf5958801dfc0e1e340831b95af41ac51ac0dc4f659848fa2a",
+        "sizeBytes": 8392875,
+        "publishedAt": "2026-12-30T01:21:54Z"
+      }
     },
     {
       "appKey": "forum:15644",
@@ -4315,8 +5029,17 @@
       "createdAt": "2026-09-24T07:15:10.987Z",
       "updatedAt": "2026-11-30T19:27:16.033Z",
       "versionUpdatedAt": "2026-11-26T15:02:39.617Z",
-      "lastAccessDate": "2026-12-30T23:09:49.705Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:34.377Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/dajiki/releases/download/v0.1.56/dajiki.apk",
+        "versionName": "0.1.56",
+        "sourceLabel": "GitHub",
+        "assetName": "dajiki.apk",
+        "sha256": "fe71d2c3c0e3c712f0a54b644c5ea193a7272b645e39b899e6cb805a24d1e113",
+        "sizeBytes": 2941044,
+        "publishedAt": "2026-12-30T01:17:00Z"
+      }
     },
     {
       "appKey": "forum:15645",
@@ -4355,8 +5078,17 @@
       "createdAt": "2026-09-24T07:15:16.077Z",
       "updatedAt": "2026-11-26T13:24:39.422Z",
       "versionUpdatedAt": "2026-11-26T12:48:59.375Z",
-      "lastAccessDate": "2026-12-30T23:09:50.288Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:35.114Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/soramoyo/releases/download/v0.13.27/soramoyo.apk",
+        "versionName": "0.13.27",
+        "sourceLabel": "GitHub",
+        "assetName": "soramoyo.apk",
+        "sha256": "fe67258edcdfd88079eac7a12dc409cd8f62e6009ffeb11facce91e223366b46",
+        "sizeBytes": 5133318,
+        "publishedAt": "2026-12-30T15:41:13Z"
+      }
     },
     {
       "appKey": "forum:15649",
@@ -4395,8 +5127,17 @@
       "createdAt": "2026-09-24T12:42:43.188Z",
       "updatedAt": "2026-12-02T12:55:06.726Z",
       "versionUpdatedAt": "2026-12-02T12:54:39.386Z",
-      "lastAccessDate": "2026-12-30T23:09:50.986Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:35.615Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/tana/releases/download/v0.9.35/tana.apk",
+        "versionName": "0.9.35",
+        "sourceLabel": "GitHub",
+        "assetName": "tana.apk",
+        "sha256": "9c28b45a64699de2887b9fa2a8fc95d5f1815e0d39a418e3796e761b99635bc1",
+        "sizeBytes": 5530717,
+        "publishedAt": "2026-12-30T01:28:46Z"
+      }
     },
     {
       "appKey": "forum:15652",
@@ -4430,7 +5171,7 @@
       "createdAt": "2026-09-24T17:54:47.602Z",
       "updatedAt": "2026-09-24T17:54:47.602Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:51.151Z",
+      "lastAccessDate": "2026-12-30T23:44:35.728Z",
       "isCurated": false
     },
     {
@@ -4464,14 +5205,23 @@
       "communityCount": 13,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 1766,
+      "views": 1767,
       "postsCount": 58,
       "likeCount": 31,
       "createdAt": "2026-09-28T07:15:50.198Z",
       "updatedAt": "2026-12-23T13:05:06.183Z",
       "versionUpdatedAt": "2026-11-26T13:07:43.536Z",
-      "lastAccessDate": "2026-12-30T23:09:52.688Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:36.989Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/tayori/releases/download/v0.1.78/tayori.apk",
+        "versionName": "0.1.78",
+        "sourceLabel": "GitHub",
+        "assetName": "tayori.apk",
+        "sha256": "39e2cef98aacc00aa38654029c3acf76de388aa89f9380fad2c218d906746453",
+        "sizeBytes": 10324426,
+        "publishedAt": "2026-12-30T18:12:55Z"
+      }
     },
     {
       "appKey": "forum:15687",
@@ -4510,8 +5260,17 @@
       "createdAt": "2026-09-28T07:15:58.034Z",
       "updatedAt": "2026-11-26T12:47:11.617Z",
       "versionUpdatedAt": "2026-11-26T12:47:10.767Z",
-      "lastAccessDate": "2026-12-30T23:09:53.292Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:37.669Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/hitome/releases/download/v0.1.70/hitome.apk",
+        "versionName": "0.1.70",
+        "sourceLabel": "GitHub",
+        "assetName": "hitome.apk",
+        "sha256": "44d75d65c14993e5ca0c49ec7a43869f26ad4504697ef0e1cd6ade5f31003a58",
+        "sizeBytes": 2827051,
+        "publishedAt": "2026-12-30T16:53:34Z"
+      }
     },
     {
       "appKey": "forum:15688",
@@ -4550,8 +5309,17 @@
       "createdAt": "2026-09-28T07:16:08.964Z",
       "updatedAt": "2026-12-13T14:00:15.073Z",
       "versionUpdatedAt": "2026-11-26T12:31:17.310Z",
-      "lastAccessDate": "2026-12-30T23:09:53.933Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:38.170Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/koyomi/releases/download/v0.1.90/koyomi.apk",
+        "versionName": "0.1.90",
+        "sourceLabel": "GitHub",
+        "assetName": "koyomi.apk",
+        "sha256": "175280fac553425eab6ef8a37c27636595f4e145333743e4673e1bd15207be0b",
+        "sizeBytes": 4925062,
+        "publishedAt": "2026-12-30T01:26:07Z"
+      }
     },
     {
       "appKey": "forum:15689",
@@ -4590,8 +5358,17 @@
       "createdAt": "2026-09-28T07:16:39.626Z",
       "updatedAt": "2026-11-26T12:48:42.160Z",
       "versionUpdatedAt": "2026-11-26T12:48:40.525Z",
-      "lastAccessDate": "2026-12-30T23:09:54.629Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:38.632Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/yumecho/releases/download/v0.1.47/yumecho.apk",
+        "versionName": "0.1.47",
+        "sourceLabel": "GitHub",
+        "assetName": "yumecho.apk",
+        "sha256": "685301ebcb6b80f17dae7a04978fda6afded12fddcf4f00cf77d0b1247208002",
+        "sizeBytes": 65892484,
+        "publishedAt": "2026-12-30T01:31:53Z"
+      }
     },
     {
       "appKey": "forum:15764",
@@ -4633,8 +5410,17 @@
       "createdAt": "2026-10-02T07:54:51.462Z",
       "updatedAt": "2026-10-03T22:25:39.504Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:56.183Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:39.455Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/tristinbaker/InkShelf/releases/download/v1.0.6/app-release.apk",
+        "versionName": "1.0.6",
+        "sourceLabel": "GitHub",
+        "assetName": "app-release.apk",
+        "sha256": "662931e59e21987b776e33b58ec63abc7d2de6c9e4e140f8c6fb30d05ff141c5",
+        "sizeBytes": 4916642,
+        "publishedAt": "2026-10-08T19:45:44Z"
+      }
     },
     {
       "appKey": "forum:15765",
@@ -4668,7 +5454,7 @@
       "createdAt": "2026-10-02T07:54:56.907Z",
       "updatedAt": "2026-10-02T07:54:56.907Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:56.832Z",
+      "lastAccessDate": "2026-12-30T23:44:40.057Z",
       "isCurated": false
     },
     {
@@ -4708,8 +5494,17 @@
       "createdAt": "2026-10-05T07:28:12.950Z",
       "updatedAt": "2026-12-20T15:09:07.577Z",
       "versionUpdatedAt": "2026-11-26T12:53:32.663Z",
-      "lastAccessDate": "2026-12-30T23:09:57.348Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:40.449Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/enishi/releases/download/v0.2.48/enishi.apk",
+        "versionName": "0.2.48",
+        "sourceLabel": "GitHub",
+        "assetName": "enishi.apk",
+        "sha256": "6f6e23d590859a4b1fa129f500107591acd4c6fb476111ba02690f8ec1e3bbc1",
+        "sizeBytes": 3988545,
+        "publishedAt": "2026-12-30T01:23:12Z"
+      }
     },
     {
       "appKey": "forum:15802",
@@ -4739,14 +5534,23 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 379,
+      "views": 380,
       "postsCount": 3,
       "likeCount": 2,
       "createdAt": "2026-10-05T07:28:19.460Z",
       "updatedAt": "2026-10-29T15:04:08.263Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:09:57.920Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:41.038Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/mrgrtapk/Cards/releases/download/v1.0.6/Cards.apk",
+        "versionName": "1.0.6",
+        "sourceLabel": "GitHub",
+        "assetName": "Cards.apk",
+        "sha256": "08691eb1db5ef895684f835d3fd5d2955b1f2b1a15c112ce69ba6633e95456f5",
+        "sizeBytes": 25511523,
+        "publishedAt": "2026-10-06T17:16:33Z"
+      }
     },
     {
       "appKey": "forum:15807",
@@ -4785,8 +5589,17 @@
       "createdAt": "2026-10-05T12:11:01.132Z",
       "updatedAt": "2026-12-18T02:20:10.544Z",
       "versionUpdatedAt": "2026-12-02T02:33:43.433Z",
-      "lastAccessDate": "2026-12-30T23:09:58.841Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:41.878Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/shashinki/releases/download/v0.1.55/shashinki.apk",
+        "versionName": "0.1.55",
+        "sourceLabel": "GitHub",
+        "assetName": "shashinki.apk",
+        "sha256": "f1ba966b7e79d08b10b299d5ac3775548126c4ecb5972f50ece7025398446fa3",
+        "sizeBytes": 27730239,
+        "publishedAt": "2026-12-30T01:20:03Z"
+      }
     },
     {
       "appKey": "forum:15808",
@@ -4825,8 +5638,17 @@
       "createdAt": "2026-10-05T12:11:06.834Z",
       "updatedAt": "2026-12-03T10:08:18.687Z",
       "versionUpdatedAt": "2026-11-26T12:45:12.838Z",
-      "lastAccessDate": "2026-12-30T23:09:59.912Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:42.590Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/garo/releases/download/v0.8.38/garo.apk",
+        "versionName": "0.8.38",
+        "sourceLabel": "GitHub",
+        "assetName": "garo.apk",
+        "sha256": "cb568e1ed33ae8c143c19dd6c4ed21a94629e7d81c9c2f6f684a8fc6141db358",
+        "sizeBytes": 3804940,
+        "publishedAt": "2026-12-30T01:23:57Z"
+      }
     },
     {
       "appKey": "forum:15809",
@@ -4859,14 +5681,23 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 291,
+      "views": 292,
       "postsCount": 9,
-      "likeCount": 0,
+      "likeCount": 1,
       "createdAt": "2026-10-05T12:29:49.958Z",
       "updatedAt": "2026-12-30T23:20:01.479Z",
       "versionUpdatedAt": "2026-11-26T13:09:59.607Z",
-      "lastAccessDate": "2026-12-30T23:10:00.576Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:43.086Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/jibiki/releases/download/v0.1.37/jibiki.apk",
+        "versionName": "0.1.37",
+        "sourceLabel": "GitHub",
+        "assetName": "jibiki.apk",
+        "sha256": "de525bbc2ffb3b28fea93d7fd85395b13e7b46efee15189d9ea66e7069b1fdb3",
+        "sizeBytes": 30086650,
+        "publishedAt": "2026-12-30T01:14:21Z"
+      }
     },
     {
       "appKey": "forum:15813",
@@ -4905,8 +5736,17 @@
       "createdAt": "2026-10-05T16:18:27.817Z",
       "updatedAt": "2026-11-26T13:13:07.780Z",
       "versionUpdatedAt": "2026-11-26T13:13:06.189Z",
-      "lastAccessDate": "2026-12-30T23:10:01.598Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:43.886Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/oboegaki/releases/download/v0.3.48/oboegaki.apk",
+        "versionName": "0.3.48",
+        "sourceLabel": "GitHub",
+        "assetName": "oboegaki.apk",
+        "sha256": "d314626cf74588843e25f1317d7b1bb2db486725cf05670e19471db97710877a",
+        "sizeBytes": 66844409,
+        "publishedAt": "2026-12-30T16:53:47Z"
+      }
     },
     {
       "appKey": "forum:15824",
@@ -4945,8 +5785,17 @@
       "createdAt": "2026-10-06T12:14:50.471Z",
       "updatedAt": "2026-11-26T12:40:55.451Z",
       "versionUpdatedAt": "2026-11-26T12:40:45.920Z",
-      "lastAccessDate": "2026-12-30T23:10:02.804Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:45.558Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/amime/releases/download/v0.3.30/amime.apk",
+        "versionName": "0.3.30",
+        "sourceLabel": "GitHub",
+        "assetName": "amime.apk",
+        "sha256": "5e347b868c821db212f85a3eaf0f4f4a8efc2d4bd3ac1d4d7ae348f35ff1111d",
+        "sizeBytes": 3743051,
+        "publishedAt": "2026-12-30T01:22:31Z"
+      }
     },
     {
       "appKey": "forum:15836",
@@ -4985,8 +5834,17 @@
       "createdAt": "2026-10-07T07:16:15.980Z",
       "updatedAt": "2026-12-09T12:44:25.171Z",
       "versionUpdatedAt": "2026-11-26T13:07:13.819Z",
-      "lastAccessDate": "2026-12-30T23:10:03.363Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:46.115Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/ibasho/releases/download/v0.1.64/ibasho.apk",
+        "versionName": "0.1.64",
+        "sourceLabel": "GitHub",
+        "assetName": "ibasho.apk",
+        "sha256": "551dbd74dc35bb98297e12655cd38d8b13d25b1c69c9c89e5a2b7be3d2d89419",
+        "sizeBytes": 5013806,
+        "publishedAt": "2026-12-30T01:24:57Z"
+      }
     },
     {
       "appKey": "forum:15837",
@@ -5025,8 +5883,17 @@
       "createdAt": "2026-10-07T07:16:21.522Z",
       "updatedAt": "2026-11-26T15:02:41.273Z",
       "versionUpdatedAt": "2026-11-26T15:02:41.265Z",
-      "lastAccessDate": "2026-12-30T23:10:04.054Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:46.655Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/kinokocho/releases/download/v0.3.50/kinokocho.apk",
+        "versionName": "0.3.50",
+        "sourceLabel": "GitHub",
+        "assetName": "kinokocho.apk",
+        "sha256": "215dd7c44887ad9de3a6eb231ab614e4c5d2f669565385f3ee360b828a785ff1",
+        "sizeBytes": 4263273,
+        "publishedAt": "2026-12-30T01:25:54Z"
+      }
     },
     {
       "appKey": "forum:15838",
@@ -5065,8 +5932,17 @@
       "createdAt": "2026-10-07T07:16:25.936Z",
       "updatedAt": "2026-11-26T12:46:09.155Z",
       "versionUpdatedAt": "2026-11-26T12:46:08.197Z",
-      "lastAccessDate": "2026-12-30T23:10:04.825Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:47.129Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/tenken/releases/download/v0.1.31/tenken.apk",
+        "versionName": "0.1.31",
+        "sourceLabel": "GitHub",
+        "assetName": "tenken.apk",
+        "sha256": "65618edc5ae449e86ab87a25e6c186b03bf51282fe11709e968c2e6ae98ade61",
+        "sizeBytes": 2949911,
+        "publishedAt": "2026-12-30T01:21:41Z"
+      }
     },
     {
       "appKey": "forum:15839",
@@ -5099,14 +5975,23 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 349,
+      "views": 350,
       "postsCount": 9,
       "likeCount": 5,
       "createdAt": "2026-10-07T10:39:09.466Z",
       "updatedAt": "2026-11-26T12:47:34.889Z",
       "versionUpdatedAt": "2026-11-26T12:47:33.709Z",
-      "lastAccessDate": "2026-12-30T23:10:05.664Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:47.672Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/tsuyaku/releases/download/v0.9.34/tsuyaku.apk",
+        "versionName": "0.9.34",
+        "sourceLabel": "GitHub",
+        "assetName": "tsuyaku.apk",
+        "sha256": "82e59992140f3aa9695e73d5a1182b2e17888c759f1bcdb0100b1e8000675718",
+        "sizeBytes": 20267958,
+        "publishedAt": "2026-12-30T01:30:34Z"
+      }
     },
     {
       "appKey": "forum:15840",
@@ -5139,14 +6024,23 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 668,
+      "views": 672,
       "postsCount": 5,
       "likeCount": 2,
       "createdAt": "2026-10-07T10:39:14.697Z",
       "updatedAt": "2026-11-26T13:25:46.065Z",
       "versionUpdatedAt": "2026-11-26T13:25:45.186Z",
-      "lastAccessDate": "2026-12-30T23:10:06.594Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:48.433Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/satsuire/releases/download/v0.1.37/satsuire.apk",
+        "versionName": "0.1.37",
+        "sourceLabel": "GitHub",
+        "assetName": "satsuire.apk",
+        "sha256": "dd9d8eaca785da33a66ab7e902dcb6fed0c9bb7d9dcd9d7854f440439052db77",
+        "sizeBytes": 3753589,
+        "publishedAt": "2026-12-30T01:27:56Z"
+      }
     },
     {
       "appKey": "forum:15841",
@@ -5185,8 +6079,17 @@
       "createdAt": "2026-10-07T10:39:18.908Z",
       "updatedAt": "2026-11-26T13:03:40.030Z",
       "versionUpdatedAt": "2026-11-26T13:03:39.080Z",
-      "lastAccessDate": "2026-12-30T23:10:07.265Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:48.897Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/fukuyaku/releases/download/v0.1.46/fukuyaku.apk",
+        "versionName": "0.1.46",
+        "sourceLabel": "GitHub",
+        "assetName": "fukuyaku.apk",
+        "sha256": "8a6b646f0e3bcbb3c0bba16fca52df818556d72c051af5e39071819a6b874909",
+        "sizeBytes": 3084335,
+        "publishedAt": "2026-12-30T01:23:45Z"
+      }
     },
     {
       "appKey": "forum:15849",
@@ -5225,8 +6128,17 @@
       "createdAt": "2026-10-07T15:10:35.920Z",
       "updatedAt": "2026-11-26T12:42:57.037Z",
       "versionUpdatedAt": "2026-11-26T12:42:56.139Z",
-      "lastAccessDate": "2026-12-30T23:10:07.955Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:49.377Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/aikotoba/releases/download/v0.1.37/aikotoba.apk",
+        "versionName": "0.1.37",
+        "sourceLabel": "GitHub",
+        "assetName": "aikotoba.apk",
+        "sha256": "bf65be6eceddee9d5003fe7ba6059bbbe18739f819d5e913f7356df157d916bf",
+        "sizeBytes": 4543069,
+        "publishedAt": "2026-12-30T01:22:12Z"
+      }
     },
     {
       "appKey": "forum:15869",
@@ -5259,14 +6171,23 @@
       "communityCount": 3,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 233,
+      "views": 234,
       "postsCount": 9,
       "likeCount": 5,
       "createdAt": "2026-10-08T06:38:00.756Z",
       "updatedAt": "2026-11-26T12:51:13.431Z",
       "versionUpdatedAt": "2026-11-26T12:51:12.172Z",
-      "lastAccessDate": "2026-12-30T23:10:08.655Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:49.859Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/soroban/releases/download/v0.2.41/soroban.apk",
+        "versionName": "0.2.41",
+        "sourceLabel": "GitHub",
+        "assetName": "soroban.apk",
+        "sha256": "21a5064d6c06fd298eedb3b3e310d7ee30d50bf7c64695ae8bdd2422a19a5298",
+        "sizeBytes": 3680196,
+        "publishedAt": "2026-12-30T01:21:10Z"
+      }
     },
     {
       "appKey": "forum:15874",
@@ -5299,14 +6220,23 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 335,
-      "postsCount": 6,
-      "likeCount": 2,
+      "views": 337,
+      "postsCount": 7,
+      "likeCount": 4,
       "createdAt": "2026-10-08T13:56:37.487Z",
-      "updatedAt": "2026-11-26T13:00:34.559Z",
+      "updatedAt": "2026-12-30T23:29:22.613Z",
       "versionUpdatedAt": "2026-11-26T13:00:33.590Z",
-      "lastAccessDate": "2026-12-30T23:10:09.358Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:50.322Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/zatsuno/releases/download/v0.1.38/zatsuno.apk",
+        "versionName": "0.1.38",
+        "sourceLabel": "GitHub",
+        "assetName": "zatsuno.apk",
+        "sha256": "ea0ad45d273b77796fce43e6f485bae77079e49e459407686492021dc0b940cf",
+        "sizeBytes": 3411711,
+        "publishedAt": "2026-12-30T01:32:18Z"
+      }
     },
     {
       "appKey": "forum:15924",
@@ -5383,8 +6313,17 @@
       "createdAt": "2026-10-12T07:00:20.036Z",
       "updatedAt": "2026-11-26T12:56:54.286Z",
       "versionUpdatedAt": "2026-11-26T12:56:53.349Z",
-      "lastAccessDate": "2026-12-30T23:10:10.311Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:51.007Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/tokei/releases/download/v0.2.37/tokei.apk",
+        "versionName": "0.2.37",
+        "sourceLabel": "GitHub",
+        "assetName": "tokei.apk",
+        "sha256": "715765818f026c418b93a0d285472a1995e61ef7984b02a530099b9b65ec7913",
+        "sizeBytes": 2974319,
+        "publishedAt": "2026-12-30T01:30:19Z"
+      }
     },
     {
       "appKey": "forum:15927",
@@ -5423,8 +6362,17 @@
       "createdAt": "2026-10-12T11:05:55.120Z",
       "updatedAt": "2026-11-26T12:49:59.520Z",
       "versionUpdatedAt": "2026-11-26T12:49:58.622Z",
-      "lastAccessDate": "2026-12-30T23:10:10.985Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:51.451Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/solitaire/releases/download/v0.1.30/solitaire.apk",
+        "versionName": "0.1.30",
+        "sourceLabel": "GitHub",
+        "assetName": "solitaire.apk",
+        "sha256": "894336b6032f47eae0e8f874b22e56c69d2384238f9ae00a6b3aaf73eaab95d4",
+        "sizeBytes": 2700003,
+        "publishedAt": "2026-12-30T01:20:56Z"
+      }
     },
     {
       "appKey": "forum:15944",
@@ -5458,8 +6406,17 @@
       "createdAt": "2026-10-12T15:29:10.045Z",
       "updatedAt": "2026-10-12T15:29:10.045Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:11.608Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:52.092Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/heavencanthandle/CalmSonic/releases/download/v1.1.0/CalmSonic-1.1.0.apk",
+        "versionName": "1.1.0",
+        "sourceLabel": "GitHub",
+        "assetName": "CalmSonic-1.1.0.apk",
+        "sha256": "9ddbd1e5353d9d5c52c876523e5bc28e6849a81efd6fa801a220bfc0e07ce4fb",
+        "sizeBytes": 27751436,
+        "publishedAt": "2026-10-14T21:22:55Z"
+      }
     },
     {
       "appKey": "forum:15953",
@@ -5499,8 +6456,17 @@
       "createdAt": "2026-10-12T16:18:35.778Z",
       "updatedAt": "2026-12-11T22:37:29.384Z",
       "versionUpdatedAt": "2026-12-04T21:11:58.605Z",
-      "lastAccessDate": "2026-12-30T23:10:12.071Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:52.633Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/mdeberly/paper_meteo-apk/releases/download/v2.52/PaperMeteo-EInk.apk",
+        "versionName": "2.52",
+        "sourceLabel": "GitHub",
+        "assetName": "PaperMeteo-EInk.apk",
+        "sha256": "e7a051fe7ebbd447daaba90afd457da306ebcdc5f7c4c4c2f231d9ddd32a847b",
+        "sizeBytes": 978339,
+        "publishedAt": "2026-12-20T22:27:54Z"
+      }
     },
     {
       "appKey": "forum:15965",
@@ -5539,8 +6505,17 @@
       "createdAt": "2026-10-13T08:08:47.062Z",
       "updatedAt": "2026-10-19T13:37:45.891Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:12.441Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:52.989Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/Cardboard-Dingo/inkSober/releases/download/SidePhone/SoberSide.apk",
+        "versionName": "SidePhone",
+        "sourceLabel": "GitHub",
+        "assetName": "SoberSide.apk",
+        "sha256": "7cbfd75b3a6bcda200b92286a4aff74bb8eac4a4f3f97bcf9d6c3caeb409de82",
+        "sizeBytes": 9135104,
+        "publishedAt": "2026-11-02T19:30:37Z"
+      }
     },
     {
       "appKey": "forum:15979",
@@ -5579,8 +6554,17 @@
       "createdAt": "2026-10-14T10:23:34.133Z",
       "updatedAt": "2026-10-20T19:46:03.295Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:14.090Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:54.251Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/Cardboard-Dingo/inkBible/releases/download/e-ink/inkBiblev1.0.0.apk",
+        "versionName": "e-ink",
+        "sourceLabel": "GitHub",
+        "assetName": "inkBiblev1.0.0.apk",
+        "sha256": "621b98de369777c2502cbc3b4aba8accc0cb62a72e166c4293d2d1e4f64a7c82",
+        "sizeBytes": 83108649,
+        "publishedAt": "2026-10-12T20:55:00Z"
+      }
     },
     {
       "appKey": "forum:16050",
@@ -5619,8 +6603,17 @@
       "createdAt": "2026-10-20T10:53:29.285Z",
       "updatedAt": "2026-11-26T15:02:37.931Z",
       "versionUpdatedAt": "2026-11-26T15:02:37.923Z",
-      "lastAccessDate": "2026-12-30T23:10:15.950Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:55.467Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/enkaku/releases/download/v0.2.36/enkaku.apk",
+        "versionName": "0.2.36",
+        "sourceLabel": "GitHub",
+        "assetName": "enkaku.apk",
+        "sha256": "4c6ef0341618be90e30125cc57deff5766d8268f215b8a4a119f9312d8a27eb0",
+        "sizeBytes": 5027029,
+        "publishedAt": "2026-12-30T01:23:26Z"
+      }
     },
     {
       "appKey": "forum:16133",
@@ -5652,14 +6645,23 @@
       "communityCount": 7,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 980,
-      "postsCount": 39,
+      "views": 982,
+      "postsCount": 40,
       "likeCount": 22,
       "createdAt": "2026-10-29T14:34:23.180Z",
-      "updatedAt": "2026-12-02T12:37:50.752Z",
+      "updatedAt": "2026-12-30T23:27:45.508Z",
       "versionUpdatedAt": "2026-12-02T12:37:50.735Z",
-      "lastAccessDate": "2026-12-30T23:10:16.649Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:56.131Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/tintako-apps/radio/releases/download/v3.2/Radio-3.2.apk",
+        "versionName": "3.2",
+        "sourceLabel": "GitHub",
+        "assetName": "Radio-3.2.apk",
+        "sha256": "8c9060e8679817934dd99be21ca485e124ec899ab296a7d8b612872d944b741a",
+        "sizeBytes": 4222188,
+        "publishedAt": "2026-12-02T12:19:58Z"
+      }
     },
     {
       "appKey": "forum:16141",
@@ -5696,8 +6698,17 @@
       "createdAt": "2026-10-30T06:58:06.150Z",
       "updatedAt": "2026-12-01T19:36:40.955Z",
       "versionUpdatedAt": "2026-11-09T13:06:15.955Z",
-      "lastAccessDate": "2026-12-30T23:10:17.443Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:56.738Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/tintako-apps/work/releases/download/v1.10/Work-1.10.apk",
+        "versionName": "1.10",
+        "sourceLabel": "GitHub",
+        "assetName": "Work-1.10.apk",
+        "sha256": "098a9e0ff8650bd809393265170441a7d78831c66599678fb38db89d6157f143",
+        "sizeBytes": 4001257,
+        "publishedAt": "2026-11-17T20:06:19Z"
+      }
     },
     {
       "appKey": "forum:16143",
@@ -5737,8 +6748,17 @@
       "createdAt": "2026-10-30T06:58:23.491Z",
       "updatedAt": "2026-11-25T09:57:14.610Z",
       "versionUpdatedAt": "2026-11-25T09:57:14.577Z",
-      "lastAccessDate": "2026-12-30T23:10:19.217Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:58.147Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/tintako-apps/news/releases/download/v2.1/News-2.1.apk",
+        "versionName": "2.1",
+        "sourceLabel": "GitHub",
+        "assetName": "News-2.1.apk",
+        "sha256": "f3bde09a5527e81c996d12164679af875620b83e02419df4885a3468315adf2d",
+        "sizeBytes": 3482054,
+        "publishedAt": "2026-12-02T12:19:33Z"
+      }
     },
     {
       "appKey": "forum:16175",
@@ -5778,8 +6798,17 @@
       "createdAt": "2026-11-02T15:43:00.364Z",
       "updatedAt": "2026-11-02T15:43:00.364Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:19.813Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:58.546Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/mdeberly/paper_calc/releases/download/v1.42/PaperCALC.apk",
+        "versionName": "1.42",
+        "sourceLabel": "GitHub",
+        "assetName": "PaperCALC.apk",
+        "sha256": "4553697b64db09d2ae6cb30063dc02560d416a0b0107bba9930dca623ea7b654",
+        "sizeBytes": 699077,
+        "publishedAt": "2026-12-20T22:08:31Z"
+      }
     },
     {
       "appKey": "forum:16190",
@@ -5819,8 +6848,17 @@
       "createdAt": "2026-11-03T08:21:02.300Z",
       "updatedAt": "2026-11-25T09:58:48.311Z",
       "versionUpdatedAt": "2026-11-25T09:58:48.280Z",
-      "lastAccessDate": "2026-12-30T23:10:20.675Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:59.198Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/tintako-apps/cards/releases/download/v2.1/Cards-2.1.apk",
+        "versionName": "2.1",
+        "sourceLabel": "GitHub",
+        "assetName": "Cards-2.1.apk",
+        "sha256": "37e528970249a94c5ce3ef3ff773570e6cd16285244efded45da0212eb0e3440",
+        "sizeBytes": 4445261,
+        "publishedAt": "2026-12-02T12:19:51Z"
+      }
     },
     {
       "appKey": "forum:16191",
@@ -5854,14 +6892,23 @@
       "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 169,
+      "views": 170,
       "postsCount": 3,
       "likeCount": 0,
       "createdAt": "2026-11-03T08:21:09.802Z",
       "updatedAt": "2026-11-04T11:51:23.674Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:20.794Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:59.237Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/mdeberly/paper_calc/releases/download/v1.42/PaperCALC.apk",
+        "versionName": "1.42",
+        "sourceLabel": "GitHub",
+        "assetName": "PaperCALC.apk",
+        "sha256": "4553697b64db09d2ae6cb30063dc02560d416a0b0107bba9930dca623ea7b654",
+        "sizeBytes": 699077,
+        "publishedAt": "2026-12-20T22:08:31Z"
+      }
     },
     {
       "appKey": "forum:16210",
@@ -5901,8 +6948,17 @@
       "createdAt": "2026-11-04T09:47:12.284Z",
       "updatedAt": "2026-11-16T18:56:18.223Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:21.337Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:44:59.774Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/AndreyGladkov/ink/releases/download/browser-v0.1.0/InkBrowser-0.1.0-release.apk",
+        "versionName": "browser-v0.1.0",
+        "sourceLabel": "GitHub",
+        "assetName": "InkBrowser-0.1.0-release.apk",
+        "sha256": "7e50a7820e9de343526e5e1251a40e4b195302a88910152cef97f159bfe7a0a2",
+        "sizeBytes": 96928922,
+        "publishedAt": "2026-12-29T19:18:48Z"
+      }
     },
     {
       "appKey": "forum:16211",
@@ -5941,8 +6997,17 @@
       "createdAt": "2026-11-04T09:55:12.644Z",
       "updatedAt": "2026-12-02T01:00:51.596Z",
       "versionUpdatedAt": "2026-11-26T13:29:02.747Z",
-      "lastAccessDate": "2026-12-30T23:10:21.884Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:00.674Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/okiba/releases/download/v0.2.25/okiba.apk",
+        "versionName": "0.2.25",
+        "sourceLabel": "GitHub",
+        "assetName": "okiba.apk",
+        "sha256": "8b2fcb3c61513d6d047747c8d987782e844858b02acb23b7eebe7b5eaaabeaa7",
+        "sizeBytes": 2784519,
+        "publishedAt": "2026-12-30T01:27:22Z"
+      }
     },
     {
       "appKey": "forum:16212",
@@ -5981,8 +7046,17 @@
       "createdAt": "2026-11-04T10:05:09.851Z",
       "updatedAt": "2026-11-26T13:05:05.269Z",
       "versionUpdatedAt": "2026-11-26T13:05:04.387Z",
-      "lastAccessDate": "2026-12-30T23:10:22.566Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:01.175Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/hanauta/releases/download/v0.1.34/hanauta.apk",
+        "versionName": "0.1.34",
+        "sourceLabel": "GitHub",
+        "assetName": "hanauta.apk",
+        "sha256": "a01e4e317a3c4ecf932878a3282aec6dd875650356c1e0fb2faf1e00bb876e91",
+        "sizeBytes": 2845863,
+        "publishedAt": "2026-12-30T01:17:36Z"
+      }
     },
     {
       "appKey": "forum:16213",
@@ -6021,8 +7095,17 @@
       "createdAt": "2026-11-04T11:59:03.723Z",
       "updatedAt": "2026-12-23T22:20:47.938Z",
       "versionUpdatedAt": "2026-12-01T22:41:30.811Z",
-      "lastAccessDate": "2026-12-30T23:10:23.247Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:01.649Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/nikka/releases/download/v0.2.22/nikka.apk",
+        "versionName": "0.2.22",
+        "sourceLabel": "GitHub",
+        "assetName": "nikka.apk",
+        "sha256": "054400c1c5f9864afb36b41080dc669739fb7995a1a35f8ba081050882da1101",
+        "sizeBytes": 3067123,
+        "publishedAt": "2026-12-30T01:26:26Z"
+      }
     },
     {
       "appKey": "forum:16230",
@@ -6060,8 +7143,17 @@
       "createdAt": "2026-11-05T20:57:21.445Z",
       "updatedAt": "2026-12-02T12:40:58.857Z",
       "versionUpdatedAt": "2026-12-02T12:40:58.848Z",
-      "lastAccessDate": "2026-12-30T23:10:23.975Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:02.336Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/tintako-apps/books/releases/download/v1.1/Books-1.1.apk",
+        "versionName": "1.1",
+        "sourceLabel": "GitHub",
+        "assetName": "Books-1.1.apk",
+        "sha256": "f1ba6f0fb11d2e5e3e1fc27ff230833890c8438033181b72ed957a25e193a0da",
+        "sizeBytes": 6983845,
+        "publishedAt": "2026-12-02T12:20:23Z"
+      }
     },
     {
       "appKey": "forum:16231",
@@ -6100,7 +7192,7 @@
       "createdAt": "2026-11-05T20:57:25.398Z",
       "updatedAt": "2026-11-05T20:57:25.398Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:24.297Z",
+      "lastAccessDate": "2026-12-30T23:45:02.641Z",
       "isCurated": false
     },
     {
@@ -6140,8 +7232,17 @@
       "createdAt": "2026-11-05T21:07:14.172Z",
       "updatedAt": "2026-11-26T12:45:47.485Z",
       "versionUpdatedAt": "2026-11-26T12:45:46.266Z",
-      "lastAccessDate": "2026-12-30T23:10:24.860Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:03.060Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/tarot/releases/download/v0.1.34/tarot.apk",
+        "versionName": "0.1.34",
+        "sourceLabel": "GitHub",
+        "assetName": "tarot.apk",
+        "sha256": "b889a2efe386f8907c77e427a31d39d56cdd972902d8ffb68815620401a0437a",
+        "sizeBytes": 26685600,
+        "publishedAt": "2026-12-30T01:21:25Z"
+      }
     },
     {
       "appKey": "forum:16233",
@@ -6180,8 +7281,17 @@
       "createdAt": "2026-11-05T21:07:19.274Z",
       "updatedAt": "2026-12-21T20:48:26.067Z",
       "versionUpdatedAt": "2026-12-01T22:41:58.850Z",
-      "lastAccessDate": "2026-12-30T23:10:26.276Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:03.791Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/itodenwa/releases/download/v0.1.52/itodenwa.apk",
+        "versionName": "0.1.52",
+        "sourceLabel": "GitHub",
+        "assetName": "itodenwa.apk",
+        "sha256": "042794f56357c3f4a2198ead67361f8a76caadba770ee41f61327b38da562233",
+        "sizeBytes": 3059007,
+        "publishedAt": "2026-12-30T01:25:16Z"
+      }
     },
     {
       "appKey": "forum:16234",
@@ -6220,8 +7330,17 @@
       "createdAt": "2026-11-05T21:07:25.643Z",
       "updatedAt": "2026-12-01T17:21:31.885Z",
       "versionUpdatedAt": "2026-11-26T13:19:42.466Z",
-      "lastAccessDate": "2026-12-30T23:10:26.951Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:04.278Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/shoka/releases/download/v0.1.49/shoka.apk",
+        "versionName": "0.1.49",
+        "sourceLabel": "GitHub",
+        "assetName": "shoka.apk",
+        "sha256": "e6c4632bbc41bc68ea034b551689a483752bb46d72cbdb4feddfa3a36973f0f4",
+        "sizeBytes": 13819348,
+        "publishedAt": "2026-12-30T13:02:24Z"
+      }
     },
     {
       "appKey": "forum:16235",
@@ -6260,8 +7379,17 @@
       "createdAt": "2026-11-05T21:07:33.806Z",
       "updatedAt": "2026-12-02T01:02:29.705Z",
       "versionUpdatedAt": "2026-11-26T13:16:18.986Z",
-      "lastAccessDate": "2026-12-30T23:10:27.799Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:04.860Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/kondate/releases/download/v0.2.37/kondate.apk",
+        "versionName": "0.2.37",
+        "sourceLabel": "GitHub",
+        "assetName": "kondate.apk",
+        "sha256": "abd68eda0174ef2f1dede22d7a846d256ef60252360aa842ba7270dc64d93551",
+        "sizeBytes": 3214330,
+        "publishedAt": "2026-12-30T01:34:39Z"
+      }
     },
     {
       "appKey": "forum:16242",
@@ -6295,8 +7423,17 @@
       "createdAt": "2026-11-06T07:47:26.345Z",
       "updatedAt": "2026-11-28T02:18:10.656Z",
       "versionUpdatedAt": "2026-11-09T13:07:28.162Z",
-      "lastAccessDate": "2026-12-30T23:10:28.614Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:05.615Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/tintako-apps/sudoku/releases/download/v1.3/SudokuPlus-1.3.apk",
+        "versionName": "1.3",
+        "sourceLabel": "GitHub",
+        "assetName": "SudokuPlus-1.3.apk",
+        "sha256": "81fe60e335f00ed0bcb30cc1163dabd965e969d1aeec591622df7833ba4f4990",
+        "sizeBytes": 3174597,
+        "publishedAt": "2026-11-17T18:42:56Z"
+      }
     },
     {
       "appKey": "forum:16272",
@@ -6332,8 +7469,17 @@
       "createdAt": "2026-11-08T16:00:53.692Z",
       "updatedAt": "2026-11-08T16:00:53.692Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:29.079Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:06.028Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/alexj136/Kodoist/releases/download/v0.1.0/kodoist-0.1.0.apk",
+        "versionName": "0.1.0",
+        "sourceLabel": "GitHub",
+        "assetName": "kodoist-0.1.0.apk",
+        "sha256": "8d511115a0b89d37ff92596dfe8ca85448760c074b789f1e4b45e0c1d000ffbd",
+        "sizeBytes": 3218916,
+        "publishedAt": "2026-11-07T21:42:21Z"
+      }
     },
     {
       "appKey": "forum:16276",
@@ -6372,8 +7518,17 @@
       "createdAt": "2026-11-09T07:24:06.786Z",
       "updatedAt": "2026-11-26T12:41:56.238Z",
       "versionUpdatedAt": "2026-11-26T12:41:55.336Z",
-      "lastAccessDate": "2026-12-30T23:10:29.616Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:06.482Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/ekikyo/releases/download/v0.1.17/ekikyo.apk",
+        "versionName": "0.1.17",
+        "sourceLabel": "GitHub",
+        "assetName": "ekikyo.apk",
+        "sha256": "7f9c0ca695043b52b56a8f42086505a087cf0d2b405734c8f1a8771ac79b17de",
+        "sizeBytes": 2920379,
+        "publishedAt": "2026-12-30T01:17:19Z"
+      }
     },
     {
       "appKey": "forum:16284",
@@ -6410,8 +7565,17 @@
       "createdAt": "2026-11-09T13:26:55.225Z",
       "updatedAt": "2026-12-25T12:17:37.949Z",
       "versionUpdatedAt": "2026-11-25T09:01:31.346Z",
-      "lastAccessDate": "2026-12-30T23:10:30.291Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:07.052Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/tintako-apps/browser/releases/download/v2.2/InkBrowser-2.2.apk",
+        "versionName": "2.2",
+        "sourceLabel": "GitHub",
+        "assetName": "InkBrowser-2.2.apk",
+        "sha256": "b8b640e8f403a98c1a2dbe0ca4dfe7531743c46e202d64b221d6150f858b2be7",
+        "sizeBytes": 96907561,
+        "publishedAt": "2026-12-28T18:52:30Z"
+      }
     },
     {
       "appKey": "forum:16299",
@@ -6448,8 +7612,17 @@
       "createdAt": "2026-11-10T08:54:08.951Z",
       "updatedAt": "2026-11-10T08:54:08.951Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:30.988Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:07.701Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/tintako-apps/snake/releases/download/v1.1/Snake-1.1.apk",
+        "versionName": "1.1",
+        "sourceLabel": "GitHub",
+        "assetName": "Snake-1.1.apk",
+        "sha256": "f48e9db39cfa236655c6f9651b2b82f00ac571a2826f3aa77f6294a1449725ac",
+        "sizeBytes": 3131101,
+        "publishedAt": "2026-11-17T17:32:57Z"
+      }
     },
     {
       "appKey": "forum:16300",
@@ -6483,8 +7656,17 @@
       "createdAt": "2026-11-10T08:54:21.223Z",
       "updatedAt": "2026-11-10T08:54:21.223Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:31.244Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:08.061Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/cr00x94/Wykop-Eink/releases/download/Beta/Wykop.Eink.0.91.beta.apk",
+        "versionName": "Beta",
+        "sourceLabel": "GitHub",
+        "assetName": "Wykop.Eink.0.91.beta.apk",
+        "sha256": "233fa0cd9d4de04fde562f563d4cf1e01df48f749f39ed0fadab2cd606f1f94d",
+        "sizeBytes": 12724570,
+        "publishedAt": "2026-11-09T18:28:12Z"
+      }
     },
     {
       "appKey": "forum:16312",
@@ -6523,8 +7705,17 @@
       "createdAt": "2026-11-11T11:49:06.044Z",
       "updatedAt": "2026-12-30T00:40:03.752Z",
       "versionUpdatedAt": "2026-12-04T12:42:32.189Z",
-      "lastAccessDate": "2026-12-30T23:10:31.992Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:08.732Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/chizu/releases/download/v0.1.36/chizu.apk",
+        "versionName": "0.1.36",
+        "sourceLabel": "GitHub",
+        "assetName": "chizu.apk",
+        "sha256": "0778bf7880944365b71c27e2b8fc16451c2e0587f757d03d010b5c50e6041433",
+        "sizeBytes": 108528704,
+        "publishedAt": "2026-12-30T14:32:28Z"
+      }
     },
     {
       "appKey": "forum:16381",
@@ -6560,7 +7751,7 @@
       "createdAt": "2026-11-18T09:21:01.357Z",
       "updatedAt": "2026-11-20T11:20:19.644Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:33.387Z",
+      "lastAccessDate": "2026-12-30T23:45:10.776Z",
       "isCurated": false
     },
     {
@@ -6598,8 +7789,17 @@
       "createdAt": "2026-11-21T11:20:49.947Z",
       "updatedAt": "2026-12-29T00:46:00.997Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:33.920Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:11.242Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/jean-voila/Spotifeur/releases/download/v1.7.1/Spotifeur-v1.7.1.apk",
+        "versionName": "1.7.1",
+        "sourceLabel": "GitHub",
+        "assetName": "Spotifeur-v1.7.1.apk",
+        "sha256": "a06ebb501a1a2783c972e75f3d1aebce7ab6571c96c7cc2a70cd9e146c92e1a3",
+        "sizeBytes": 80409983,
+        "publishedAt": "2026-11-28T17:05:23Z"
+      }
     },
     {
       "appKey": "forum:16449",
@@ -6630,14 +7830,23 @@
       "communityCount": 2,
       "authorIsDeveloper": false,
       "mmdDedicated": false,
-      "views": 265,
+      "views": 266,
       "postsCount": 8,
       "likeCount": 5,
       "createdAt": "2026-11-21T11:21:18.861Z",
       "updatedAt": "2026-11-23T08:39:37.530Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:34.461Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:11.713Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/OperatorChat/Operator/releases/download/v0.3.4-beta/operator-0.3.4-beta.apk",
+        "versionName": "0.3.4-beta",
+        "sourceLabel": "GitHub",
+        "assetName": "operator-0.3.4-beta.apk",
+        "sha256": "c8e37a4d894be6d6efd750b24885ba088a877426b5face1e1e119d1969ffc8d3",
+        "sizeBytes": 16546062,
+        "publishedAt": "2026-10-13T20:50:24Z"
+      }
     },
     {
       "appKey": "forum:16490",
@@ -6675,8 +7884,17 @@
       "createdAt": "2026-11-23T08:33:24.480Z",
       "updatedAt": "2026-11-23T08:33:24.480Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:34.922Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:12.171Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/MOIIZEZ/Manager---app-uninstaller-Mudita-Kompakt-/releases/download/v1.3.0/Manager.apk",
+        "versionName": "1.3.0",
+        "sourceLabel": "GitHub",
+        "assetName": "Manager.apk",
+        "sha256": "13d27d7284ac74c6853bffe218ac34a97f7ba83f8bc293d8da96a8aed61df450",
+        "sizeBytes": 21071,
+        "publishedAt": "2026-11-22T04:42:13Z"
+      }
     },
     {
       "appKey": "forum:16492",
@@ -6712,14 +7930,23 @@
       "communityCount": 4,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 740,
+      "views": 742,
       "postsCount": 28,
       "likeCount": 11,
       "createdAt": "2026-11-23T08:33:29.673Z",
       "updatedAt": "2026-12-29T22:40:34.563Z",
       "versionUpdatedAt": "2026-12-29T22:40:34.554Z",
-      "lastAccessDate": "2026-12-30T23:10:35.174Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:12.486Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/kongeskog/still/releases/download/v0.2.8/still-0.2.8.apk",
+        "versionName": "0.2.8",
+        "sourceLabel": "GitHub",
+        "assetName": "still-0.2.8.apk",
+        "sha256": "d5d71880e5b62b29ab8a3ac67a0674a5affe6c4ebadd493da450791a172f0e53",
+        "sizeBytes": 36182113,
+        "publishedAt": "2026-12-29T21:53:58Z"
+      }
     },
     {
       "appKey": "forum:16493",
@@ -6760,8 +7987,16 @@
       "createdAt": "2026-11-23T08:34:06.491Z",
       "updatedAt": "2026-12-02T08:33:03.589Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:35.688Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:13.419Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://f-droid.org/repo/de.spiritcroc.riotx_40101434.apk",
+        "versionName": "1.6.66.sc93",
+        "versionCode": 40101434,
+        "sourceLabel": "F-Droid",
+        "packageNameHint": "de.spiritcroc.riotx",
+        "assetName": "de.spiritcroc.riotx_40101434.apk"
+      }
     },
     {
       "appKey": "forum:16496",
@@ -6800,8 +8035,17 @@
       "createdAt": "2026-11-23T08:34:54.491Z",
       "updatedAt": "2026-12-21T23:08:41.017Z",
       "versionUpdatedAt": "2026-12-21T23:08:41.010Z",
-      "lastAccessDate": "2026-12-30T23:10:35.937Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:13.805Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/dkarski/lifepoints/releases/download/v1.3.1/lifepoints-1.3.1.apk",
+        "versionName": "1.3.1",
+        "sourceLabel": "GitHub",
+        "assetName": "lifepoints-1.3.1.apk",
+        "sha256": "a5d9e5a48ab443893da49063390ed0a4ecbbc1851fb171ef8d10c6a033444593",
+        "sizeBytes": 2796230,
+        "publishedAt": "2026-12-13T06:02:46Z"
+      }
     },
     {
       "appKey": "forum:16502",
@@ -6840,8 +8084,17 @@
       "createdAt": "2026-11-23T11:58:33.830Z",
       "updatedAt": "2026-12-21T23:06:38.123Z",
       "versionUpdatedAt": "2026-12-21T23:06:38.115Z",
-      "lastAccessDate": "2026-12-30T23:10:36.265Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:14.194Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/dkarski/diceroller/releases/download/v1.1.1/diceroller-1.1.1.apk",
+        "versionName": "1.1.1",
+        "sourceLabel": "GitHub",
+        "assetName": "diceroller-1.1.1.apk",
+        "sha256": "9552c9402b59034915c5b544dc030836abf3fadfca404992027668eaa05cff10",
+        "sizeBytes": 2985687,
+        "publishedAt": "2026-12-13T05:00:53Z"
+      }
     },
     {
       "appKey": "forum:16538",
@@ -6879,7 +8132,7 @@
       "createdAt": "2026-11-24T09:08:08.539Z",
       "updatedAt": "2026-11-24T09:08:08.539Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:36.727Z",
+      "lastAccessDate": "2026-12-30T23:45:14.613Z",
       "isCurated": false
     },
     {
@@ -6922,8 +8175,17 @@
       "createdAt": "2026-11-27T08:12:35.190Z",
       "updatedAt": "2026-12-29T23:32:18.730Z",
       "versionUpdatedAt": "2026-12-29T23:32:18.721Z",
-      "lastAccessDate": "2026-12-30T23:10:36.975Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:14.934Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/kongeskog/kalmer/releases/download/v0.2.4/Kalmer-0.2.4.apk",
+        "versionName": "0.2.4",
+        "sourceLabel": "GitHub",
+        "assetName": "Kalmer-0.2.4.apk",
+        "sha256": "baf4be0ad6f7faf29ff684e9f4d616f9bbb3c29b177af5fa66c906a873d64537",
+        "sizeBytes": 7308020,
+        "publishedAt": "2026-12-09T06:45:08Z"
+      }
     },
     {
       "appKey": "forum:16648",
@@ -6963,8 +8225,17 @@
       "createdAt": "2026-11-30T09:19:08.659Z",
       "updatedAt": "2026-11-30T09:25:27.734Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:37.349Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:15.368Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/kongeskog/ink-hn/releases/download/v1.0.0/Ink-HN-1.0.0.apk",
+        "versionName": "1.0.0",
+        "sourceLabel": "GitHub",
+        "assetName": "Ink-HN-1.0.0.apk",
+        "sha256": "7c24fabebb6685211390ee13fed8e82e71fe3a04c832f5d15c82ace23901fc8c",
+        "sizeBytes": 2623300,
+        "publishedAt": "2026-11-28T13:32:45Z"
+      }
     },
     {
       "appKey": "forum:16649",
@@ -7010,8 +8281,17 @@
       "createdAt": "2026-11-30T09:19:16.298Z",
       "updatedAt": "2026-12-20T02:48:56.460Z",
       "versionUpdatedAt": "2026-12-10T07:00:09.225Z",
-      "lastAccessDate": "2026-12-30T23:10:37.645Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:15.786Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/kongeskog/calm-car/releases/download/v1.6.0/Calm-Car-1.6.0.apk",
+        "versionName": "1.6.0",
+        "sourceLabel": "GitHub",
+        "assetName": "Calm-Car-1.6.0.apk",
+        "sha256": "d7c7bdca966d86e7cc58bf60135b753d834b98e6f24779f260199f5f29541ede",
+        "sizeBytes": 3126604,
+        "publishedAt": "2026-12-10T06:50:55Z"
+      }
     },
     {
       "appKey": "forum:16650",
@@ -7050,8 +8330,17 @@
       "createdAt": "2026-11-30T09:19:25.772Z",
       "updatedAt": "2026-12-22T09:18:29.090Z",
       "versionUpdatedAt": "2026-12-21T23:11:18.928Z",
-      "lastAccessDate": "2026-12-30T23:10:37.966Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:16.168Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/dkarski/unfurling/releases/download/v1.1.1/unfurling-kompakt-1.1.1.apk",
+        "versionName": "1.1.1",
+        "sourceLabel": "GitHub",
+        "assetName": "unfurling-kompakt-1.1.1.apk",
+        "sha256": "9b5df155df48fc0dd110977837e2af13bfe568f1bc6f80e8e8d1d4f678f4481a",
+        "sizeBytes": 4708715,
+        "publishedAt": "2026-12-13T05:06:50Z"
+      }
     },
     {
       "appKey": "forum:16651",
@@ -7091,7 +8380,7 @@
       "createdAt": "2026-11-30T09:19:33.147Z",
       "updatedAt": "2026-12-06T23:42:11.578Z",
       "versionUpdatedAt": "2026-12-06T23:42:11.570Z",
-      "lastAccessDate": "2026-12-30T23:10:38.150Z",
+      "lastAccessDate": "2026-12-30T23:45:16.350Z",
       "isCurated": false
     },
     {
@@ -7132,8 +8421,17 @@
       "createdAt": "2026-11-30T09:20:06.207Z",
       "updatedAt": "2026-11-30T09:43:19.202Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:38.594Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:16.867Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/kongeskog/kompakt-stocks/releases/download/v1.0.0/Stocks-1.0.0.apk",
+        "versionName": "1.0.0",
+        "sourceLabel": "GitHub",
+        "assetName": "Stocks-1.0.0.apk",
+        "sha256": "467820c4962a0bf89087592cc6c4033729788d4c1081152a4d2a6b467d523611",
+        "sizeBytes": 2636098,
+        "publishedAt": "2026-11-28T14:02:44Z"
+      }
     },
     {
       "appKey": "forum:16696",
@@ -7171,8 +8469,17 @@
       "createdAt": "2026-12-03T13:05:12.749Z",
       "updatedAt": "2026-12-03T13:05:12.749Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:39.058Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:17.423Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/nagi/releases/download/v0.1.8/nagi.apk",
+        "versionName": "0.1.8",
+        "sourceLabel": "GitHub",
+        "assetName": "nagi.apk",
+        "sha256": "ad0b8da5b9dedd0c27377e6ce7dc197ff55e47e7e7bbf7f9d6abf38db1f94630",
+        "sizeBytes": 2289339,
+        "publishedAt": "2026-12-30T01:15:24Z"
+      }
     },
     {
       "appKey": "forum:16758",
@@ -7214,8 +8521,17 @@
       "createdAt": "2026-12-08T07:55:30.043Z",
       "updatedAt": "2026-12-29T23:32:23.559Z",
       "versionUpdatedAt": "2026-12-29T23:32:23.552Z",
-      "lastAccessDate": "2026-12-30T23:10:39.341Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:17.810Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/kongeskog/ferry/releases/download/v0.1.1/Ferry-0.1.1.apk",
+        "versionName": "0.1.1",
+        "sourceLabel": "GitHub",
+        "assetName": "Ferry-0.1.1.apk",
+        "sha256": "9a0134310dc0b76ee7781ec475716003c2aa9847ac90968bb5f89cfbf405453d",
+        "sizeBytes": 2630637,
+        "publishedAt": "2026-12-09T06:42:12Z"
+      }
     },
     {
       "appKey": "forum:16759",
@@ -7249,8 +8565,17 @@
       "createdAt": "2026-12-08T07:55:45.562Z",
       "updatedAt": "2026-12-09T15:33:46.485Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:39.595Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:18.231Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/mark-speer/KompaktFit/releases/download/v0.1.17/KompaktFit-0.1.17-release.apk",
+        "versionName": "0.1.17",
+        "sourceLabel": "GitHub",
+        "assetName": "KompaktFit-0.1.17-release.apk",
+        "sha256": "00d149068d65263480d64dffc159aa72afbf2ad19b9aefbb8c831ca50524d34d",
+        "sizeBytes": 15601338,
+        "publishedAt": "2026-12-07T18:11:11Z"
+      }
     },
     {
       "appKey": "forum:16784",
@@ -7288,8 +8613,17 @@
       "createdAt": "2026-12-10T12:51:38.561Z",
       "updatedAt": "2026-12-10T12:51:38.561Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:40.272Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:19.019Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/tintako-apps/launcher/releases/download/v1.1/TintakoLauncher-1.1.apk",
+        "versionName": "1.1",
+        "sourceLabel": "GitHub",
+        "assetName": "TintakoLauncher-1.1.apk",
+        "sha256": "d7f313ac7399ea22a46fd84dcf6cf55bdd237971457385c3b3754600d72e93cc",
+        "sizeBytes": 3376655,
+        "publishedAt": "2026-12-02T12:21:05Z"
+      }
     },
     {
       "appKey": "forum:16834",
@@ -7328,8 +8662,17 @@
       "createdAt": "2026-12-15T07:08:54.307Z",
       "updatedAt": "2026-12-15T07:08:54.307Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:40.530Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:19.339Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/dkarski/upstream/releases/download/v1.0.0/upstream-1.0.0.apk",
+        "versionName": "1.0.0",
+        "sourceLabel": "GitHub",
+        "assetName": "upstream-1.0.0.apk",
+        "sha256": "013f0065cd966078c6801c4eb6d3d76940078ce1c09ddf857221ea4f29dea766",
+        "sizeBytes": 3063649,
+        "publishedAt": "2026-12-14T02:22:33Z"
+      }
     },
     {
       "appKey": "forum:16868",
@@ -7370,8 +8713,17 @@
       "createdAt": "2026-12-18T09:03:27.695Z",
       "updatedAt": "2026-12-18T09:03:27.695Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:41.333Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:20.056Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wallabag/android-app/releases/download/2.6.0/wallabag-2.6.0.apk",
+        "versionName": "2.6.0",
+        "sourceLabel": "GitHub",
+        "assetName": "wallabag-2.6.0.apk",
+        "sha256": "4035d22af790cef7812d4fe46b374ce0089da3e211bf21baae619098378392c3",
+        "sizeBytes": 18580997,
+        "publishedAt": "2026-06-01T13:39:56Z"
+      }
     },
     {
       "appKey": "forum:16869",
@@ -7408,8 +8760,17 @@
       "createdAt": "2026-12-18T09:03:42.780Z",
       "updatedAt": "2026-12-19T15:09:00.217Z",
       "versionUpdatedAt": "2026-12-19T15:00:10.906Z",
-      "lastAccessDate": "2026-12-30T23:10:41.756Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:20.491Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/pana-coder-sudo/PinLeap/releases/download/v1.1/PinLeap-v1.1.apk",
+        "versionName": "1.1",
+        "sourceLabel": "GitHub",
+        "assetName": "PinLeap-v1.1.apk",
+        "sha256": "16e09661452c59959797b306f57954e2a92169b023e3ab166fb7d3196bdf6d81",
+        "sizeBytes": 5044164,
+        "publishedAt": "2026-12-19T14:26:20Z"
+      }
     },
     {
       "appKey": "forum:16909",
@@ -7448,8 +8809,17 @@
       "createdAt": "2026-12-22T09:55:28.440Z",
       "updatedAt": "2026-12-22T09:55:28.440Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:41.965Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:20.805Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/dkarski/chessclock/releases/download/v1.0.0/chessclock-1.0.0.apk",
+        "versionName": "1.0.0",
+        "sourceLabel": "GitHub",
+        "assetName": "chessclock-1.0.0.apk",
+        "sha256": "21668d3cc713f329a2a7b6fb61046bdb4f3f1b6238c2846ae0fce75e47beab78",
+        "sizeBytes": 3297599,
+        "publishedAt": "2026-12-21T23:59:20Z"
+      }
     },
     {
       "appKey": "forum:16942",
@@ -7487,8 +8857,17 @@
       "createdAt": "2026-12-28T09:15:02.319Z",
       "updatedAt": "2026-12-28T23:21:06.231Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:10:42.265Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:45:21.196Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/kongeskog/airgap/releases/download/v1.0.0/Airgap-1.0.0.apk",
+        "versionName": "1.0.0",
+        "sourceLabel": "GitHub",
+        "assetName": "Airgap-1.0.0.apk",
+        "sha256": "814bcd2b059fd56a7a59f0ea1cd765d62c1e196a474349174243c1f5fa266742",
+        "sizeBytes": 2145266,
+        "publishedAt": "2026-12-27T05:56:23Z"
+      }
     },
     {
       "appKey": "forum:16943",
@@ -7498,9 +8877,9 @@
       "slug": "inkwell-review-by-kongeskog",
       "name": "InkWell",
       "category": "utilities",
-      "apkLink": "https://github.com/kongeskog/inkwell/releases/download/v1.1.2/InkWell-1.1.2.apk",
-      "apkVersion": "1.1.2",
-      "apkChecksum": "45e57b1cd51ef7be937100a84ed0a9d0260b624ac3b053737d8d15858e339eae",
+      "apkLink": "https://github.com/kongeskog/inkwell/releases/download/v1.2.0/InkWell-1.2.0.apk",
+      "apkVersion": "1.2.0",
+      "apkChecksum": "e8614140c3fc70fcb55807753d97694da4e7d80a4311c6ba27af39538e19f736",
       "description": "Update InkWell to v1.2.0+ (Installed → Check for updates) to load app descriptions and known issues directly from forum.mudita.com (https://github.com/kongeskog/inkwell/releases).",
       "knownIssues": "",
       "liveForumText": true,
@@ -7523,14 +8902,23 @@
       "communityCount": 2,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 112,
-      "postsCount": 11,
+      "views": 114,
+      "postsCount": 12,
       "likeCount": 9,
       "createdAt": "2026-12-28T09:18:15.533Z",
-      "updatedAt": "2026-12-30T22:34:07.154Z",
-      "versionUpdatedAt": "2026-12-30T22:34:07.145Z",
-      "lastAccessDate": "2026-12-30T23:10:42.552Z",
-      "isCurated": false
+      "updatedAt": "2026-12-30T23:28:15.754Z",
+      "versionUpdatedAt": "2026-12-30T23:28:15.746Z",
+      "lastAccessDate": "2026-12-30T23:58:52.482Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/kongeskog/inkwell/releases/download/v1.2.0/InkWell-1.2.0.apk",
+        "versionName": "1.2.0",
+        "sourceLabel": "GitHub",
+        "assetName": "InkWell-1.2.0.apk",
+        "sha256": "e8614140c3fc70fcb55807753d97694da4e7d80a4311c6ba27af39538e19f736",
+        "sizeBytes": 2946010,
+        "publishedAt": "2026-12-30T23:28:12Z"
+      }
     },
     {
       "appKey": "forum:16964",
@@ -7540,9 +8928,9 @@
       "slug": "chess-review-by-kongeskog",
       "name": "Chess++",
       "category": "entertainment",
-      "apkLink": "https://github.com/kongeskog/chess-plus-plus/releases/download/v2.0.0/chessplusplus-2.0.0-arm64-v8a.apk",
-      "apkVersion": "2.0.0",
-      "apkChecksum": "098f5e9baab1542405e5e93da566592c8f1a62b290106c9cbe57264f3d74facd",
+      "apkLink": "https://github.com/kongeskog/chess-plus-plus/releases/download/v2.0.2/chessplusplus-2.0.2-arm64-v8a.apk",
+      "apkVersion": "2.0.2",
+      "apkChecksum": "c305660cf27543287e1d1695649f073e7b3d3c68010ccaab76a5bac8bf9a35e3",
       "description": "Update InkWell to v1.2.0+ (Installed → Check for updates) to load app descriptions and known issues directly from forum.mudita.com (https://github.com/kongeskog/inkwell/releases).",
       "knownIssues": "",
       "liveForumText": true,
@@ -7563,14 +8951,23 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 0,
-      "postsCount": 1,
-      "likeCount": 0,
+      "views": 2,
+      "postsCount": 2,
+      "likeCount": 1,
       "createdAt": "2026-12-30T23:23:24.901Z",
-      "updatedAt": "2026-12-30T23:23:24.901Z",
-      "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:23:24.898Z",
-      "isCurated": false
+      "updatedAt": "2026-12-30T23:30:51.156Z",
+      "versionUpdatedAt": "2026-12-30T23:30:51.149Z",
+      "lastAccessDate": "2026-12-30T23:30:52.056Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/kongeskog/chess-plus-plus/releases/download/v2.0.2/chessplusplus-2.0.2-arm64-v8a.apk",
+        "versionName": "2.0.2",
+        "sourceLabel": "GitHub",
+        "assetName": "chessplusplus-2.0.2-arm64-v8a.apk",
+        "sha256": "c305660cf27543287e1d1695649f073e7b3d3c68010ccaab76a5bac8bf9a35e3",
+        "sizeBytes": 37135429,
+        "publishedAt": "2026-12-30T05:32:21Z"
+      }
     },
     {
       "appKey": "forum:16965",
@@ -7603,14 +9000,23 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 0,
+      "views": 3,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-12-30T23:23:34.276Z",
       "updatedAt": "2026-12-30T23:23:34.276Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:23:34.274Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:53:35.385Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/utahon/releases/download/v0.1.25/utahon.apk",
+        "versionName": "0.1.25",
+        "sourceLabel": "GitHub",
+        "assetName": "utahon.apk",
+        "sha256": "c2e6c8a80a74543a9a423dfe2ec9cf2acfa5540b099f53fd000ea4c68cf2a56f",
+        "sizeBytes": 3303086,
+        "publishedAt": "2026-12-30T13:36:10Z"
+      }
     },
     {
       "appKey": "forum:16966",
@@ -7643,14 +9049,23 @@
       "communityCount": 0,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 0,
+      "views": 2,
       "postsCount": 1,
       "likeCount": 0,
       "createdAt": "2026-12-30T23:23:47.785Z",
       "updatedAt": "2026-12-30T23:23:47.785Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:23:47.783Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:58:52.919Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/wanderwildwood/josho/releases/download/v0.0.24/josho.apk",
+        "versionName": "0.0.24",
+        "sourceLabel": "GitHub",
+        "assetName": "josho.apk",
+        "sha256": "3a3b8a8c8312ca9135ff0417ee71067abdcd244fbc60ea51d80ca1734e4fc3b6",
+        "sizeBytes": 23620017,
+        "publishedAt": "2026-12-30T12:25:45Z"
+      }
     },
     {
       "appKey": "forum:16967",
@@ -7677,19 +9092,29 @@
       "packageNameHint": "com.kongeskog.knock",
       "username": "kongeskog",
       "authorRating": null,
-      "communityAverage": 0.0,
-      "communityPlainAverage": null,
-      "communityCount": 0,
+      "communityAverage": 4.8,
+      "communityPlainAverage": 5.0,
+      "communityCount": 1,
       "authorIsDeveloper": true,
       "mmdDedicated": true,
-      "views": 0,
-      "postsCount": 1,
+      "views": 4,
+      "postsCount": 2,
       "likeCount": 0,
       "createdAt": "2026-12-30T23:23:57.969Z",
-      "updatedAt": "2026-12-30T23:23:57.969Z",
+      "updatedAt": "2026-12-30T23:46:50.179Z",
       "versionUpdatedAt": null,
-      "lastAccessDate": "2026-12-30T23:23:57.967Z",
-      "isCurated": false
+      "lastAccessDate": "2026-12-30T23:58:53.555Z",
+      "isCurated": false,
+      "upstreamRelease": {
+        "downloadUrl": "https://github.com/kongeskog/knock/releases/download/v1.0.0/Knock-1.0.0.apk",
+        "versionName": "1.0.0",
+        "sourceLabel": "GitHub",
+        "assetName": "Knock-1.0.0.apk",
+        "sha256": "6e27f2c6cb52a27b29f7132aa40fd938fb8d2b21a00dc8a646487876d906d9a3",
+        "sizeBytes": 2180270,
+        "publishedAt": "2026-12-29T12:17:34Z"
+      }
     }
-  ]
+  ],
+  "upstream_synced_at": "2026-12-31T00:01:28Z"
 }

@@ -1,12 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T23:24:53Z",
-  "forum_synced_at": "2026-12-30T23:24:53Z",
+  "generated_at": "2026-12-31T00:01:28Z",
+  "forum_synced_at": "2026-12-31T00:01:28Z",
   "forum_sync_status": "ok",
   "apps_changed": true,
+  "heartbeat_due": false,
+  "should_publish": true,
   "stats": {
     "total_apps": 197,
     "forum_apps": 197,
-    "curated_apps": 0
-  }
+    "curated_apps": 0,
+    "upstream_releases": 160
+  },
+  "upstream_synced_at": "2026-12-31T00:01:28Z"
 }
