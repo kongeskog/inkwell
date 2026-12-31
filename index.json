@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T00:05:25Z",
+  "generated_at": "2026-12-31T05:59:20Z",
   "forum_synced_at": "2026-12-31T00:01:28Z",
   "forum_sync_status": "skipped_reused_previous",
   "source": "kongeskog/inkwell",
@@ -3747,13 +3747,13 @@
       "lastAccessDate": "2026-12-30T23:44:14.298Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/jimeikin/releases/download/v2.18.66/jimeikin.apk",
-        "versionName": "2.18.66",
+        "downloadUrl": "https://github.com/wanderwildwood/jimeikin/releases/download/v2.18.67/jimeikin.apk",
+        "versionName": "2.18.67",
         "sourceLabel": "GitHub",
         "assetName": "jimeikin.apk",
-        "sha256": "279574db1ce9f2b539e43ca7b9302c7e36ea649591c1b1364bcbd32fd423972a",
-        "sizeBytes": 10460301,
-        "publishedAt": "2026-12-30T22:48:00Z"
+        "sha256": "3fcc64ce46672ee496ca3ffc0c41e542e9034c003a500dba096c950734ab334c",
+        "sizeBytes": 10460717,
+        "publishedAt": "2026-12-31T02:19:32Z"
       }
     },
     {
@@ -4312,13 +4312,13 @@
       "lastAccessDate": "2026-12-30T23:44:26.107Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/onsa/releases/download/v0.1.63/onsa.apk",
-        "versionName": "0.1.63",
+        "downloadUrl": "https://github.com/wanderwildwood/onsa/releases/download/v0.1.64/onsa.apk",
+        "versionName": "0.1.64",
         "sourceLabel": "GitHub",
         "assetName": "onsa.apk",
-        "sha256": "268acea3c68a53f56f01addea0a57c3148d428dadba1247b9c7fa05867fd959e",
-        "sizeBytes": 3666006,
-        "publishedAt": "2026-12-30T01:27:42Z"
+        "sha256": "fb2c80bd27ae58e21f42fef3b191c86cfd0e52dcf6be14c83d7ca2e7444e6e78",
+        "sizeBytes": 3684703,
+        "publishedAt": "2026-12-31T03:41:04Z"
       }
     },
     {
@@ -5690,13 +5690,13 @@
       "lastAccessDate": "2026-12-30T23:44:43.086Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/jibiki/releases/download/v0.1.37/jibiki.apk",
-        "versionName": "0.1.37",
+        "downloadUrl": "https://github.com/wanderwildwood/jibiki/releases/download/v0.1.38/jibiki.apk",
+        "versionName": "0.1.38",
         "sourceLabel": "GitHub",
         "assetName": "jibiki.apk",
-        "sha256": "de525bbc2ffb3b28fea93d7fd85395b13e7b46efee15189d9ea66e7069b1fdb3",
+        "sha256": "2e105a5b46d6011565c6949cfb9a1c7a8808f2e078513b65358e685f99a17c07",
         "sizeBytes": 30086650,
-        "publishedAt": "2026-12-30T01:14:21Z"
+        "publishedAt": "2026-12-31T01:57:57Z"
       }
     },
     {
@@ -6654,13 +6654,13 @@
       "lastAccessDate": "2026-12-30T23:44:56.131Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/tintako-apps/radio/releases/download/v3.2/Radio-3.2.apk",
-        "versionName": "3.2",
+        "downloadUrl": "https://github.com/tintako-apps/radio/releases/download/v3.3/Radio-3.3.apk",
+        "versionName": "3.3",
         "sourceLabel": "GitHub",
-        "assetName": "Radio-3.2.apk",
-        "sha256": "8c9060e8679817934dd99be21ca485e124ec899ab296a7d8b612872d944b741a",
-        "sizeBytes": 4222188,
-        "publishedAt": "2026-12-02T12:19:58Z"
+        "assetName": "Radio-3.3.apk",
+        "sha256": "2e94d7ccb1cbe22e9415d3e5c8484269bc0b76a38011299674a8e25eefde8487",
+        "sizeBytes": 4222296,
+        "publishedAt": "2026-12-31T00:20:33Z"
       }
     },
     {
@@ -6751,13 +6751,13 @@
       "lastAccessDate": "2026-12-30T23:44:58.147Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/tintako-apps/news/releases/download/v2.1/News-2.1.apk",
-        "versionName": "2.1",
+        "downloadUrl": "https://github.com/tintako-apps/news/releases/download/v2.2/News-2.2.apk",
+        "versionName": "2.2",
         "sourceLabel": "GitHub",
-        "assetName": "News-2.1.apk",
-        "sha256": "f3bde09a5527e81c996d12164679af875620b83e02419df4885a3468315adf2d",
-        "sizeBytes": 3482054,
-        "publishedAt": "2026-12-02T12:19:33Z"
+        "assetName": "News-2.2.apk",
+        "sha256": "16e4f0b4751b88f46869d7b7a79d6f45b1a2f94254f079e79e80542b23dfbd0a",
+        "sizeBytes": 3483162,
+        "publishedAt": "2026-12-31T00:20:22Z"
       }
     },
     {
@@ -6851,13 +6851,13 @@
       "lastAccessDate": "2026-12-30T23:44:59.198Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/tintako-apps/cards/releases/download/v2.1/Cards-2.1.apk",
-        "versionName": "2.1",
+        "downloadUrl": "https://github.com/tintako-apps/cards/releases/download/v2.2/Cards-2.2.apk",
+        "versionName": "2.2",
         "sourceLabel": "GitHub",
-        "assetName": "Cards-2.1.apk",
-        "sha256": "37e528970249a94c5ce3ef3ff773570e6cd16285244efded45da0212eb0e3440",
-        "sizeBytes": 4445261,
-        "publishedAt": "2026-12-02T12:19:51Z"
+        "assetName": "Cards-2.2.apk",
+        "sha256": "0ebedd5a57fcc24a41069123b64364759d5618080670c1bd65607207e07fc8de",
+        "sizeBytes": 4444976,
+        "publishedAt": "2026-12-31T00:19:26Z"
       }
     },
     {
@@ -8284,13 +8284,13 @@
       "lastAccessDate": "2026-12-30T23:45:15.786Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/kongeskog/calm-car/releases/download/v1.6.0/Calm-Car-1.6.0.apk",
-        "versionName": "1.6.0",
+        "downloadUrl": "https://github.com/kongeskog/calm-car/releases/download/v1.6.1/Calm-Car-1.6.1.apk",
+        "versionName": "1.6.1",
         "sourceLabel": "GitHub",
-        "assetName": "Calm-Car-1.6.0.apk",
-        "sha256": "d7c7bdca966d86e7cc58bf60135b753d834b98e6f24779f260199f5f29541ede",
-        "sizeBytes": 3126604,
-        "publishedAt": "2026-12-10T06:50:55Z"
+        "assetName": "Calm-Car-1.6.1.apk",
+        "sha256": "54b2c26870d44df70709cbd0368bcecf259bbf330e14231e4c4d6fa34569a960",
+        "sizeBytes": 3175756,
+        "publishedAt": "2026-12-31T05:27:41Z"
       }
     },
     {
@@ -9116,5 +9116,5 @@
       }
     }
   ],
-  "upstream_synced_at": "2026-12-31T00:05:25Z"
+  "upstream_synced_at": "2026-12-31T05:59:20Z"
 }
