@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T05:59:20Z",
+  "generated_at": "2026-12-31T14:17:22Z",
   "forum_synced_at": "2026-12-31T00:01:28Z",
   "forum_sync_status": "skipped_reused_previous",
   "source": "kongeskog/inkwell",
@@ -3306,13 +3306,13 @@
       "lastAccessDate": "2026-12-30T23:44:08.267Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.85/kotozute.apk",
-        "versionName": "1.35.85",
+        "downloadUrl": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.87/kotozute.apk",
+        "versionName": "1.35.87",
         "sourceLabel": "GitHub",
         "assetName": "kotozute.apk",
-        "sha256": "3a505c7265c357d85a7054030f6d9c77f2efabd354a5749a020534fed018bdd0",
-        "sizeBytes": 60822121,
-        "publishedAt": "2026-12-30T23:20:31Z"
+        "sha256": "8e72f8515de02517be05d8290c051c50d4476cf00fc81603432bf6388f61d3cc",
+        "sizeBytes": 60843113,
+        "publishedAt": "2026-12-31T13:22:40Z"
       }
     },
     {
@@ -3649,13 +3649,13 @@
       "lastAccessDate": "2026-12-30T23:44:12.749Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.85/kotozute.apk",
-        "versionName": "1.35.85",
+        "downloadUrl": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.87/kotozute.apk",
+        "versionName": "1.35.87",
         "sourceLabel": "GitHub",
         "assetName": "kotozute.apk",
-        "sha256": "3a505c7265c357d85a7054030f6d9c77f2efabd354a5749a020534fed018bdd0",
-        "sizeBytes": 60822121,
-        "publishedAt": "2026-12-30T23:20:31Z"
+        "sha256": "8e72f8515de02517be05d8290c051c50d4476cf00fc81603432bf6388f61d3cc",
+        "sizeBytes": 60843113,
+        "publishedAt": "2026-12-31T13:22:40Z"
       }
     },
     {
@@ -6951,13 +6951,13 @@
       "lastAccessDate": "2026-12-30T23:44:59.774Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/AndreyGladkov/ink/releases/download/browser-v0.1.0/InkBrowser-0.1.0-release.apk",
-        "versionName": "browser-v0.1.0",
+        "downloadUrl": "https://github.com/AndreyGladkov/ink/releases/download/browser-v0.1.1/InkBrowser-0.1.1-release.apk",
+        "versionName": "browser-v0.1.1",
         "sourceLabel": "GitHub",
-        "assetName": "InkBrowser-0.1.0-release.apk",
-        "sha256": "7e50a7820e9de343526e5e1251a40e4b195302a88910152cef97f159bfe7a0a2",
-        "sizeBytes": 96928922,
-        "publishedAt": "2026-12-29T19:18:48Z"
+        "assetName": "InkBrowser-0.1.1-release.apk",
+        "sha256": "c0d648e859e3fddf4e2cc71b8fe2b6939b93f37e2b5422ad309c8f78a5d8d328",
+        "sizeBytes": 96956226,
+        "publishedAt": "2026-12-31T08:28:13Z"
       }
     },
     {
@@ -7382,13 +7382,13 @@
       "lastAccessDate": "2026-12-30T23:45:04.860Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/kondate/releases/download/v0.2.37/kondate.apk",
-        "versionName": "0.2.37",
+        "downloadUrl": "https://github.com/wanderwildwood/kondate/releases/download/v0.2.38/kondate.apk",
+        "versionName": "0.2.38",
         "sourceLabel": "GitHub",
         "assetName": "kondate.apk",
-        "sha256": "abd68eda0174ef2f1dede22d7a846d256ef60252360aa842ba7270dc64d93551",
-        "sizeBytes": 3214330,
-        "publishedAt": "2026-12-30T01:34:39Z"
+        "sha256": "03692799567e85013337936e8c2848316ec9c8f0d9acf851aeefbb0bbcfa6f84",
+        "sizeBytes": 3215382,
+        "publishedAt": "2026-12-31T12:27:37Z"
       }
     },
     {
@@ -9116,5 +9116,5 @@
       }
     }
   ],
-  "upstream_synced_at": "2026-12-31T05:59:20Z"
+  "upstream_synced_at": "2026-12-31T14:17:22Z"
 }

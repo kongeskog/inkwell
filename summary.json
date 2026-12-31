@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T05:59:20Z",
+  "generated_at": "2026-12-31T14:17:22Z",
   "forum_synced_at": "2026-12-31T00:01:28Z",
   "forum_sync_status": "skipped_reused_previous",
   "apps_changed": true,
@@ -12,5 +12,5 @@
     "curated_apps": 0,
     "upstream_releases": 160
   },
-  "upstream_synced_at": "2026-12-31T05:59:20Z"
+  "upstream_synced_at": "2026-12-31T14:17:22Z"
 }
