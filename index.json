@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T14:31:58Z",
+  "generated_at": "2026-12-31T20:57:17Z",
   "forum_synced_at": "2026-12-31T14:31:58Z",
-  "forum_sync_status": "ok",
+  "forum_sync_status": "skipped_reused_previous",
   "source": "kongeskog/inkwell",
   "license_note": "Factual directory index of public Mudita Forum Community Apps links and metadata. Forum descriptions, known issues, reviews, icons, screenshots, and APKs are not re-hosted here; community listings on forum.mudita.com belong to their respective authors (CC BY-NC-SA 3.0).",
   "stats": {
@@ -289,13 +289,13 @@
       "lastAccessDate": "2026-12-31T14:23:47.183Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/gezimos/inkOS/releases/download/v0.6/app.inkos_v0.6-Signed.apk",
-        "versionName": "0.6",
+        "downloadUrl": "https://github.com/gezimos/inkOS/releases/download/v0.7/app.inkos_v0.7-Signed.apk",
+        "versionName": "0.7",
         "sourceLabel": "GitHub",
-        "assetName": "app.inkos_v0.6-Signed.apk",
-        "sha256": "8e09698279a857651b38590315952eb6c4bd6451f7dd22ff4f7a1893d83a051f",
-        "sizeBytes": 5914348,
-        "publishedAt": "2026-06-09T12:36:19Z"
+        "assetName": "app.inkos_v0.7-Signed.apk",
+        "sha256": "498b36ba14b92b4ff0e5e7b278da493c6113f2f216d2fbf4ee1a67d87f2baa6f",
+        "sizeBytes": 7206331,
+        "publishedAt": "2026-12-31T15:03:53Z"
       }
     },
     {
@@ -3257,13 +3257,13 @@
       "lastAccessDate": "2026-12-31T14:24:32.483Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/cycle/releases/download/v0.3.23/cycle.apk",
-        "versionName": "0.3.23",
+        "downloadUrl": "https://github.com/wanderwildwood/cycle/releases/download/v0.3.24/cycle.apk",
+        "versionName": "0.3.24",
         "sourceLabel": "GitHub",
         "assetName": "cycle.apk",
-        "sha256": "61406dd09d12ffdca82096309f815b7cb313af7592f501b0ff5d918c3c2f54c7",
-        "sizeBytes": 2747632,
-        "publishedAt": "2026-12-30T02:03:01Z"
+        "sha256": "38a9547aa6e2c17a71e9f0db4897edf83fa24a2050b21b85d01b40a66d50b3f5",
+        "sizeBytes": 2731228,
+        "publishedAt": "2026-12-31T16:04:14Z"
       }
     },
     {
@@ -3495,13 +3495,13 @@
       "lastAccessDate": "2026-12-31T14:24:34.394Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/tancho/releases/download/v1.7.53/tancho.apk",
-        "versionName": "1.7.53",
+        "downloadUrl": "https://github.com/wanderwildwood/tancho/releases/download/v1.7.54/tancho.apk",
+        "versionName": "1.7.54",
         "sourceLabel": "GitHub",
         "assetName": "tancho.apk",
-        "sha256": "f0563b2ccecd9265daee1533c90eb5b36759e1112c63604817eeebc265e454cf",
-        "sizeBytes": 52283162,
-        "publishedAt": "2026-12-30T01:30:01Z"
+        "sha256": "dd9a7dd40ef91067652dd805ea1febce7f89286fa1bd9a20a4f608b3f68da766",
+        "sizeBytes": 52303522,
+        "publishedAt": "2026-12-31T15:58:39Z"
       }
     },
     {
@@ -3747,13 +3747,13 @@
       "lastAccessDate": "2026-12-31T14:24:38.285Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/jimeikin/releases/download/v2.18.67/jimeikin.apk",
-        "versionName": "2.18.67",
+        "downloadUrl": "https://github.com/wanderwildwood/jimeikin/releases/download/v2.18.69/jimeikin.apk",
+        "versionName": "2.18.69",
         "sourceLabel": "GitHub",
         "assetName": "jimeikin.apk",
-        "sha256": "3fcc64ce46672ee496ca3ffc0c41e542e9034c003a500dba096c950734ab334c",
-        "sizeBytes": 10460717,
-        "publishedAt": "2026-12-31T02:19:32Z"
+        "sha256": "858402258ff612f36ffe25d6926ea15f31385d83f4b828c016a842979be34acd",
+        "sizeBytes": 10478673,
+        "publishedAt": "2026-12-31T18:06:08Z"
       }
     },
     {
@@ -4361,13 +4361,13 @@
       "lastAccessDate": "2026-12-31T14:24:48.340Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/yorimichi/releases/download/v0.1.36/yorimichi.apk",
-        "versionName": "0.1.36",
+        "downloadUrl": "https://github.com/wanderwildwood/yorimichi/releases/download/v0.1.37/yorimichi.apk",
+        "versionName": "0.1.37",
         "sourceLabel": "GitHub",
         "assetName": "yorimichi.apk",
-        "sha256": "1311b23cc836a562a2caeda09a859d3012f7bd9ca7703f64439451ff2a17edd0",
-        "sizeBytes": 2394859,
-        "publishedAt": "2026-12-30T01:31:21Z"
+        "sha256": "e55bdc1101b626941f6c9c7a9a1ee726e70421c2f00eb2654abede2f78c52bd7",
+        "sizeBytes": 2418067,
+        "publishedAt": "2026-12-31T15:58:23Z"
       }
     },
     {
@@ -4410,13 +4410,13 @@
       "lastAccessDate": "2026-12-31T14:24:48.828Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/kirinuki/releases/download/v0.6.39/kirinuki.apk",
-        "versionName": "0.6.39",
+        "downloadUrl": "https://github.com/wanderwildwood/kirinuki/releases/download/v0.6.40/kirinuki.apk",
+        "versionName": "0.6.40",
         "sourceLabel": "GitHub",
         "assetName": "kirinuki.apk",
-        "sha256": "99141d0802fcb70a2fbc832638c48b1f36f782cf367ad68c6721eaa01fe02dac",
-        "sizeBytes": 33102327,
-        "publishedAt": "2026-12-30T01:42:03Z"
+        "sha256": "df8d402579ef0f2fe133df525c1ffbfc8b0c62130b5f34b1bddfb3c852910894",
+        "sizeBytes": 33119071,
+        "publishedAt": "2026-12-31T16:06:56Z"
       }
     },
     {
@@ -4934,13 +4934,13 @@
       "lastAccessDate": "2026-12-31T14:24:53.949Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/sokudokei/releases/download/v0.1.41/sokudokei.apk",
-        "versionName": "0.1.41",
+        "downloadUrl": "https://github.com/wanderwildwood/sokudokei/releases/download/v0.1.42/sokudokei.apk",
+        "versionName": "0.1.42",
         "sourceLabel": "GitHub",
         "assetName": "sokudokei.apk",
-        "sha256": "0c8cca165aa1cbc462414f02e7581c15df9d4318a835360e67e94035cd3ba9e9",
-        "sizeBytes": 2384263,
-        "publishedAt": "2026-12-30T01:20:44Z"
+        "sha256": "1a9ba5591b6c7be1fd5b5922fd0659b998a4254751d2f5e0c1911f377c666e3d",
+        "sizeBytes": 2386371,
+        "publishedAt": "2026-12-31T15:52:06Z"
       }
     },
     {
@@ -4983,13 +4983,13 @@
       "lastAccessDate": "2026-12-31T14:24:54.435Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/keitaiyugi/releases/download/v0.1.47/keitaiyugi.apk",
-        "versionName": "0.1.47",
+        "downloadUrl": "https://github.com/wanderwildwood/keitaiyugi/releases/download/v0.1.48/keitaiyugi.apk",
+        "versionName": "0.1.48",
         "sourceLabel": "GitHub",
         "assetName": "keitaiyugi.apk",
-        "sha256": "e2fa708e7de4baaf5958801dfc0e1e340831b95af41ac51ac0dc4f659848fa2a",
-        "sizeBytes": 8392875,
-        "publishedAt": "2026-12-30T01:21:54Z"
+        "sha256": "174e1695aa679fcda595ca5d1662886a11cb62b758de6d3e75c8b20d88f264bc",
+        "sizeBytes": 8396252,
+        "publishedAt": "2026-12-31T15:58:34Z"
       }
     },
     {
@@ -5032,13 +5032,13 @@
       "lastAccessDate": "2026-12-31T14:24:55.020Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/dajiki/releases/download/v0.1.56/dajiki.apk",
-        "versionName": "0.1.56",
+        "downloadUrl": "https://github.com/wanderwildwood/dajiki/releases/download/v0.1.57/dajiki.apk",
+        "versionName": "0.1.57",
         "sourceLabel": "GitHub",
         "assetName": "dajiki.apk",
-        "sha256": "fe71d2c3c0e3c712f0a54b644c5ea193a7272b645e39b899e6cb805a24d1e113",
-        "sizeBytes": 2941044,
-        "publishedAt": "2026-12-30T01:17:00Z"
+        "sha256": "d4e4f51df35d2f794f38f5746fb8b0d5fb0a09f2140b325586c4715bc984a8aa",
+        "sizeBytes": 2941824,
+        "publishedAt": "2026-12-31T15:58:23Z"
       }
     },
     {
@@ -5837,13 +5837,13 @@
       "lastAccessDate": "2026-12-31T14:25:06.296Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/ibasho/releases/download/v0.1.64/ibasho.apk",
-        "versionName": "0.1.64",
+        "downloadUrl": "https://github.com/wanderwildwood/ibasho/releases/download/v0.1.65/ibasho.apk",
+        "versionName": "0.1.65",
         "sourceLabel": "GitHub",
         "assetName": "ibasho.apk",
-        "sha256": "551dbd74dc35bb98297e12655cd38d8b13d25b1c69c9c89e5a2b7be3d2d89419",
-        "sizeBytes": 5013806,
-        "publishedAt": "2026-12-30T01:24:57Z"
+        "sha256": "4c1b31952724d680e7fa811a0460d3b0494a1adc85ceb4d8d45233274f43b68c",
+        "sizeBytes": 5016434,
+        "publishedAt": "2026-12-31T15:55:56Z"
       }
     },
     {
@@ -5886,13 +5886,13 @@
       "lastAccessDate": "2026-12-31T14:25:06.806Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/kinokocho/releases/download/v0.3.50/kinokocho.apk",
-        "versionName": "0.3.50",
+        "downloadUrl": "https://github.com/wanderwildwood/kinokocho/releases/download/v0.3.51/kinokocho.apk",
+        "versionName": "0.3.51",
         "sourceLabel": "GitHub",
         "assetName": "kinokocho.apk",
-        "sha256": "215dd7c44887ad9de3a6eb231ab614e4c5d2f669565385f3ee360b828a785ff1",
-        "sizeBytes": 4263273,
-        "publishedAt": "2026-12-30T01:25:54Z"
+        "sha256": "c79c48024e7002510539920a8bd52bbe7f47a66a71e9b6ecdd31e4603ddfce36",
+        "sizeBytes": 4262941,
+        "publishedAt": "2026-12-31T15:51:01Z"
       }
     },
     {
@@ -6082,13 +6082,13 @@
       "lastAccessDate": "2026-12-31T14:25:09.000Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/fukuyaku/releases/download/v0.1.46/fukuyaku.apk",
-        "versionName": "0.1.46",
+        "downloadUrl": "https://github.com/wanderwildwood/fukuyaku/releases/download/v0.1.47/fukuyaku.apk",
+        "versionName": "0.1.47",
         "sourceLabel": "GitHub",
         "assetName": "fukuyaku.apk",
-        "sha256": "8a6b646f0e3bcbb3c0bba16fca52df818556d72c051af5e39071819a6b874909",
-        "sizeBytes": 3084335,
-        "publishedAt": "2026-12-30T01:23:45Z"
+        "sha256": "ef7ff95051d889a8cec957d266edf8a417a7dd229fa9925d1ac7b2c56927b2cc",
+        "sizeBytes": 3101531,
+        "publishedAt": "2026-12-31T16:04:12Z"
       }
     },
     {
@@ -6316,13 +6316,13 @@
       "lastAccessDate": "2026-12-31T14:25:11.321Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/tokei/releases/download/v0.2.37/tokei.apk",
-        "versionName": "0.2.37",
+        "downloadUrl": "https://github.com/wanderwildwood/tokei/releases/download/v0.2.38/tokei.apk",
+        "versionName": "0.2.38",
         "sourceLabel": "GitHub",
         "assetName": "tokei.apk",
-        "sha256": "715765818f026c418b93a0d285472a1995e61ef7984b02a530099b9b65ec7913",
-        "sizeBytes": 2974319,
-        "publishedAt": "2026-12-30T01:30:19Z"
+        "sha256": "be38d567cbfe1a269ae283ed7048303c49282fb8b7005f4ba9bd8c1790ffdf3a",
+        "sizeBytes": 2976783,
+        "publishedAt": "2026-12-31T15:28:33Z"
       }
     },
     {
@@ -7000,13 +7000,13 @@
       "lastAccessDate": "2026-12-31T14:25:20.708Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/okiba/releases/download/v0.2.25/okiba.apk",
-        "versionName": "0.2.25",
+        "downloadUrl": "https://github.com/wanderwildwood/okiba/releases/download/v0.2.26/okiba.apk",
+        "versionName": "0.2.26",
         "sourceLabel": "GitHub",
         "assetName": "okiba.apk",
-        "sha256": "8b2fcb3c61513d6d047747c8d987782e844858b02acb23b7eebe7b5eaaabeaa7",
-        "sizeBytes": 2784519,
-        "publishedAt": "2026-12-30T01:27:22Z"
+        "sha256": "c732f6bc474ae637dc165292f1fada7753c984b72b787a73488613849f5d60a8",
+        "sizeBytes": 2785727,
+        "publishedAt": "2026-12-31T15:52:18Z"
       }
     },
     {
@@ -7049,13 +7049,13 @@
       "lastAccessDate": "2026-12-31T14:25:21.288Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/hanauta/releases/download/v0.1.34/hanauta.apk",
-        "versionName": "0.1.34",
+        "downloadUrl": "https://github.com/wanderwildwood/hanauta/releases/download/v0.1.35/hanauta.apk",
+        "versionName": "0.1.35",
         "sourceLabel": "GitHub",
         "assetName": "hanauta.apk",
-        "sha256": "a01e4e317a3c4ecf932878a3282aec6dd875650356c1e0fb2faf1e00bb876e91",
-        "sizeBytes": 2845863,
-        "publishedAt": "2026-12-30T01:17:36Z"
+        "sha256": "79ba85046ca28703b3f52b93ca5598ec71b4f2114308bc20ffcd3931d2372870",
+        "sizeBytes": 2845507,
+        "publishedAt": "2026-12-31T15:51:01Z"
       }
     },
     {
@@ -7333,13 +7333,13 @@
       "lastAccessDate": "2026-12-31T14:25:24.760Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/shoka/releases/download/v0.1.49/shoka.apk",
-        "versionName": "0.1.49",
+        "downloadUrl": "https://github.com/wanderwildwood/shoka/releases/download/v0.1.50/shoka.apk",
+        "versionName": "0.1.50",
         "sourceLabel": "GitHub",
         "assetName": "shoka.apk",
-        "sha256": "e6c4632bbc41bc68ea034b551689a483752bb46d72cbdb4feddfa3a36973f0f4",
-        "sizeBytes": 13819348,
-        "publishedAt": "2026-12-30T13:02:24Z"
+        "sha256": "5292fc72acca30e6d0ea13091ba8158b704e274cdb671c936e3c63855beed685",
+        "sizeBytes": 13837920,
+        "publishedAt": "2026-12-31T15:51:15Z"
       }
     },
     {
@@ -9009,13 +9009,13 @@
       "lastAccessDate": "2026-12-31T14:25:42.882Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/utahon/releases/download/v0.1.25/utahon.apk",
-        "versionName": "0.1.25",
+        "downloadUrl": "https://github.com/wanderwildwood/utahon/releases/download/v0.1.26/utahon.apk",
+        "versionName": "0.1.26",
         "sourceLabel": "GitHub",
         "assetName": "utahon.apk",
-        "sha256": "c2e6c8a80a74543a9a423dfe2ec9cf2acfa5540b099f53fd000ea4c68cf2a56f",
-        "sizeBytes": 3303086,
-        "publishedAt": "2026-12-30T13:36:10Z"
+        "sha256": "3ba6b394bcf211eb1ebf062da5886b4738a9160d5c47f5e4732a840639922d54",
+        "sizeBytes": 3305106,
+        "publishedAt": "2026-12-31T15:52:10Z"
       }
     },
     {
@@ -9116,5 +9116,5 @@
       }
     }
   ],
-  "upstream_synced_at": "2026-12-31T14:31:58Z"
+  "upstream_synced_at": "2026-12-31T20:57:17Z"
 }
