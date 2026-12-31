@@ -214,43 +214,49 @@ def parse_category_page(root: dict[str, Any]) -> tuple[list[dict[str, Any]], str
     return topics_out, more
 
 
+def parse_review_record(o: dict[str, Any], fallback_topic_id: int | None = None) -> dict[str, Any] | None:
+    if not isinstance(o, dict):
+        return None
+    tid = opt_int(o.get("topic_id")) or fallback_topic_id
+    if not tid or tid <= 0:
+        return None
+    shots = [
+        str(u).strip()
+        for u in (o.get("screenshot_urls") or [])
+        if str(u).strip()
+    ]
+    return {
+        "id": opt_int(o.get("id")) or 0,
+        "topicId": tid,
+        "username": str(o.get("username") or "").strip(),
+        "appName": str(o.get("app_name") or "").strip(),
+        "appCategory": (str(o.get("app_category") or "").strip().lower() or "other"),
+        "apkLink": str(o.get("apk_link") or "").strip(),
+        "apkVersion": str(o.get("apk_version") or "").strip(),
+        "authorRating": opt_int(o.get("author_rating")),
+        "appDescription": str(o.get("app_description") or "").strip(),
+        "knownIssues": str(o.get("known_issues") or "").strip(),
+        "screenshotUrls": shots,
+        "apkChecksum": normalize_checksum(o.get("apk_checksum")),
+        "lastAccessDate": non_blank(o.get("last_access_date")),
+        "communityAverage": opt_float(o.get("community_average")),
+        "communityCount": opt_int(o.get("community_count")) or 0,
+        "authorIsDeveloper": bool(o.get("author_is_developer", False)),
+        "mmdDedicated": bool(o.get("mmd_dedicated", False)),
+        "iconUrl": non_blank(o.get("icon_url")),
+        "inkappsUrl": non_blank(o.get("inkapps_url")),
+        "createdAt": str(o.get("created_at") or ""),
+        "updatedAt": str(o.get("updated_at") or ""),
+    }
+
+
 def parse_reviews_page(root: dict[str, Any]) -> tuple[list[dict[str, Any]], int]:
     total = opt_int(root.get("total_count")) or 0
     out: list[dict[str, Any]] = []
     for o in root.get("reviews") or []:
-        if not isinstance(o, dict):
-            continue
-        tid = opt_int(o.get("topic_id"))
-        if not tid or tid <= 0:
-            continue
-        shots = [
-            str(u).strip()
-            for u in (o.get("screenshot_urls") or [])
-            if str(u).strip()
-        ]
-        out.append({
-            "id": opt_int(o.get("id")) or 0,
-            "topicId": tid,
-            "username": str(o.get("username") or "").strip(),
-            "appName": str(o.get("app_name") or "").strip(),
-            "appCategory": (str(o.get("app_category") or "").strip().lower() or "other"),
-            "apkLink": str(o.get("apk_link") or "").strip(),
-            "apkVersion": str(o.get("apk_version") or "").strip(),
-            "authorRating": opt_int(o.get("author_rating")),
-            "appDescription": str(o.get("app_description") or "").strip(),
-            "knownIssues": str(o.get("known_issues") or "").strip(),
-            "screenshotUrls": shots,
-            "apkChecksum": normalize_checksum(o.get("apk_checksum")),
-            "lastAccessDate": non_blank(o.get("last_access_date")),
-            "communityAverage": opt_float(o.get("community_average")),
-            "communityCount": opt_int(o.get("community_count")) or 0,
-            "authorIsDeveloper": bool(o.get("author_is_developer", False)),
-            "mmdDedicated": bool(o.get("mmd_dedicated", False)),
-            "iconUrl": non_blank(o.get("icon_url")),
-            "inkappsUrl": non_blank(o.get("inkapps_url")),
-            "createdAt": str(o.get("created_at") or ""),
-            "updatedAt": str(o.get("updated_at") or ""),
-        })
+        rec = parse_review_record(o)
+        if rec is not None:
+            out.append(rec)
     return out, total
 
 
@@ -344,6 +350,49 @@ def fetch_forum_catalog() -> list[dict[str, Any]]:
         time.sleep(0.15)
 
     return join_forum_catalog(topics, reviews)
+
+
+def fetch_new_forum_apps(
+    known_topic_ids: set[int],
+    page_fetcher: Any = None,
+    topic_fetcher: Any = None,
+) -> list[dict[str, Any]]:
+    """
+    Lightweight 1-request incremental check for newly created apps on forum.mudita.com.
+    Fetches only page 0 sorted by creation date; if any app topic ID is not in
+    `known_topic_ids`, fetches `/t/<id>.json` (which includes `apk_review`) for only
+    those new topics.
+    """
+    fetch_page = page_fetcher or (
+        lambda: http_get_json(f"{FORUM_BASE}/c/sideloaded-apps-ranking/28.json?order=created&page=0")
+    )
+    fetch_topic = topic_fetcher or (
+        lambda tid: http_get_json(f"{FORUM_BASE}/t/{tid}.json")
+    )
+
+    root = fetch_page()
+    page_topics, _ = parse_category_page(root)
+    new_topics = [
+        t for t in page_topics
+        if t.get("apkAppName") and t["id"] not in known_topic_ids
+    ]
+    if not new_topics:
+        return []
+
+    reviews: list[dict[str, Any]] = []
+    for t in new_topics:
+        tid = t["id"]
+        try:
+            topic_root = fetch_topic(tid)
+            if isinstance(topic_root, dict):
+                rec = parse_review_record(topic_root.get("apk_review"), fallback_topic_id=tid)
+                if rec is not None:
+                    reviews.append(rec)
+        except Exception as e:
+            print(f"WARNING: Failed fetching new forum topic {tid}: {e}", file=sys.stderr)
+        time.sleep(0.15)
+
+    return join_forum_catalog(new_topics, reviews)
 
 
 # ---- Upstream release enrichment for curated extra-apps ----
@@ -1553,6 +1602,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--previous", type=Path, default=None, help="Previous index.json for fallback resilience")
     parser.add_argument("--out", type=Path, required=True, help="Output directory for index.json and summary.json")
     parser.add_argument("--skip-forum", action="store_true", help="Skip live forum fetch and reuse --previous forum apps")
+    parser.add_argument("--check-new-forum", action="store_true", help="With --skip-forum, do a 1-request page-0 check for brand-new forum apps")
     parser.add_argument("--offline-curated", action="store_true", help="Do not resolve curated GitHub/F-Droid URLs online")
     parser.add_argument("--no-inspect-apks", action="store_true", help="Skip inspecting remote APK manifests for packageNameHint")
     parser.add_argument("--no-upstream-releases", action="store_true", help="Skip pre-resolving upstream GitHub/Codeberg/F-Droid releases")
@@ -1574,9 +1624,35 @@ def main(argv: list[str] | None = None) -> int:
     forum_synced_at = now_iso
 
     if args.skip_forum:
-        forum_apps = prev_forum_apps
+        forum_apps = list(prev_forum_apps)
         forum_sync_status = "skipped_reused_previous"
         forum_synced_at = prev_synced_at or now_iso
+        if args.check_new_forum and not args.offline_curated:
+            known_tids: set[int] = {
+                tid for tid in (opt_int(a.get("topicId")) for a in prev_forum_apps)
+                if tid is not None
+            }
+            for raw_ex in extra_config.get("exclude_topic_ids") or []:
+                tid = opt_int(raw_ex)
+                if tid is not None:
+                    known_tids.add(tid)
+            for raw_cur in extra_config.get("apps") or []:
+                if isinstance(raw_cur, dict):
+                    tid = opt_int(raw_cur.get("replaces_topic_id") or raw_cur.get("replacesTopicId"))
+                    if tid is not None:
+                        known_tids.add(tid)
+            try:
+                new_forum = fetch_new_forum_apps(known_tids)
+                if new_forum:
+                    forum_apps.extend(new_forum)
+                    forum_sync_status = "incremental_new_apps"
+                    forum_synced_at = now_iso
+                    print(
+                        f"Discovered {len(new_forum)} new forum app(s): "
+                        + ", ".join(f"{a['name']} ({a['topicId']})" for a in new_forum)
+                    )
+            except Exception as e:
+                print(f"WARNING: Incremental new-app forum check failed ({e}); keeping cached forum apps.", file=sys.stderr)
     else:
         try:
             forum_apps = fetch_forum_catalog()

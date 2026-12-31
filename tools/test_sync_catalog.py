@@ -437,6 +437,71 @@ class SyncCatalogTest(unittest.TestCase):
         self.assertEqual(apps[1]["upstreamRelease"]["versionName"], "1.1")
         self.assertEqual(apps[2]["upstreamRelease"]["versionCode"], 5)
 
+    def test_fetch_new_forum_apps_checks_page0_and_only_fetches_unknown_topics(self):
+        page0 = {
+            "topic_list": {
+                "topics": [
+                    # Pinned non-app topic (no apk_app_name) -> ignored
+                    {"id": 14039, "slug": "rules", "title": "Rules", "created_at": "2026-04-01T00:00:00Z"},
+                    # Already known app -> must NOT fetch /t/1001.json
+                    {"id": 1001, "slug": "calm-qr", "title": "Calm QR", "apk_app_name": "Calm QR", "created_at": "2026-09-01T00:00:00Z"},
+                    # Brand-new app -> must fetch /t/2001.json
+                    {
+                        "id": 2001,
+                        "slug": "knock-app",
+                        "title": "Knock",
+                        "apk_app_name": "Knock",
+                        "apk_app_category": "utilities",
+                        "apk_mmd_dedicated": True,
+                        "apk_author_is_developer": True,
+                        "created_at": "2026-12-30T23:23:57Z",
+                    },
+                ]
+            }
+        }
+        fetched_tids = []
+
+        def fake_topic(tid):
+            fetched_tids.append(tid)
+            return {
+                "id": tid,
+                "apk_review": {
+                    "id": 555,
+                    "topic_id": tid,
+                    "username": "kongeskog",
+                    "app_name": "Knock",
+                    "app_category": "utilities",
+                    "apk_link": "https://github.com/kongeskog/knock/releases/download/v1.0.0/Knock-1.0.0.apk",
+                    "apk_version": "1.0.0",
+                    "app_description": "Should not be mirrored.",
+                    "known_issues": "Should not be mirrored.",
+                    "apk_checksum": "d" * 64,
+                    "created_at": "2026-12-30T23:23:57Z",
+                    "updated_at": "2026-12-30T23:23:57Z",
+                },
+            }
+
+        new_apps = sc.fetch_new_forum_apps(
+            known_topic_ids={1001},
+            page_fetcher=lambda: page0,
+            topic_fetcher=fake_topic,
+        )
+        self.assertEqual(fetched_tids, [2001])
+        self.assertEqual(len(new_apps), 1)
+        self.assertEqual(new_apps[0]["appKey"], "forum:2001")
+        self.assertEqual(new_apps[0]["name"], "Knock")
+        self.assertEqual(new_apps[0]["description"], sc.LEGACY_DESCRIPTION_NOTICE)
+        self.assertEqual(new_apps[0]["knownIssues"], "")
+        self.assertTrue(new_apps[0]["liveForumText"])
+
+        # When 2001 is already known, zero /t/<id>.json calls are made.
+        fetched_tids.clear()
+        self.assertEqual(
+            sc.fetch_new_forum_apps(known_topic_ids={1001, 2001}, page_fetcher=lambda: page0, topic_fetcher=fake_topic),
+            [],
+        )
+        self.assertEqual(fetched_tids, [])
+
 
 if __name__ == "__main__":
     unittest.main()

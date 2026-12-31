@@ -33,7 +33,7 @@ jobs:
           git fetch --depth=1 origin catalog:refs/remotes/origin/catalog
           git show origin/catalog:index.json > prev_index.json
 
-      - name: Refresh upstream GitHub/Codeberg/F-Droid releases
+      - name: Refresh upstream releases & check for brand-new forum apps
         if: hashFiles('prev_index.json') != ''
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -42,6 +42,7 @@ jobs:
             --extra catalog/extra-apps.json \
             --previous prev_index.json \
             --skip-forum \
+            --check-new-forum \
             --no-inspect-apks \
             --out dist_catalog
 
