@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T00:01:28Z",
+  "generated_at": "2026-12-31T00:05:25Z",
   "forum_synced_at": "2026-12-31T00:01:28Z",
-  "forum_sync_status": "ok",
+  "forum_sync_status": "skipped_reused_previous",
   "source": "kongeskog/inkwell",
   "license_note": "Factual directory index of public Mudita Forum Community Apps links and metadata. Forum descriptions, known issues, reviews, icons, screenshots, and APKs are not re-hosted here; community listings on forum.mudita.com belong to their respective authors (CC BY-NC-SA 3.0).",
   "stats": {
@@ -8911,13 +8911,13 @@
       "lastAccessDate": "2026-12-30T23:58:52.482Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/kongeskog/inkwell/releases/download/v1.2.0/InkWell-1.2.0.apk",
-        "versionName": "1.2.0",
+        "downloadUrl": "https://github.com/kongeskog/inkwell/releases/download/v1.2.1/InkWell-1.2.1.apk",
+        "versionName": "1.2.1",
         "sourceLabel": "GitHub",
-        "assetName": "InkWell-1.2.0.apk",
-        "sha256": "e8614140c3fc70fcb55807753d97694da4e7d80a4311c6ba27af39538e19f736",
-        "sizeBytes": 2946010,
-        "publishedAt": "2026-12-30T23:28:12Z"
+        "assetName": "InkWell-1.2.1.apk",
+        "sha256": "240951eb9ef6a2fb1f84f95b2a5e8b1497c041bd7935201882ba02d1c53535ad",
+        "sizeBytes": 2946006,
+        "publishedAt": "2026-12-31T00:04:48Z"
       }
     },
     {
@@ -9116,5 +9116,5 @@
       }
     }
   ],
-  "upstream_synced_at": "2026-12-31T00:01:28Z"
+  "upstream_synced_at": "2026-12-31T00:05:25Z"
 }
