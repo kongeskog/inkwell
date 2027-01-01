@@ -808,6 +808,10 @@ object Installer {
         File(context.cacheDir, "apks").listFiles()?.forEach { it.delete() }
     }
 
+    /** True from the moment an install starts until it has ended or waits for an answer in a dialog. */
+    fun isBusy(s: InstallState): Boolean = s is InstallState.Resolving || s is InstallState.Downloading ||
+        s is InstallState.Verifying || s is InstallState.Installing
+
     fun appKeyOf(s: InstallState): String? = when (s) {
         InstallState.Idle -> null
         is InstallState.Resolving -> s.appKey

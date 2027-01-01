@@ -109,6 +109,16 @@ fun InstalledTab(
         }
     }
 
+    // An update started here is followed here: its row moves down to Installed by itself, so the
+    // finished state has nothing left to say (and a silent update waits until it is cleared).
+    val installState = Installer.state
+    val installing = Installer.isBusy(installState)
+    LaunchedEffect(installState) {
+        if (installState is InstallState.Succeeded || installState is InstallState.Cancelled) {
+            Installer.resetIfFinished()
+        }
+    }
+
     // Keep other sideloaded apps collapsed by default so Updates & matched apps stay focused.
     var showOther by remember { mutableStateOf(false) }
     var selectedOther by remember { mutableStateOf<InstalledAppInfo?>(null) }
@@ -165,6 +175,7 @@ fun InstalledTab(
                         InkWellSelfRow(
                             updateVersion = selfRelease?.versionName ?: selfCatalogUpdate?.availableVersion,
                             installState = selfInstallState,
+                            canUpdate = !installing,
                             onClick = { inkwellSheetOpen = true },
                             onUpdate = {
                                 when {
@@ -186,11 +197,11 @@ fun InstalledTab(
                         candidate = cand,
                         installedIcon = bindings[app.appKey]?.installedIcon,
                         showIcon = showIcons,
+                        installState = installState.takeIf { Installer.appKeyOf(it) == app.appKey },
+                        // One install at a time: starting another would cancel the one running.
+                        canUpdate = !installing,
                         onOpen = { onOpenApp(app) },
-                        onUpdate = {
-                            Installer.startInstall(context, app, preResolved = cand.resolved)
-                            onOpenApp(app)
-                        },
+                        onUpdate = { Installer.startInstall(context, app, preResolved = cand.resolved) },
                         onDelete = { Installer.launchUninstall(context, cand.packageName) },
                     )
                     DottedDivider(Modifier.padding(start = 16.dp))
@@ -206,6 +217,7 @@ fun InstalledTab(
                     InkWellSelfRow(
                         updateVersion = null,
                         installState = selfInstallState,
+                        canUpdate = !installing,
                         onClick = { inkwellSheetOpen = true },
                         onUpdate = { Repo.checkSelfUpdate() },
                         onDelete = { Installer.launchUninstall(context, context.packageName) },
@@ -432,6 +444,7 @@ private fun SectionHeader(title: String) {
 private fun InkWellSelfRow(
     updateVersion: String?,
     installState: InstallState?,
+    canUpdate: Boolean,
     onClick: () -> Unit,
     onUpdate: () -> Unit,
     onDelete: () -> Unit,
@@ -482,6 +495,7 @@ private fun InkWellSelfRow(
                 Spacer(Modifier.width(6.dp))
                 ButtonMMD(
                     onClick = onUpdate,
+                    enabled = canUpdate,
                     modifier = Modifier.height(42.dp),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
                 ) {
@@ -497,45 +511,58 @@ private fun InkWellSelfRow(
             }
         }
 
-        if (installState is InstallState.Downloading) {
-            val pct = installState.percent
-            Spacer(Modifier.height(8.dp))
-            LinearProgressIndicatorMMD(
-                progress = { (pct ?: 0) / 100f },
-                modifier = Modifier.fillMaxWidth().height(8.dp),
-            )
-            Spacer(Modifier.height(4.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                TextMMD(
-                    text = "Downloading ${formatBytes(installState.bytesRead)}" +
-                        if (pct != null) " ($pct%)" else "",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                TextMMD(
-                    text = "Cancel",
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.clickable { Installer.cancelActive() }.padding(4.dp),
-                )
-            }
-        } else if (installState is InstallState.Verifying || installState is InstallState.Installing) {
-            Spacer(Modifier.height(6.dp))
+        InstallProgress(installState)
+    }
+}
+
+/** How far an install has come, under the row it was started from. */
+@Composable
+private fun InstallProgress(installState: InstallState?) {
+    if (installState is InstallState.Resolving) {
+        Spacer(Modifier.height(6.dp))
+        TextMMD(
+            text = installState.label,
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.Bold,
+        )
+    } else if (installState is InstallState.Downloading) {
+        val pct = installState.percent
+        Spacer(Modifier.height(8.dp))
+        LinearProgressIndicatorMMD(
+            progress = { (pct ?: 0) / 100f },
+            modifier = Modifier.fillMaxWidth().height(8.dp),
+        )
+        Spacer(Modifier.height(4.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             TextMMD(
-                text = if (installState is InstallState.Verifying) "Verifying APK…" else "Confirm install on system prompt…",
+                text = "Downloading ${formatBytes(installState.bytesRead)}" +
+                    if (pct != null) " ($pct%)" else "",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            TextMMD(
+                text = "Cancel",
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.Bold,
-            )
-        } else if (installState is InstallState.Failed) {
-            Spacer(Modifier.height(6.dp))
-            TextMMD(
-                text = installState.message,
-                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.clickable { Installer.cancelActive() }.padding(4.dp),
             )
         }
+    } else if (installState is InstallState.Verifying || installState is InstallState.Installing) {
+        Spacer(Modifier.height(6.dp))
+        TextMMD(
+            text = if (installState is InstallState.Verifying) "Verifying APK…" else "Confirm install on system prompt…",
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.Bold,
+        )
+    } else if (installState is InstallState.Failed) {
+        Spacer(Modifier.height(6.dp))
+        TextMMD(
+            text = installState.message,
+            style = MaterialTheme.typography.bodySmall,
+        )
     }
 }
 
@@ -545,56 +572,68 @@ private fun UpdateAppRow(
     candidate: UpdateCandidate,
     installedIcon: InstalledIcon?,
     showIcon: Boolean,
+    installState: InstallState?,
+    canUpdate: Boolean,
     onOpen: () -> Unit,
     onUpdate: () -> Unit,
     onDelete: () -> Unit,
 ) {
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(84.dp)
             .clickable(onClick = onOpen)
             .padding(start = 16.dp, end = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        AppIconBox(
-            name = app.name,
-            iconUrl = app.iconUrl,
-            size = 44.dp,
-            showIcon = showIcon,
-            installed = installedIcon,
-        )
-        Spacer(Modifier.width(10.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            TextMMD(
-                text = app.name,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            TextMMD(
-                text = "${formatVersionTag(candidate.installedVersion)} → ${formatVersionTag(candidate.availableVersion)}",
-                style = MaterialTheme.typography.bodySmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            PillBadge(candidate.sourceLabel)
-        }
-        Spacer(Modifier.width(4.dp))
-        ButtonMMD(
-            onClick = onUpdate,
-            modifier = Modifier.height(42.dp),
-            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(84.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextMMD("Update", fontSize = 13.sp, maxLines = 1)
-        }
-        IconButton(onClick = onDelete) {
-            Icon(
-                imageVector = Icons.Outlined.DeleteOutline,
-                contentDescription = "Uninstall ${app.name}",
-                tint = Color.Black,
+            AppIconBox(
+                name = app.name,
+                iconUrl = app.iconUrl,
+                size = 44.dp,
+                showIcon = showIcon,
+                installed = installedIcon,
             )
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                TextMMD(
+                    text = app.name,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                TextMMD(
+                    text = "${formatVersionTag(candidate.installedVersion)} → ${formatVersionTag(candidate.availableVersion)}",
+                    style = MaterialTheme.typography.bodySmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                PillBadge(candidate.sourceLabel)
+            }
+            Spacer(Modifier.width(4.dp))
+            ButtonMMD(
+                onClick = onUpdate,
+                enabled = canUpdate,
+                modifier = Modifier.height(42.dp),
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+            ) {
+                TextMMD("Update", fontSize = 13.sp, maxLines = 1)
+            }
+            IconButton(onClick = onDelete) {
+                Icon(
+                    imageVector = Icons.Outlined.DeleteOutline,
+                    contentDescription = "Uninstall ${app.name}",
+                    tint = Color.Black,
+                )
+            }
+        }
+        if (installState != null && installState !is InstallState.Succeeded && installState !is InstallState.Cancelled) {
+            InstallProgress(installState)
+            Spacer(Modifier.height(12.dp))
         }
     }
 }
