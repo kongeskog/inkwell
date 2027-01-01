@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T14:57:28Z",
+  "generated_at": "2027-01-01T17:15:55Z",
   "forum_synced_at": "2027-01-01T14:57:28Z",
-  "forum_sync_status": "ok",
+  "forum_sync_status": "skipped_reused_previous",
   "source": "kongeskog/inkwell",
   "license_note": "Factual directory index of public Mudita Forum Community Apps links and metadata. Forum descriptions, known issues, reviews, icons, screenshots, and APKs are not re-hosted here; community listings on forum.mudita.com belong to their respective authors (CC BY-NC-SA 3.0).",
   "stats": {
@@ -1499,12 +1499,13 @@
       "lastAccessDate": "2027-01-01T14:34:58.964Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/segler-alex/RadioDroid/releases/download/0.86/RadioDroid-free-release-0.86-bafa5f3.apk",
-        "versionName": "0.86",
+        "downloadUrl": "https://github.com/segler-alex/RadioDroid/releases/download/0.88/RadioDroid-free-release-0.88.apk",
+        "versionName": "0.88",
         "sourceLabel": "GitHub",
-        "assetName": "RadioDroid-free-release-0.86-bafa5f3.apk",
-        "sizeBytes": 10399084,
-        "publishedAt": "2023-09-28T20:29:41Z"
+        "assetName": "RadioDroid-free-release-0.88.apk",
+        "sha256": "a5673808b7fd26405c88d3c66367d0e06a7dc764a66e77b7e7c292ebd672d47a",
+        "sizeBytes": 12820389,
+        "publishedAt": "2027-01-01T15:06:25Z"
       }
     },
     {
@@ -5739,13 +5740,13 @@
       "lastAccessDate": "2027-01-01T14:51:45.938Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/oboegaki/releases/download/v0.3.49/oboegaki.apk",
-        "versionName": "0.3.49",
+        "downloadUrl": "https://github.com/wanderwildwood/oboegaki/releases/download/v0.3.50/oboegaki.apk",
+        "versionName": "0.3.50",
         "sourceLabel": "GitHub",
         "assetName": "oboegaki.apk",
-        "sha256": "be365b8ce915217084446984f1a5568d0b3a1d3d881945286706903c53a16ba7",
-        "sizeBytes": 66846537,
-        "publishedAt": "2026-12-31T23:55:03Z"
+        "sha256": "017e78a9ac220cd35974dc59be91ad0156c4e03eea92bb76e9b1e7f4e04c1d28",
+        "sizeBytes": 66866469,
+        "publishedAt": "2027-01-01T16:33:40Z"
       }
     },
     {
@@ -9116,5 +9117,5 @@
       }
     }
   ],
-  "upstream_synced_at": "2027-01-01T14:57:28Z"
+  "upstream_synced_at": "2027-01-01T17:15:55Z"
 }
