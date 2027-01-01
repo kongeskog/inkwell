@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T17:15:55Z",
+  "generated_at": "2027-01-01T22:46:53Z",
   "forum_synced_at": "2027-01-01T14:57:28Z",
   "forum_sync_status": "skipped_reused_previous",
   "source": "kongeskog/inkwell",
@@ -7709,13 +7709,13 @@
       "lastAccessDate": "2027-01-01T14:52:12.961Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/chizu/releases/download/v0.1.37/chizu.apk",
-        "versionName": "0.1.37",
+        "downloadUrl": "https://github.com/wanderwildwood/chizu/releases/download/v0.1.38/chizu.apk",
+        "versionName": "0.1.38",
         "sourceLabel": "GitHub",
         "assetName": "chizu.apk",
-        "sha256": "9f81b126135c3c7ddc101b587d71c59c2fe7f426e56c481e01aa98ebdfd188c9",
-        "sizeBytes": 108529132,
-        "publishedAt": "2027-01-01T00:52:10Z"
+        "sha256": "0656e1586e561faa4046b9cc94aac01c54b3d6da0989ceac313b0d8adc4081ce",
+        "sizeBytes": 108547736,
+        "publishedAt": "2027-01-01T17:43:52Z"
       }
     },
     {
@@ -8473,13 +8473,13 @@
       "lastAccessDate": "2027-01-01T14:52:23.045Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/nagi/releases/download/v0.1.8/nagi.apk",
-        "versionName": "0.1.8",
+        "downloadUrl": "https://github.com/wanderwildwood/nagi/releases/download/v0.1.9/nagi.apk",
+        "versionName": "0.1.9",
         "sourceLabel": "GitHub",
         "assetName": "nagi.apk",
-        "sha256": "ad0b8da5b9dedd0c27377e6ce7dc197ff55e47e7e7bbf7f9d6abf38db1f94630",
-        "sizeBytes": 2289339,
-        "publishedAt": "2026-12-30T01:15:24Z"
+        "sha256": "488d4f4ac367ff247d091ccfc5450004febdd67f49fceadab9121eee025bc0e4",
+        "sizeBytes": 2283411,
+        "publishedAt": "2027-01-01T17:48:08Z"
       }
     },
     {
@@ -9117,5 +9117,5 @@
       }
     }
   ],
-  "upstream_synced_at": "2027-01-01T17:15:55Z"
+  "upstream_synced_at": "2027-01-01T22:46:53Z"
 }
