@@ -112,7 +112,7 @@ fun InstalledTab(
     // An update started here is followed here: its row moves down to Installed by itself, so the
     // finished state has nothing left to say (and a silent update waits until it is cleared).
     val installState = Installer.state
-    val installing = Installer.isBusy(installState)
+    val installing = Installer.updatingAll || Installer.isBusy(installState)
     LaunchedEffect(installState) {
         if (installState is InstallState.Succeeded || installState is InstallState.Cancelled) {
             Installer.resetIfFinished()
@@ -168,7 +168,27 @@ fun InstalledTab(
             }
             if (totalUpdates > 0) {
                 item(key = "hdr_updates") {
-                    SectionHeader("Updates available ($totalUpdates)")
+                    SectionHeader("Updates available ($totalUpdates)") {
+                        if (Installer.updatingAll) {
+                            HeaderButton("Stop after this one", enabled = Installer.waitingKeys.isNotEmpty()) { Installer.stopUpdateAll() }
+                        } else if (totalUpdates > 1) {
+                            HeaderButton("Update all", enabled = !installing) {
+                                val updates = appsWithUpdates.map { (app, cand) ->
+                                    app.appKey to { Installer.startInstall(context, app, preResolved = cand.resolved) }
+                                }
+                                // InkWell itself comes last: being replaced ends it, and the queue with it.
+                                val self = when {
+                                    !selfHasUpdate -> null
+                                    selfRelease != null ->
+                                        Repo.SELF_APP_KEY to { Installer.startDirectResolvedInstall(context, Repo.SELF_APP_KEY, selfRelease) }
+                                    selfCatalogApp != null ->
+                                        selfCatalogApp.appKey to { Installer.startInstall(context, selfCatalogApp) }
+                                    else -> null
+                                }
+                                Installer.startUpdateAll(updates + listOfNotNull(self))
+                            }
+                        }
+                    }
                 }
                 if (selfHasUpdate) {
                     item(key = "upd_self_inkwell") {
@@ -200,6 +220,7 @@ fun InstalledTab(
                         installState = installState.takeIf { Installer.appKeyOf(it) == app.appKey },
                         // One install at a time: starting another would cancel the one running.
                         canUpdate = !installing,
+                        note = if (app.appKey in Installer.waitingKeys) "Waiting…" else Installer.updateAllFailures[app.appKey],
                         onOpen = { onOpenApp(app) },
                         onUpdate = { Installer.startInstall(context, app, preResolved = cand.resolved) },
                         onDelete = { Installer.launchUninstall(context, cand.packageName) },
@@ -428,15 +449,32 @@ fun InstalledTab(
 }
 
 @Composable
-private fun SectionHeader(title: String) {
+private fun SectionHeader(title: String, action: @Composable () -> Unit = {}) {
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 12.dp, bottom = 4.dp)) {
-        TextMMD(
-            text = title,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-        )
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            TextMMD(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f),
+            )
+            action()
+        }
         Spacer(Modifier.height(4.dp))
         SolidDivider(thickness = 1.dp)
+    }
+}
+
+@Composable
+private fun HeaderButton(label: String, enabled: Boolean, onClick: () -> Unit) {
+    OutlinedButtonMMD(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.padding(end = 12.dp).height(42.dp),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+        border = BorderStroke(2.dp, Color.Black),
+    ) {
+        TextMMD(label, fontSize = 13.sp, maxLines = 1)
     }
 }
 
@@ -574,6 +612,7 @@ private fun UpdateAppRow(
     showIcon: Boolean,
     installState: InstallState?,
     canUpdate: Boolean,
+    note: String?,
     onOpen: () -> Unit,
     onUpdate: () -> Unit,
     onDelete: () -> Unit,
@@ -633,6 +672,9 @@ private fun UpdateAppRow(
         }
         if (installState != null && installState !is InstallState.Succeeded && installState !is InstallState.Cancelled) {
             InstallProgress(installState)
+            Spacer(Modifier.height(12.dp))
+        } else if (note != null) {
+            TextMMD(text = note, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(12.dp))
         }
     }

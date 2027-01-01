@@ -14,6 +14,7 @@ import android.provider.Settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -75,6 +76,15 @@ object Installer {
 
     var state: InstallState by mutableStateOf(InstallState.Idle)
         private set
+
+    /** "Update all": true while it runs, the apps still waiting for their turn, and why any failed. */
+    var updatingAll by mutableStateOf(false)
+        private set
+    var waitingKeys: List<String> by mutableStateOf(emptyList())
+        private set
+    var updateAllFailures: Map<String, String> by mutableStateOf(emptyMap())
+        private set
+    private var queueJob: Job? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var activeJob: Job? = null
@@ -229,6 +239,8 @@ object Installer {
             return
         }
         activeJob?.cancel()
+        // Busy from this moment, not only once the job runs: "Update all" waits for that.
+        state = InstallState.Resolving(app.appKey, "Starting…")
         activeJob = scope.launch {
             try {
                 val resolved = preResolved ?: run {
@@ -260,6 +272,33 @@ object Installer {
         }
     }
 
+    /** Installs one after the other; [updates] are an app's key and what starts its install. */
+    fun startUpdateAll(updates: List<Pair<String, () -> Unit>>) {
+        if (updatingAll || isBusy(state)) return
+        val starts = updates.toMap()
+        updatingAll = true
+        updateAllFailures = emptyMap()
+        queueJob = scope.launch {
+            try {
+                runUpdateQueue(
+                    keys = updates.map { it.first },
+                    states = snapshotFlow { state },
+                    start = { starts.getValue(it)() },
+                    onWaiting = { waitingKeys = it },
+                    onFailed = { key, message -> updateAllFailures = updateAllFailures + (key to message) },
+                )
+            } finally {
+                waitingKeys = emptyList()
+                updatingAll = false
+            }
+        }
+    }
+
+    /** No further app is started; the one being installed now goes on to its end. */
+    fun stopUpdateAll() {
+        queueJob?.cancel()
+    }
+
     /** Direct download+install for an already-resolved release (e.g., InkWell self-update). */
     fun startDirectResolvedInstall(context: Context, appKey: String, resolved: ResolvedApk) {
         val appCtx = context.applicationContext
@@ -268,6 +307,7 @@ object Installer {
             return
         }
         activeJob?.cancel()
+        state = InstallState.Resolving(appKey, "Starting…")
         activeJob = scope.launch {
             try {
                 downloadAndVerify(appCtx, appKey, resolved)
@@ -479,6 +519,8 @@ object Installer {
         if (!launched) {
             state = InstallState.Failed(appKey, "Could not launch system installer.")
         } else {
+            // This prompt never reports back, so nothing else may be started on top of it.
+            stopUpdateAll()
             // Return UI to idle cleanly; MainActivity.onResume rescans installed apps afterward.
             state = InstallState.Idle
         }
@@ -497,7 +539,7 @@ object Installer {
         expectedPackageName: String,
     ): Boolean {
         val appCtx = context.applicationContext
-        if (state !is InstallState.Idle) return false
+        if (state !is InstallState.Idle || updatingAll) return false
         if (!appCtx.packageManager.canRequestPackageInstalls()) return false
         if (!isManagedByInkWell(appCtx, expectedPackageName)) return false
 
