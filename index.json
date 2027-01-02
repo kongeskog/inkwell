@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T13:44:04Z",
+  "generated_at": "2027-01-02T16:56:43Z",
   "forum_synced_at": "2027-01-02T13:44:04Z",
-  "forum_sync_status": "ok",
+  "forum_sync_status": "skipped_reused_previous",
   "source": "kongeskog/inkwell",
   "license_note": "Factual directory index of public Mudita Forum Community Apps links and metadata. Forum descriptions, known issues, reviews, icons, screenshots, and APKs are not re-hosted here; community listings on forum.mudita.com belong to their respective authors (CC BY-NC-SA 3.0).",
   "stats": {
@@ -1499,13 +1499,13 @@
       "lastAccessDate": "2027-01-02T13:40:26.791Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/segler-alex/RadioDroid/releases/download/0.88/RadioDroid-free-release-0.88.apk",
-        "versionName": "0.88",
+        "downloadUrl": "https://github.com/segler-alex/RadioDroid/releases/download/0.89/RadioDroid-free-release-0.89.apk",
+        "versionName": "0.89",
         "sourceLabel": "GitHub",
-        "assetName": "RadioDroid-free-release-0.88.apk",
-        "sha256": "a5673808b7fd26405c88d3c66367d0e06a7dc764a66e77b7e7c292ebd672d47a",
-        "sizeBytes": 12820389,
-        "publishedAt": "2027-01-01T15:06:25Z"
+        "assetName": "RadioDroid-free-release-0.89.apk",
+        "sha256": "0d95f0daeb314a0c24242d8993428ea63625394dbe7cca5e8380612612e58773",
+        "sizeBytes": 12832675,
+        "publishedAt": "2027-01-02T16:19:39Z"
       }
     },
     {
@@ -3307,13 +3307,13 @@
       "lastAccessDate": "2027-01-02T13:41:30.596Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.90/kotozute.apk",
-        "versionName": "1.35.90",
+        "downloadUrl": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.91/kotozute.apk",
+        "versionName": "1.35.91",
         "sourceLabel": "GitHub",
         "assetName": "kotozute.apk",
-        "sha256": "45d88dcfb991b2d09070424abeed2f3a46f5913bc03abad1997b2b53f2580148",
+        "sha256": "02c4b1024e46cecbf10c71f851116801be60909614dcf0909145f4cdcb0f23be",
         "sizeBytes": 60872718,
-        "publishedAt": "2027-01-01T13:32:18Z"
+        "publishedAt": "2027-01-02T15:17:06Z"
       }
     },
     {
@@ -3650,13 +3650,13 @@
       "lastAccessDate": "2027-01-02T13:41:35.629Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.90/kotozute.apk",
-        "versionName": "1.35.90",
+        "downloadUrl": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.91/kotozute.apk",
+        "versionName": "1.35.91",
         "sourceLabel": "GitHub",
         "assetName": "kotozute.apk",
-        "sha256": "45d88dcfb991b2d09070424abeed2f3a46f5913bc03abad1997b2b53f2580148",
+        "sha256": "02c4b1024e46cecbf10c71f851116801be60909614dcf0909145f4cdcb0f23be",
         "sizeBytes": 60872718,
-        "publishedAt": "2027-01-01T13:32:18Z"
+        "publishedAt": "2027-01-02T15:17:06Z"
       }
     },
     {
@@ -6317,13 +6317,13 @@
       "lastAccessDate": "2027-01-02T13:42:14.570Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/wanderwildwood/tokei/releases/download/v0.2.39/tokei.apk",
-        "versionName": "0.2.39",
+        "downloadUrl": "https://github.com/wanderwildwood/tokei/releases/download/v0.2.40/tokei.apk",
+        "versionName": "0.2.40",
         "sourceLabel": "GitHub",
         "assetName": "tokei.apk",
-        "sha256": "f59a425d15df2acd62927384be8dd72dbe277f3cffe9f5e17766f21f61309023",
+        "sha256": "f1b71edb53ea78b240020ff0524a4291145a43d32572ac71d51051fd7f47cd54",
         "sizeBytes": 2994275,
-        "publishedAt": "2027-01-01T00:04:56Z"
+        "publishedAt": "2027-01-02T14:59:44Z"
       }
     },
     {
@@ -6952,13 +6952,13 @@
       "lastAccessDate": "2027-01-02T13:19:52.473Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/AndreyGladkov/ink/releases/download/launcher-v0.1.23/InkLauncher-0.1.23-release.apk",
-        "versionName": "launcher-v0.1.23",
+        "downloadUrl": "https://github.com/AndreyGladkov/ink/releases/download/launcher-v0.1.24/InkLauncher-0.1.24-release.apk",
+        "versionName": "launcher-v0.1.24",
         "sourceLabel": "GitHub",
-        "assetName": "InkLauncher-0.1.23-release.apk",
-        "sha256": "8d53855ed304b2223bec73688ac5ce0d4037aceef53b0fdef02bf0ae334918e4",
-        "sizeBytes": 1719571,
-        "publishedAt": "2027-01-02T12:13:55Z"
+        "assetName": "InkLauncher-0.1.24-release.apk",
+        "sha256": "d0b2e3095a6719101edb1329f690e16e2376ea19e3859e65fbbc3909951338fd",
+        "sizeBytes": 1724083,
+        "publishedAt": "2027-01-02T16:43:57Z"
       }
     },
     {
@@ -9117,5 +9117,5 @@
       }
     }
   ],
-  "upstream_synced_at": "2027-01-02T13:44:04Z"
+  "upstream_synced_at": "2027-01-02T16:56:43Z"
 }
