@@ -1,6 +1,55 @@
 {
   "schema_version": 1,
-  "apps": [],
+  "apps": [
+    {
+      "id": "home",
+      "name": "Home",
+      "category": "utilities",
+      "apk_link": "https://github.com/baud-9600/ie/releases",
+      "username": "baud-9600",
+      "description": "Switches, lights and media players from a local Home Assistant, on the Mudita Kompakt.",
+      "homepage_url": "https://github.com/baud-9600/home",
+      "package_name": "de.asdfghasdfgh.home",
+      "mmd_dedicated": true,
+      "author_is_developer": true
+    },
+    {
+      "id": "keys",
+      "name": "Keys",
+      "category": "utilities",
+      "apk_link": "https://github.com/baud-9600/kagi/releases",
+      "username": "baud-9600",
+      "description": "Bitwarden and Vaultwarden sign-ins and two-step codes on the Mudita Kompakt.",
+      "homepage_url": "https://github.com/baud-9600/keys",
+      "package_name": "de.asdfghasdfgh.keys",
+      "mmd_dedicated": true,
+      "author_is_developer": true
+    },
+    {
+      "id": "transit",
+      "name": "Transit",
+      "category": "navigation",
+      "apk_link": "https://github.com/baud-9600/norikae/releases",
+      "username": "baud-9600",
+      "description": "Door-to-door public transit planner for the Mudita Kompakt, routed through Transitous.",
+      "homepage_url": "https://github.com/baud-9600/transit",
+      "package_name": "de.asdfghasdfgh.transit",
+      "mmd_dedicated": true,
+      "author_is_developer": true
+    },
+    {
+      "id": "location",
+      "name": "Location",
+      "category": "utilities",
+      "apk_link": "https://github.com/baud-9600/sokuseki/releases",
+      "username": "baud-9600",
+      "description": "OwnTracks HTTP location client for the Mudita Kompakt, built to keep reporting through Doze.",
+      "homepage_url": "https://github.com/baud-9600/location",
+      "package_name": "de.asdfghasdfgh.location",
+      "mmd_dedicated": true,
+      "author_is_developer": true
+    }
+  ],
   "overrides": {},
   "exclude_topic_ids": []
 }
