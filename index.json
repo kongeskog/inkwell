@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T22:46:53Z",
+  "generated_at": "2027-01-02T10:09:09Z",
   "forum_synced_at": "2027-01-01T14:57:28Z",
   "forum_sync_status": "skipped_reused_previous",
   "source": "kongeskog/inkwell",
@@ -7940,13 +7940,13 @@
       "lastAccessDate": "2027-01-01T14:52:17.152Z",
       "isCurated": false,
       "upstreamRelease": {
-        "downloadUrl": "https://github.com/kongeskog/still/releases/download/v0.2.8/still-0.2.8.apk",
-        "versionName": "0.2.8",
+        "downloadUrl": "https://github.com/kongeskog/still/releases/download/v0.2.9/still-0.2.9.apk",
+        "versionName": "0.2.9",
         "sourceLabel": "GitHub",
-        "assetName": "still-0.2.8.apk",
-        "sha256": "d5d71880e5b62b29ab8a3ac67a0674a5affe6c4ebadd493da450791a172f0e53",
+        "assetName": "still-0.2.9.apk",
+        "sha256": "f64dc4a5bf9ba57fd9cf068db2715f5ea947065dc868e05a70cb5ca4b204a060",
         "sizeBytes": 36182113,
-        "publishedAt": "2026-12-29T21:53:58Z"
+        "publishedAt": "2027-01-02T05:42:13Z"
       }
     },
     {
@@ -9117,5 +9117,5 @@
       }
     }
   ],
-  "upstream_synced_at": "2027-01-01T22:46:53Z"
+  "upstream_synced_at": "2027-01-02T10:09:09Z"
 }
